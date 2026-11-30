@@ -124,6 +124,48 @@ export interface TraditionalMassTextsResponse {
   sections: TraditionalSectionResponse[]
 }
 
+/** Texto do Papa do dia, inteiro (homilia, Angelus, audiência). */
+export interface PapaDocumentResponse {
+  title: string
+  category: string
+  /** "Homilia", "Angelus", "Audiência Geral". */
+  categoryLabel: string
+  sourceUrl: string
+  sourceLanguage: string | null
+  /** O original não é em português e ainda não foi traduzido: o texto vem no idioma original. */
+  awaitingTranslation: boolean
+  paragraphs: string[]
+}
+
+export interface PapaLinkResponse {
+  title: string
+  category: string
+  sourceUrl: string
+  awaitingTranslation: boolean
+}
+
+export interface PapaRelatedResponse {
+  title: string
+  documentDate: string | null
+  popeSlug: string
+  snippet: string
+  /** 0 a 100. */
+  relevance: number
+  sourceUrl: string
+}
+
+/** O Papa no dia (via Vatican-Scraper). As chaves dizem o que está ligado no servidor. */
+export interface PapaDayResponse {
+  date: string
+  papaDoDia: boolean
+  papaSobreOEvangelho: boolean
+  /** false quando o Vatican-Scraper não respondeu. */
+  available: boolean
+  documents: PapaDocumentResponse[]
+  others: PapaLinkResponse[]
+  related: PapaRelatedResponse[] | null
+}
+
 /** Tipo de linha do Ofício (ver OfficeLine no Scriptorium). */
 export type OfficeLineKind = 'versiculo' | 'resposta' | 'antifona' | 'titulo' | 'verso' | 'rubrica' | 'texto'
 

@@ -120,6 +120,15 @@ services:
       Calendario1962__BaseUrl: "http://calendario-1962:8080"
       DivinumOfficium__BaseUrl: "http://divinum-officium:8080"
 
+      # Conteúdo do Papa vindo do Vatican-Scraper (outro projeto do homelab).
+      # Duas chaves independentes: "true" liga, "false" desliga (recrie a API).
+      #  - PapaDoDia: homilia, Angelus e audiência do dia (só lê o banco dele).
+      #  - PapaSobreOEvangelho: "O Papa sobre este Evangelho", busca semântica
+      #    — desligada enquanto a busca não estiver boa; precisa do LM Studio.
+      Papa__BaseUrl: "http://192.168.0.11:8112"
+      Papa__PapaDoDia: "true"
+      Papa__PapaSobreOEvangelho: "false"
+
       # Referencia a âncora `x-lm-studio-url` definida no topo do arquivo —
       # ver o comentário grande logo acima de `services:` para entender por
       # que isso substituiu a declaração duplicada anterior.
