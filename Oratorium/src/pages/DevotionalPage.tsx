@@ -1,6 +1,6 @@
 import { useParams } from 'react-router-dom'
 import { useDevotional } from '../hooks/useDevotional'
-import { LiturgicalHeader } from '../components/LiturgicalHeader'
+import { LiturgicalRing } from '../components/LiturgicalRing'
 import { DateNav } from '../components/DateNav'
 import { SaintCard } from '../components/SaintCard'
 import { ReadingsList } from '../components/ReadingsList'
@@ -40,16 +40,20 @@ export function DevotionalPage() {
       <main className="order-1 flex flex-col gap-4 lg:order-2">
         <DateNav currentDate={displayDate} />
 
+        {/* Cabeçalho do dia (substituiu o antigo LiturgicalHeader). O anel é
+         * calculado localmente (sem API): aparece mesmo enquanto o devocional
+         * carrega ou se a API falhar; título e cor do dia entram quando chegam. */}
+        <LiturgicalRing
+          date={displayDate}
+          liturgicalTitle={data && !loading && !error ? data.liturgicalTitle : undefined}
+          liturgicalColor={data && !loading && !error ? data.liturgicalColor : undefined}
+        />
+
         {loading && <LoadingState slow={slow} />}
         {error && !loading && <ErrorState error={error} onRetry={retry} />}
 
         {data && !loading && !error && (
           <>
-            <LiturgicalHeader
-              date={data.date}
-              liturgicalTitle={data.liturgicalTitle}
-              liturgicalColor={data.liturgicalColor}
-            />
             {data.saint && <SaintCard saint={data.saint} />}
             <ReadingsList readings={data.readings} />
             {data.homily && <HomilyCard homily={data.homily} />}

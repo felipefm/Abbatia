@@ -124,6 +124,14 @@ um dia o Ordo sair do ar. Isso entra na Fase 0 (validar) e na Fase 2
   para pular até ele.
 - Entra no topo de `DevotionalPage.tsx`, junto/no lugar do
   `LiturgicalHeader`.
+- **Feito em 30/11/2026** (branch `feature/anel-liturgico`):
+  `src/lib/liturgicalYear.ts` + `src/components/LiturgicalRing.tsx`. O anel
+  virou o cabeçalho do dia e substituiu o `LiturgicalHeader` (removido).
+  Rótulos em duas faixas (fora/dentro do anel) para os tempos curtos;
+  escolha do missal salva no navegador. No modo 1962 o centro mostra só o
+  tempo de 1962 — título/cor do dia continuam sendo do missal atual até a
+  Fase 4. Natal do missal atual termina no Batismo do Senhor pela regra do
+  Brasil.
 - Testes vitest das fronteiras (Páscoa em março vs. abril; 1º Domingo do
   Advento em 27/nov vs. 3/dez).
 
