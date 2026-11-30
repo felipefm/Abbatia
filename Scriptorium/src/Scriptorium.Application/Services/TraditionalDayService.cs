@@ -73,6 +73,29 @@ public sealed class TraditionalDayService(ITraditionalMassSource massSource, Lay
     }
 
     /// <summary>
+    /// Os dias de <paramref name="from"/> a <paramref name="to"/> (inclusive), em
+    /// ordem — para o calendário do mês e "Os próximos dias". Consulta o motor em
+    /// paralelo, com no máximo 4 chamadas ao mesmo tempo (o resultado de cada dia
+    /// fica em cache). Dias que o motor não conseguiu montar ficam de fora.
+    /// </summary>
+    public async Task<IReadOnlyList<TraditionalDay>> GetRangeAsync(DateOnly from, DateOnly to, CancellationToken cancellationToken)
+    {
+        var dates = new List<DateOnly>();
+        for (var day = from; day <= to; day = day.AddDays(1))
+        {
+            dates.Add(day);
+        }
+
+        var results = new TraditionalDay?[dates.Count];
+        await Parallel.ForEachAsync(
+            Enumerable.Range(0, dates.Count),
+            new ParallelOptions { MaxDegreeOfParallelism = 4, CancellationToken = cancellationToken },
+            async (index, token) => results[index] = await GetAsync(dates[index], token));
+
+        return results.Where(day => day is not null).Select(day => day!).ToList();
+    }
+
+    /// <summary>
     /// Vigílias do calendário de 1962 que não são do Temporal (as do Temporal já
     /// contam como privilegiadas pelo prefixo "tempora:").
     /// </summary>

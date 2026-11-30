@@ -1,20 +1,36 @@
 import { useCallback, useEffect, useState } from 'react'
-import { getMonthCalendar } from '../api/client'
-import type { MonthCalendarDayResponse } from '../api/types'
+import { getMonthCalendar, getTraditionalMonth } from '../api/client'
+import type { MonthCalendarDayResponse, TraditionalMonthDayResponse } from '../api/types'
 import { addDays } from '../lib/date'
+import type { Missal } from '../lib/liturgicalYear'
+
+/** Um dia da faixa, no formato do missal pedido. */
+export type UpcomingDay =
+  | { missal: 'novo'; day: MonthCalendarDayResponse }
+  | { missal: '1962'; day: TraditionalMonthDayResponse }
 
 interface UseUpcomingDaysResult {
-  days: MonthCalendarDayResponse[] | null
+  days: UpcomingDay[] | null
   loading: boolean
   error: Error | null
   retry: () => void
 }
 
+async function fetchMonth(missal: Missal, year: number, month: number, signal: AbortSignal): Promise<UpcomingDay[]> {
+  if (missal === '1962') {
+    const response = await getTraditionalMonth(year, month, signal)
+    return response.days.map((day) => ({ missal: '1962', day }))
+  }
+  const response = await getMonthCalendar(year, month, signal)
+  return response.days.map((day) => ({ missal: 'novo', day }))
+}
+
 /** Os `count` dias seguintes a `date` (yyyy-MM-dd), com título e cor de cada
- * um. Reaproveita o endpoint do calendário mensal: busca o mês (ou os dois
- * meses, na virada) que cobrem o intervalo, em paralelo. */
-export function useUpcomingDays(date: string, count = 7): UseUpcomingDaysResult {
-  const [days, setDays] = useState<MonthCalendarDayResponse[] | null>(null)
+ * um, no missal pedido. Reaproveita o endpoint do calendário mensal (o do
+ * missal atual ou o de 1962): busca o mês (ou os dois meses, na virada) que
+ * cobrem o intervalo, em paralelo. */
+export function useUpcomingDays(date: string, missal: Missal = 'novo', count = 7): UseUpcomingDaysResult {
+  const [days, setDays] = useState<UpcomingDay[] | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<Error | null>(null)
   const [retryToken, setRetryToken] = useState(0)
@@ -28,10 +44,10 @@ export function useUpcomingDays(date: string, count = 7): UseUpcomingDaysResult 
     setLoading(true)
     setError(null)
 
-    Promise.all(months.map((ym) => getMonthCalendar(Number(ym.slice(0, 4)), Number(ym.slice(5, 7)), controller.signal)))
+    Promise.all(months.map((ym) => fetchMonth(missal, Number(ym.slice(0, 4)), Number(ym.slice(5, 7)), controller.signal)))
       .then((responses) => {
-        const byDate = new Map(responses.flatMap((response) => response.days).map((day) => [day.date, day]))
-        setDays(wanted.map((iso) => byDate.get(iso)).filter((day): day is MonthCalendarDayResponse => day !== undefined))
+        const byDate = new Map(responses.flat().map((entry) => [entry.day.date, entry]))
+        setDays(wanted.map((iso) => byDate.get(iso)).filter((entry): entry is UpcomingDay => entry !== undefined))
         setLoading(false)
       })
       .catch((err: unknown) => {
@@ -41,7 +57,7 @@ export function useUpcomingDays(date: string, count = 7): UseUpcomingDaysResult 
       })
 
     return () => controller.abort()
-  }, [date, count, retryToken])
+  }, [date, missal, count, retryToken])
 
   return { days, loading, error, retry }
 }

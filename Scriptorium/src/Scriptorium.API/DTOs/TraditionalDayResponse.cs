@@ -39,3 +39,19 @@ public sealed record TraditionalSectionResponse(
     string Portuguese,
     string Latin,
     bool LatinOnly);
+
+/// <summary>
+/// Mês no calendário de 1962 (GET /api/tradicional/calendario/{ano}/{mes}): só
+/// a celebração de cada dia, sem os textos da Missa.
+/// </summary>
+public sealed record TraditionalMonthResponse(
+    int Year,
+    int Month,
+    IReadOnlyList<TraditionalMonthDayResponse> Days);
+
+/// <param name="Celebration">A celebração que vale no dia (pode ser de uma camada própria).</param>
+/// <param name="Universal">A celebração no calendário universal.</param>
+public sealed record TraditionalMonthDayResponse(
+    string Date,
+    TraditionalCelebrationResponse Celebration,
+    TraditionalCelebrationResponse Universal);

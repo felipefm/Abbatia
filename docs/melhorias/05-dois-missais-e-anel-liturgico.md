@@ -257,6 +257,34 @@ da Missa do universal; o "ordinário" da Missa ainda não tem português.
 - Card "Os dois missais hoje" comparando Evangelho e celebração.
 - `MonthCalendar` mostrando os dois títulos.
 
+#### Resultado da Fase 4 (30/11/2026)
+
+- **Seletor de missal da página inteira** (`hooks/useMissal.ts`): o mesmo
+  botão do anel, agora lembrado no localStorage e aceito na URL
+  (`?rito=1962` / `?rito=novo`; o da URL vence e passa a ser o lembrado).
+  Anel, próximos dias, calendário e conteúdo ficam em sincronia.
+- **Modo 1962**: centro do anel com a celebração de 1962; selos com cor,
+  classe e a camada própria (Brasil/FSSPX) quando é dela; **Missa do dia**
+  (`TraditionalMass`) com cada parte em português e o latim ao lado (botão
+  "Esconder o latim", lembrado), aviso nas partes só em latim, quadro com o
+  universal quando prevalece uma festa própria, festas impedidas/transferidas,
+  comemorações, estação e o aviso `textsNote`. Sumário lateral lista as
+  partes da Missa. Cor da barra lateral com os significados de 1962.
+- **"Os dois missais hoje"** (barra lateral, nos dois modos): celebração e
+  referência do Evangelho em cada missal, com botão para trocar.
+- **"Os próximos dias" e calendário do mês** no missal escolhido; a dica de
+  cada dia do calendário traz a celebração nos dois missais.
+- **API**: `GET /api/tradicional/calendario/{ano}/{mes}` (só a celebração de
+  cada dia, até 4 consultas ao motor em paralelo, com cache).
+- **Correção**: fórmulas fixas da Missa (`$Gloria`, `$Per Dominum`,
+  `$Oremus`, Pai-Nosso…) vinham em **inglês** no meio do português ("Glory Be
+  to the Father…"); o patch agora as traz em português.
+- Varredura de 47 dias (dez/2026–abr/2027) atrás de inglês no português: só
+  sobrou o Gradual de 15/02/2027, que está em inglês no próprio arquivo
+  `Portugues/Tempora/Quad1-1.txt` do Divinum Officium (problema do upstream).
+- Ainda fora: jejum/abstinência (o motor não informa), ordinário da Missa em
+  português e textos próprios das festas do Brasil/FSSPX.
+
 ### Fase 5 — Demais seções do Ordo (ordem de valor/esforço)
 
 1. Próximos dias e calendário do mês — já sai do banco.

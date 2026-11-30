@@ -1,10 +1,12 @@
 import { useRef, useState, type KeyboardEvent, type MouseEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
-import type { LiturgicalColor } from '../api/types'
+import type { LiturgicalColor, TraditionalCelebrationResponse } from '../api/types'
+import { useMissal } from '../hooks/useMissal'
+import { LAYER_LABEL } from '../lib/calendarLayers'
 import { addDays, isPlausibleDate, relativeDayLabel, todayISO } from '../lib/date'
 import { getLiturgicalColorTheme } from '../lib/liturgicalColor'
 import { parseLiturgicalTitle } from '../lib/liturgicalTitle'
-import { daysBetween, findSegment, getLiturgicalYear, type LiturgicalSegment, type Missal } from '../lib/liturgicalYear'
+import { daysBetween, findSegment, getLiturgicalYear, type LiturgicalSegment } from '../lib/liturgicalYear'
 
 /** Cabeçalho do dia: anel do ano litúrgico + navegação de datas.
  *
@@ -17,13 +19,12 @@ import { daysBetween, findSegment, getLiturgicalYear, type LiturgicalSegment, ty
  * as setas de dia anterior/seguinte; embaixo, seletor de data, "Voltar para
  * hoje" e o selo da cor litúrgica. Substituiu LiturgicalHeader + DateNav.
  *
- * O seletor alterna a DIVISÃO DOS TEMPOS entre o missal atual e o de 1962.
- * Por enquanto título/cor do dia (vindos da API) são só do missal atual — no
- * modo 1962 o centro mostra apenas o tempo de 1962, para não misturar os
- * calendários (a celebração de 1962 entra nas próximas fases; ver
- * docs/melhorias/05-dois-missais-e-anel-liturgico.md). */
-
-const STORAGE_KEY = 'oratorium:anel-missal'
+ * O seletor escolhe o missal da página inteira (ver useMissal): a divisão
+ * dos tempos no anel, e no centro e nos selos a celebração do missal
+ * escolhido — título/grau/cor do missal atual, ou celebração/classe/cor do
+ * de 1962, com a camada própria (Brasil/FSSPX) identificada quando é dela.
+ * Os calendários nunca se misturam: enquanto o dado de um missal não chega,
+ * o centro mostra só o tempo. Ver docs/melhorias/05-dois-missais-e-anel-liturgico.md. */
 
 const SIZE = 440
 const CENTER = SIZE / 2
@@ -47,14 +48,6 @@ const LONG_DATE = new Intl.DateTimeFormat('pt-BR', { weekday: 'long', day: 'nume
 function isoToDate(iso: string): Date {
   const [year, month, day] = iso.split('-').map(Number)
   return new Date(Date.UTC(year, month - 1, day))
-}
-
-function readStoredMissal(): Missal {
-  try {
-    return window.localStorage.getItem(STORAGE_KEY) === '1962' ? '1962' : 'novo'
-  } catch {
-    return 'novo'
-  }
 }
 
 /** Mistura a cor com branco (`amount` de 0 a 1) — versão clara da cor
@@ -143,6 +136,9 @@ function placeSegments(segments: LiturgicalSegment[], yearStart: string, totalDa
 const SEAL_CLASS =
   'inline-flex items-center gap-1.5 rounded-full border border-black/15 px-3 py-1 text-xs font-semibold text-neutral-700 dark:border-white/20 dark:text-neutral-200'
 
+const TITLE_CLASS =
+  'line-clamp-3 font-serif-reading text-lg leading-snug font-semibold text-neutral-900 sm:text-xl xl:text-2xl dark:text-neutral-50'
+
 const ARROW_CLASS =
   'pointer-events-auto absolute top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full text-2xl text-neutral-500 transition hover:bg-black/5 hover:text-neutral-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 dark:text-neutral-400 dark:hover:bg-white/10 dark:hover:text-neutral-50'
 
@@ -152,23 +148,16 @@ interface LiturgicalRingProps {
   /** Título litúrgico do dia segundo o missal atual (vem da API; pode faltar enquanto carrega). */
   liturgicalTitle?: string
   liturgicalColor?: LiturgicalColor
+  /** Celebração do dia no missal de 1962 (vem da API; pode faltar enquanto carrega). */
+  traditional?: TraditionalCelebrationResponse
 }
 
-export function LiturgicalRing({ date, liturgicalTitle, liturgicalColor }: LiturgicalRingProps) {
+export function LiturgicalRing({ date, liturgicalTitle, liturgicalColor, traditional }: LiturgicalRingProps) {
   const navigate = useNavigate()
   const svgRef = useRef<SVGSVGElement>(null)
-  const [missal, setMissal] = useState<Missal>(readStoredMissal)
+  const [missal, chooseMissal] = useMissal()
   const [hoverIndex, setHoverIndex] = useState<number | null>(null)
   const [sliderFocused, setSliderFocused] = useState(false)
-
-  const chooseMissal = (value: Missal) => {
-    setMissal(value)
-    try {
-      window.localStorage.setItem(STORAGE_KEY, value)
-    } catch {
-      // armazenamento indisponível (modo privado etc.): só não lembra a escolha
-    }
-  }
 
   const year = getLiturgicalYear(date, missal)
   const current = findSegment(year, date)
@@ -187,7 +176,15 @@ export function LiturgicalRing({ date, liturgicalTitle, liturgicalColor }: Litur
   const [todayX, todayY] = polar(OUTER_EDGE + 5, todayDeg)
 
   const dateObj = isoToDate(date)
-  const colorTheme = liturgicalColor ? getLiturgicalColorTheme(liturgicalColor) : undefined
+  const traditionalColor = traditional?.colors[0]
+  const colorTheme =
+    missal === '1962'
+      ? traditionalColor
+        ? getLiturgicalColorTheme(traditionalColor)
+        : undefined
+      : liturgicalColor
+        ? getLiturgicalColorTheme(liturgicalColor)
+        : undefined
   const parsedTitle = liturgicalTitle ? parseLiturgicalTitle(liturgicalTitle) : undefined
   // Grau do dia para o selo; sem grau, o domingo ainda merece o seu.
   const sealGrade = parsedTitle?.grade ?? (dateObj.getUTCDay() === 0 ? 'Domingo' : undefined)
@@ -454,10 +451,9 @@ export function LiturgicalRing({ date, liturgicalTitle, liturgicalColor }: Litur
             <p className="mt-1 font-serif-reading text-sm text-neutral-600 italic xl:text-base dark:text-neutral-400">{MONTH_YEAR.format(dateObj)}</p>
             <span className="my-2 h-px w-10 bg-black/10 dark:bg-white/15" />
             {missal === 'novo' && parsedTitle ? (
-              <h1 className="line-clamp-3 font-serif-reading text-lg leading-snug font-semibold text-neutral-900 sm:text-xl xl:text-2xl dark:text-neutral-50">
-                {parsedTitle.isPlaceholder ? current?.name : parsedTitle.name}
-              </h1>
+              <h1 className={TITLE_CLASS}>{parsedTitle.isPlaceholder ? current?.name : parsedTitle.name}</h1>
             ) : null}
+            {missal === '1962' && traditional ? <h1 className={TITLE_CLASS}>{traditional.name}</h1> : null}
             {current && (
               // Texto neutro (o roxo/verde litúrgicos são escuros demais para ler no
               // modo escuro); a cor do tempo vai na bolinha.
@@ -470,16 +466,20 @@ export function LiturgicalRing({ date, liturgicalTitle, liturgicalColor }: Litur
         </div>
       </div>
 
-      {/* Selos do dia (missal atual): cor + grau, como no Ordo. No modo 1962
-       * ficam ocultos até a celebração de 1962 existir (Fase 4). */}
-      {missal === 'novo' && colorTheme && (
+      {/* Selos do dia, como no Ordo: cor + grau (missal atual) ou cor +
+       * classe + camada própria (1962). */}
+      {colorTheme && (
         <ul className="mt-2 flex flex-wrap items-center justify-center gap-2" aria-label="Selos do dia">
           <li className={SEAL_CLASS}>
             <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full ring-1 ring-black/10 dark:ring-white/20" style={{ backgroundColor: colorTheme.hex }} />
             <span className="sr-only">Cor litúrgica: </span>
             {colorTheme.label}
           </li>
-          {sealGrade && <li className={SEAL_CLASS}>{sealGrade}</li>}
+          {missal === 'novo' && sealGrade && <li className={SEAL_CLASS}>{sealGrade}</li>}
+          {missal === '1962' && traditional && <li className={SEAL_CLASS}>{traditional.rankLabel}</li>}
+          {missal === '1962' && traditional && traditional.layer !== 'universal' && (
+            <li className={`${SEAL_CLASS} border-amber-600/40 text-amber-800 dark:text-amber-300`}>{LAYER_LABEL[traditional.layer]}</li>
+          )}
         </ul>
       )}
 

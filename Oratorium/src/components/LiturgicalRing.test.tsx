@@ -193,3 +193,52 @@ describe('LiturgicalRing', () => {
     expect(screen.queryByText(/Cor litúrgica/)).not.toBeInTheDocument()
   })
 })
+
+describe('LiturgicalRing — missal de 1962', () => {
+  beforeEach(() => window.localStorage.clear())
+  afterEach(() => cleanup())
+
+  function renderAt(url: string, traditional?: Parameters<typeof LiturgicalRing>[0]['traditional']) {
+    return render(
+      <MemoryRouter initialEntries={[url]}>
+        <Routes>
+          <Route
+            path="*"
+            element={<LiturgicalRing date="2027-10-12" liturgicalTitle="Terça-feira da 28ª Semana do Tempo Comum" liturgicalColor="Verde" traditional={traditional} />}
+          />
+        </Routes>
+      </MemoryRouter>,
+    )
+  }
+
+  it('?rito=1962 na URL abre no missal de 1962 e passa a ser a escolha lembrada', () => {
+    renderAt('/dia/2027-10-12?rito=1962')
+
+    expect(screen.getByRole('button', { name: 'Missal de 1962' })).toHaveAttribute('aria-pressed', 'true')
+    expect(window.localStorage.getItem('oratorium:anel-missal')).toBe('1962')
+  })
+
+  it('mostra a celebração, a classe, a cor e a camada própria de 1962 no centro e nos selos', () => {
+    renderAt('/dia/2027-10-12?rito=1962', {
+      name: 'Nossa Senhora da Conceição Aparecida',
+      rank: 1,
+      rankLabel: '1.ª classe',
+      colors: ['Branco'],
+      layer: 'brasil',
+    })
+
+    expect(screen.getByRole('heading', { name: 'Nossa Senhora da Conceição Aparecida' })).toBeInTheDocument()
+    expect(screen.queryByText(/Tempo Comum/)).not.toBeInTheDocument()
+    const seals = screen.getByRole('list', { name: 'Selos do dia' })
+    expect(seals).toHaveTextContent('Branco')
+    expect(seals).toHaveTextContent('1.ª classe')
+    expect(seals).toHaveTextContent('Próprio do Brasil')
+  })
+
+  it('no missal atual, ignora a celebração de 1962', () => {
+    renderAt('/dia/2027-10-12', { name: 'Feria', rank: 4, rankLabel: '4.ª classe', colors: ['Verde'], layer: 'universal' })
+
+    expect(screen.queryByText('4.ª classe')).not.toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Terça-feira da 28ª Semana do Tempo Comum' })).toBeInTheDocument()
+  })
+})

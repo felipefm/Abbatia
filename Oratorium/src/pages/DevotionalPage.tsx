@@ -1,12 +1,16 @@
 import { useParams } from 'react-router-dom'
 import { useDevotional } from '../hooks/useDevotional'
+import { useMissal } from '../hooks/useMissal'
+import { useTraditionalDay } from '../hooks/useTraditional'
+import { TraditionalMass } from '../components/TraditionalMass'
+import { TwoMissalsCard } from '../components/sidebar/TwoMissalsCard'
 import { LiturgicalRing } from '../components/LiturgicalRing'
 import { UpcomingDays } from '../components/UpcomingDays'
 import { SaintCard } from '../components/SaintCard'
 import { ReadingsList } from '../components/ReadingsList'
 import { HomilyCard } from '../components/HomilyCard'
 import { LoadingState, ErrorState } from '../components/StatusStates'
-import { TableOfContents } from '../components/TableOfContents'
+import { TableOfContents, type TableOfContentsItem } from '../components/TableOfContents'
 import { MonthCalendar } from '../components/MonthCalendar'
 import { ColorMeaningCard } from '../components/sidebar/ColorMeaningCard'
 import { PullQuoteCard } from '../components/sidebar/PullQuoteCard'
@@ -23,18 +27,40 @@ import { isValidIsoDate, todayISO } from '../lib/date'
  * LAYOUT DE 3 COLUNAS (mobile-first): abaixo de `lg:` é uma coluna só,
  * exatamente como antes (o `order-*` garante que o conteúdo principal vem
  * primeiro na tela, sidebars depois) — a partir de `lg:` vira grid de 3
- * colunas com as duas sidebars fixas (`sticky`) ao rolar. */
+ * colunas com as duas sidebars fixas (`sticky`) ao rolar.
+ *
+ * DOIS MISSAIS: o seletor do anel (useMissal, lembrado e aceito na URL como
+ * `?rito=1962`) troca o conteúdo do dia. No missal atual: santo, leituras e
+ * homilia. No de 1962: a Missa do dia em português com o latim ao lado
+ * (TraditionalMass). O dia de 1962 é buscado sempre — é leve e alimenta o
+ * card "Os dois missais hoje" nos dois modos. */
 export function DevotionalPage() {
   const { date } = useParams<{ date?: string }>()
   const { data, loading, slow, error, retry } = useDevotional(date)
+  const [missal, chooseMissal] = useMissal()
 
   const displayDate = data?.date ?? (date && isValidIsoDate(date) ? date : todayISO())
+  const traditional = useTraditionalDay(displayDate)
+  const traditionalDay = traditional.data && traditional.data.date === displayDate && !traditional.loading ? traditional.data : null
+  const devotionalReady = data && !loading && !error ? data : null
+  const is1962 = missal === '1962'
+
+  const tocItems: TableOfContentsItem[] = is1962
+    ? traditionalDay
+      ? [{ id: 'missa-1962', label: 'Missa de 1962' }, ...traditionalDay.sections.map((section) => ({ id: `missa-${section.id}`, label: section.label }))]
+      : []
+    : [
+        ...(!devotionalReady || devotionalReady.saint ? [{ id: 'saint', label: 'Santo' }] : []),
+        { id: 'readings', label: 'Leituras' },
+        ...(devotionalReady?.homily ? [{ id: 'homily', label: 'Homilia' }] : []),
+      ]
+  const traditionalColor = traditionalDay?.celebration.colors[0]
 
   return (
     <div className="mx-auto max-w-[1440px] px-4 py-6 lg:grid lg:grid-cols-[240px_minmax(0,1fr)_300px] lg:items-start lg:gap-6 xl:grid-cols-[260px_minmax(0,1fr)_320px] xl:gap-8 xl:px-6">
       <aside className="order-2 flex flex-col gap-4 lg:sticky lg:top-6 lg:order-1 lg:self-start">
-        <TableOfContents hasHomily={!!data?.homily} />
-        {data && <MonthCalendar currentDate={displayDate} />}
+        <TableOfContents items={tocItems} />
+        {(data || traditionalDay) && <MonthCalendar currentDate={displayDate} missal={missal} />}
       </aside>
 
       <main className="order-1 flex flex-col gap-4 lg:order-2">
@@ -46,14 +72,25 @@ export function DevotionalPage() {
           date={displayDate}
           liturgicalTitle={data && !loading && !error ? data.liturgicalTitle : undefined}
           liturgicalColor={data && !loading && !error ? data.liturgicalColor : undefined}
+          traditional={traditionalDay?.celebration}
         />
 
-        <UpcomingDays date={displayDate} />
+        <UpcomingDays date={displayDate} missal={missal} />
 
-        {loading && <LoadingState slow={slow} />}
-        {error && !loading && <ErrorState error={error} onRetry={retry} />}
+        {is1962 ? (
+          <>
+            {traditional.loading && <LoadingState slow={false} />}
+            {traditional.error && !traditional.loading && <ErrorState error={traditional.error} onRetry={traditional.retry} />}
+            {traditionalDay && <TraditionalMass day={traditionalDay} />}
+          </>
+        ) : (
+          <>
+            {loading && <LoadingState slow={slow} />}
+            {error && !loading && <ErrorState error={error} onRetry={retry} />}
+          </>
+        )}
 
-        {data && !loading && !error && (
+        {!is1962 && data && !loading && !error && (
           <>
             {data.saint && <SaintCard saint={data.saint} />}
             <ReadingsList readings={data.readings} />
@@ -62,14 +99,27 @@ export function DevotionalPage() {
         )}
       </main>
 
-      {data && !loading && !error && (
+      {!is1962 && devotionalReady && (
         <aside className="order-3 flex flex-col gap-4 lg:sticky lg:top-6 lg:self-start">
-          <ColorMeaningCard color={data.liturgicalColor} />
-          <PullQuoteCard readings={data.readings} homily={data.homily} />
-          {data.homily && <HomilySourceCard homily={data.homily} />}
+          <ColorMeaningCard color={devotionalReady.liturgicalColor} />
+          <TwoMissalsCard devotional={devotionalReady} traditional={traditionalDay} missal={missal} onChooseMissal={chooseMissal} />
+          <PullQuoteCard readings={devotionalReady.readings} homily={devotionalReady.homily} />
+          {devotionalReady.homily && <HomilySourceCard homily={devotionalReady.homily} />}
           <RosaryMysteryCard date={displayDate} />
           <SeasonCountdownCard date={displayDate} />
-          <OtherSaintsCard saints={data.otherSaints} />
+          <OtherSaintsCard saints={devotionalReady.otherSaints} />
+          <DiaryCard date={displayDate} />
+        </aside>
+      )}
+
+      {/* No missal de 1962, a coluna da direita não depende do devocional do
+       * missal atual (santo, homilia e citações são dele). */}
+      {is1962 && (traditionalDay || devotionalReady) && (
+        <aside className="order-3 flex flex-col gap-4 lg:sticky lg:top-6 lg:self-start">
+          {traditionalColor && <ColorMeaningCard color={traditionalColor} missal="1962" />}
+          <TwoMissalsCard devotional={devotionalReady} traditional={traditionalDay} missal={missal} onChooseMissal={chooseMissal} />
+          <RosaryMysteryCard date={displayDate} />
+          <SeasonCountdownCard date={displayDate} />
           <DiaryCard date={displayDate} />
         </aside>
       )}
