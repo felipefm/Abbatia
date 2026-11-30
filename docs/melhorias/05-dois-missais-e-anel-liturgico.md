@@ -53,6 +53,34 @@ API amanhã, o Oratorium não pode ficar sem informação.
   `/image` dá a iluminura do dia (webp/avif/jpg, com crédito);
   `/export/json?year=` exporta o ano inteiro.
 
+## Decisão: três camadas de calendário para 1962 (30/11/2026)
+
+O lado de 1962 mostra **três camadas, sempre distinguidas na interface**:
+
+1. **Universal** — calendário romano geral de 1962 (rubricas de 1960).
+2. **Próprio do Brasil** — festas próprias do país.
+3. **FSSPX** — festas próprias da Fraternidade São Pio X (o que o Ordo
+   aplica por padrão).
+
+Cada celebração guarda a sua **camada de origem** (`universal`, `brasil`,
+`fsspx`) e o front mostra essa origem (selo/etiqueta), para nunca misturar
+"o que vale para toda a Igreja" com "o que é próprio de um lugar ou de uma
+congregação". Quando uma festa própria prevalece sobre a do universal, a do
+universal continua visível como "impedida", como o Ordo faz.
+
+Fontes de cada camada:
+
+| Camada | Fonte | Observação |
+|---|---|---|
+| Universal | Divinum Officium (`Tabulae/Kalendaria/1960.txt`) e/ou motor do Missalemeum | Aberto, clonado e pinado |
+| Brasil | Ordo, `source=brasilia` (`/api/v1/sources`) | Divinum Officium **não** tem; importar uma vez para o banco |
+| FSSPX | Ordo, `congregation=fsspx` | Divinum Officium **não** tem; importar uma vez para o banco |
+
+As camadas Brasil e FSSPX são listas curtas (data, nome, classe) e mudam
+raramente: importação única, guardada localmente, revisada manualmente se
+um dia o Ordo sair do ar. Isso entra na Fase 0 (validar) e na Fase 2
+(modelo: campo de camada em `TraditionalDay`/comemorações).
+
 ## Princípios
 
 1. **Nada externo em tempo real.** Toda fonte passa pelo Worker e é
@@ -76,7 +104,10 @@ API amanhã, o Oratorium não pode ficar sem informação.
   (celebração, classe, cor) e listar as divergências.
 - Medir a cobertura PT do Divinum Officium nos dias reais do ano: quantos
   ficam 100% em PT e quantos caem para latim.
-- Ler os termos de uso do Ordo antes da Fase 6.
+- Baixar as listas de festas próprias `brasilia` e `fsspx` do Ordo e
+  conferir que a precedência sobre o universal bate com o Ordo.
+- Ler os termos de uso do Ordo antes da Fase 6 (e antes da importação
+  das listas próprias).
 - **Saída:** decisão entre usar o Missalemeum como motor ou portar a lógica
   para C#.
 
@@ -93,6 +124,14 @@ API amanhã, o Oratorium não pode ficar sem informação.
   para pular até ele.
 - Entra no topo de `DevotionalPage.tsx`, junto/no lugar do
   `LiturgicalHeader`.
+- **Feito em 30/11/2026** (branch `feature/anel-liturgico`):
+  `src/lib/liturgicalYear.ts` + `src/components/LiturgicalRing.tsx`. O anel
+  virou o cabeçalho do dia e substituiu o `LiturgicalHeader` (removido).
+  Rótulos em duas faixas (fora/dentro do anel) para os tempos curtos;
+  escolha do missal salva no navegador. No modo 1962 o centro mostra só o
+  tempo de 1962 — título/cor do dia continuam sendo do missal atual até a
+  Fase 4. Natal do missal atual termina no Batismo do Senhor pela regra do
+  Brasil.
 - Testes vitest das fronteiras (Páscoa em março vs. abril; 1º Domingo do
   Advento em 27/nov vs. 3/dez).
 

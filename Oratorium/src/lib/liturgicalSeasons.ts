@@ -36,7 +36,7 @@ export function computeEasterDate(year: number): Date {
 
 /** 1º Domingo do Advento: o domingo imediatamente anterior a 25/dez, menos
  * 3 semanas (cai sempre entre 27/nov e 3/dez). */
-function getAdventSunday1(year: number): Date {
+export function getAdventSunday1(year: number): Date {
   const christmas = new Date(Date.UTC(year, 11, 25))
   const daysSincePrecedingSunday = christmas.getUTCDay() === 0 ? 7 : christmas.getUTCDay()
   const fourthAdventSunday = addDays(christmas, -daysSincePrecedingSunday)

@@ -335,9 +335,12 @@ Oratorium/
     │   ├── readingLabels.ts       ← mapeia ReadingType → rótulo em PT-BR
     │   ├── excerpt.ts             ← corta texto longo pro pull-quote da sidebar
     │   ├── rosaryMysteries.ts     ← mistério do Rosário do dia (dia da semana)
-    │   └── liturgicalSeasons.ts   ← Páscoa (Computus) + contagem pro próximo tempo litúrgico
+    │   ├── liturgicalSeasons.ts   ← Páscoa (Computus) + contagem pro próximo tempo litúrgico
+    │   └── liturgicalYear.ts      ← ano litúrgico inteiro dividido em tempos (missal atual e 1962), base do anel
     ├── components/
-    │   ├── AppHeader.tsx, DateNav.tsx, LiturgicalHeader.tsx
+    │   ├── AppHeader.tsx, DateNav.tsx
+    │   ├── LiturgicalRing.tsx     ← cabeçalho do dia: anel SVG do ano litúrgico (seletor missal atual/1962),
+    │   │                              dia + título no centro, selo de cor; calculado local, sem API
     │   ├── SaintCard.tsx, ReadingsList.tsx, HomilyCard.tsx
     │   ├── Card.tsx                ← wrapper compartilhado (borda/padding/eyebrow) por todos os cards
     │   ├── TableOfContents.tsx, MonthCalendar.tsx  ← barra lateral esquerda
@@ -359,9 +362,10 @@ DevotionalPage
   ├─▶ useDevotional(date) dispara o fetch (AbortController por mudança de data)
   │     └─▶ api/client.ts → GET {API_BASE_URL}/api/devotional/today | /{date}
   │
+  ├─ sempre        → <LiturgicalRing /> (cálculo local; título/cor entram quando `data` chega)
   ├─ loading=true  → <LoadingState />
   ├─ error         → <ErrorState /> (mensagem diferente para 404 vs. erro de rede)
-  └─ data          → coluna central: <LiturgicalHeader /> + <SaintCard /> (se houver)
+  └─ data          → coluna central: <SaintCard /> (se houver)
                       + <ReadingsList /> + <HomilyCard /> (se houver)
                       sidebar esquerda: <TableOfContents /> + <MonthCalendar />
                         (useMonthCalendar() próprio, independente do fetch acima)
