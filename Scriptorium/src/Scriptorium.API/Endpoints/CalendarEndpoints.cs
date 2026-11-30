@@ -87,8 +87,12 @@ public static class CalendarEndpoints
             {
                 live = await calendarScraper.GetForDateAsync(date, cancellationToken);
             }
-            catch (Exception ex)
+            catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
             {
+                // Se quem cancelou foi o próprio cliente (ex.: o navegador
+                // abortou o fetch ao trocar de mês), o filtro acima deixa a
+                // exceção subir e o pedido termina aqui, em vez de seguir
+                // pelos dias restantes registrando um aviso por dia.
                 logger.LogWarning(ex, "Falha ao buscar cor litúrgica ao vivo para {Data:yyyy-MM-dd}; usando feria genérica.", date);
                 live = null;
             }
