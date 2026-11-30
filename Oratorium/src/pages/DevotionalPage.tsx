@@ -30,7 +30,7 @@ export function DevotionalPage() {
   const displayDate = data?.date ?? (date && isValidIsoDate(date) ? date : todayISO())
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-6 lg:grid lg:grid-cols-[240px_minmax(0,1fr)_300px] lg:items-start lg:gap-6">
+    <div className="mx-auto max-w-[1440px] px-4 py-6 lg:grid lg:grid-cols-[240px_minmax(0,1fr)_300px] lg:items-start lg:gap-6 xl:grid-cols-[260px_minmax(0,1fr)_320px] xl:gap-8 xl:px-6">
       <aside className="order-2 flex flex-col gap-4 lg:sticky lg:top-6 lg:order-1 lg:self-start">
         <TableOfContents hasHomily={!!data?.homily} />
         {data && <MonthCalendar currentDate={displayDate} />}
