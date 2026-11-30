@@ -149,7 +149,8 @@ completos em [`fase0/`](fase0/) (`compare.py` → `resultado.md`,
    arquivos PT do Divinum Officium vem em latim. Opções: (a) importar uma
    vez a lista de nomes PT do Ordo (dado factual curto, ~400 nomes,
    guardado localmente); (b) traduzir do inglês/latim com o LM Studio e
-   revisar. Recomendação: (a), com (b) como reserva.
+   revisar. Recomendação: (a), com (b) como reserva. **Decidido (30/11/2026): (a)
+   — importar do Ordo uma vez** (ver `Scriptorium/data/calendario-1962/`).
 5. **Termos de uso do Ordo:** não há página de termos. A página da API
    diz que o calendário está "livremente acessível em JSON"; o
    `robots.txt` declara `search=yes, ai-train=no, use=reference`.
