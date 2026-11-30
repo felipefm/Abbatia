@@ -17,6 +17,11 @@ const API_BASE_URL = (
   'http://localhost:8110'
 ).replace(/\/$/, '')
 
+/** Endereço completo de um caminho da API (para links: downloads, iCal). */
+export function apiUrl(path: string): string {
+  return `${API_BASE_URL}${path}`
+}
+
 export class ApiError extends Error {
   readonly status: number
 

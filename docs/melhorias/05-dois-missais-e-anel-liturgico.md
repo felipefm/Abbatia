@@ -296,6 +296,21 @@ da Missa do universal; o "ordinário" da Missa ainda não tem português.
    outro parser e muita UI.
 7. Orações e bênçãos — baixa prioridade.
 
+#### Andamento da Fase 5 (30/11/2026)
+
+- **1. "O mês"** (`/mes/AAAA-MM`, link "O mês" no topo e no nome do mês do
+  calendário lateral): todos os dias com a celebração nos dois missais lado a
+  lado — cor, grau/classe e camada própria; o missal escolhido vem primeiro e
+  dá a cor da barra; dias sem dado real no missal atual aparecem como
+  "prévia". Seletor de missal extraído para `MissalToggle` (o anel usa o mesmo).
+- **5. Exportar / assinar (iCal)**: `GET /api/calendario/atual.ics` e
+  `GET /api/calendario/1962.ics` — um evento de dia inteiro por dia, do mês
+  passado até 12 meses à frente (RFC 5545 escrito à mão, `Calendar/IcsWriter.cs`).
+  Montar o de 1962 do zero leva ~50 s (≈420 consultas ao motor), por isso o
+  feed fica 12 h em memória e `CalendarFeedWarmup` o prepara 1 min depois de
+  a API subir e a cada 6 h. Na página do mês: "Assinar" (webcal://) e "Baixar .ics".
+- Próximos: 2 (santos), 3 (votivas e defuntos), 4 (martirológio), 6 (Ofício).
+
 ### Fase 6 — Ordo como enriquecimento em cache (opcional)
 
 - Iluminuras baixadas para volume local, com legenda e crédito.

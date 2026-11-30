@@ -1,4 +1,11 @@
-import { Link } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
+
+const NAV_LINK = ({ isActive }: { isActive: boolean }) =>
+  `rounded-full px-3 py-1 text-sm transition ${
+    isActive
+      ? 'bg-amber-100 font-semibold text-amber-900 dark:bg-amber-500/20 dark:text-amber-300'
+      : 'text-neutral-600 hover:bg-black/5 dark:text-neutral-300 dark:hover:bg-white/5'
+  }`
 
 export function AppHeader() {
   return (
@@ -8,6 +15,14 @@ export function AppHeader() {
           <img src="/icon-source.svg" alt="" className="h-7 w-7 rounded-md" />
           <span className="font-serif-reading text-lg text-neutral-900 dark:text-neutral-50">Oratorium</span>
         </Link>
+        <nav aria-label="Seções" className="ml-auto flex gap-1">
+          <NavLink to="/hoje" className={NAV_LINK}>
+            Hoje
+          </NavLink>
+          <NavLink to="/mes" className={NAV_LINK}>
+            O mês
+          </NavLink>
+        </nav>
       </div>
     </header>
   )
