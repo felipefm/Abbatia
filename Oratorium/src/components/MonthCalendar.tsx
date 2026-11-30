@@ -22,13 +22,14 @@ function parseYearMonth(iso: string): { year: number; month: number } {
  * barra lateral esquerda, abaixo do sumário. Serve tanto para navegar entre
  * dias (clicar num dia leva pra /dia/{date}) quanto para ver o ritmo do
  * mês. Escondido no mobile (ver `hidden lg:block` abaixo) — nessa largura
- * o DateNav já cobre a navegação de data sozinho. */
+ * a navegação do LiturgicalRing (setas, seletor de data, "Voltar para hoje")
+ * já cobre a navegação de data sozinha. */
 export function MonthCalendar({ currentDate }: MonthCalendarProps) {
   const navigate = useNavigate()
   const [{ year, month }, setViewDate] = useState(() => parseYearMonth(currentDate))
 
-  // Se o usuário navegar para outro mês por fora do calendário (ex: input
-  // de data do DateNav, ou "Voltar para hoje"), o calendário acompanha.
+  // Se o usuário navegar para outro mês por fora do calendário (ex: setas ou
+  // input de data do LiturgicalRing, ou "Voltar para hoje"), o calendário acompanha.
   useEffect(() => {
     setViewDate(parseYearMonth(currentDate))
   }, [currentDate])

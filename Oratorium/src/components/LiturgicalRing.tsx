@@ -1,31 +1,35 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import type { LiturgicalColor } from '../api/types'
-import { todayISO } from '../lib/date'
+import { addDays, isValidIsoDate, todayISO } from '../lib/date'
 import { getLiturgicalColorTheme } from '../lib/liturgicalColor'
 import { daysBetween, findSegment, getLiturgicalYear, type LiturgicalSegment, type Missal } from '../lib/liturgicalYear'
 
-/** Anel do ano litúrgico: os tempos desenhados em volta de um círculo (do 1º
- * Domingo do Advento, no topo, girando no sentido horário), com o dia
- * exibido marcado sobre o anel e o resumo do dia no centro.
+/** Cabeçalho do dia: anel do ano litúrgico + navegação de datas.
+ *
+ * Os tempos ficam em volta de um círculo (1º Domingo do Advento no topo,
+ * sentido horário), com o dia exibido marcado sobre o anel e o resumo do dia
+ * no centro, entre as setas de dia anterior/seguinte. Embaixo: seletor de
+ * data, "Hoje" e o selo da cor litúrgica. Substituiu o antigo
+ * LiturgicalHeader + DateNav (removidos).
  *
  * O seletor alterna a DIVISÃO DOS TEMPOS entre o missal atual e o de 1962.
- * Por enquanto o título/cor do dia (vindos da API) são só do missal atual —
- * no modo 1962 o centro mostra apenas o tempo de 1962, para não misturar os
+ * Por enquanto título/cor do dia (vindos da API) são só do missal atual — no
+ * modo 1962 o centro mostra apenas o tempo de 1962, para não misturar os
  * calendários (a celebração de 1962 entra nas próximas fases; ver
  * docs/melhorias/05-dois-missais-e-anel-liturgico.md). */
 
 const STORAGE_KEY = 'oratorium:anel-missal'
 
-const SIZE = 360
+const SIZE = 400
 const CENTER = SIZE / 2
-const RING_RADIUS = 138
-const RING_WIDTH = 22
+const RING_RADIUS = 156
+const RING_WIDTH = 26
 const OUTER_EDGE = RING_RADIUS + RING_WIDTH / 2
-const LABEL_FONT_PX = 9.5
-const LABEL_CHAR_PX = 7.4 // largura média estimada de um caractere em caixa alta + espaçamento
+const LABEL_FONT_PX = 10
+const LABEL_CHAR_PX = 7.8 // largura média estimada de um caractere em caixa alta + espaçamento
 const LABEL_GAP_DEG = 3
-const SEGMENT_GAP_DEG = 0.5
+const SEGMENT_GAP_DEG = 0.6
 
 const MONTH_YEAR = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric', timeZone: 'UTC' })
 const WEEKDAY = new Intl.DateTimeFormat('pt-BR', { weekday: 'long', timeZone: 'UTC' })
@@ -63,18 +67,20 @@ function arcPath(radius: number, fromDeg: number, toDeg: number, reverse = false
 
 /** Duas "faixas" de rótulos: por fora do anel (preferida) e por dentro, para
  * os tempos curtos cujo nome não cabe por fora sem bater no vizinho (ex.:
- * Epifania, Septuagésima e a Oitava de Pentecostes no missal de 1962). */
+ * Septuagésima e a Oitava de Pentecostes no missal de 1962). */
 type LabelLane = 'outer' | 'inner'
+
+const INNER_LANE_EDGE = RING_RADIUS - RING_WIDTH / 2 - 5
+const INNER_DECOR_RADIUS = INNER_LANE_EDGE - LABEL_FONT_PX - 6
 
 /** Raio da linha de base do texto. Na metade de baixo o caminho é invertido
  * (texto não fica de cabeça para baixo) e as letras crescem para DENTRO,
  * então a linha de base vai uma altura de letra mais para fora. */
 function labelRadius(lane: LabelLane, lowerHalf: boolean): number {
   const capHeight = LABEL_FONT_PX * 0.75
-  const inner = RING_RADIUS - RING_WIDTH / 2 - 5
   return lane === 'outer'
     ? OUTER_EDGE + 8 + (lowerHalf ? capHeight : 0)
-    : inner - (lowerHalf ? 0 : capHeight)
+    : INNER_LANE_EDGE - (lowerHalf ? 0 : capHeight)
 }
 
 interface PlacedSegment {
@@ -114,6 +120,9 @@ function placeSegments(segments: LiturgicalSegment[], yearStart: string, totalDa
   return placed
 }
 
+const ARROW_CLASS =
+  'pointer-events-auto absolute top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full text-2xl text-neutral-500 transition hover:bg-black/5 hover:text-neutral-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 dark:text-neutral-400 dark:hover:bg-white/10 dark:hover:text-neutral-50'
+
 interface LiturgicalRingProps {
   /** Dia exibido (yyyy-MM-dd). */
   date: string
@@ -143,18 +152,17 @@ export function LiturgicalRing({ date, liturgicalTitle, liturgicalColor }: Litur
   const isToday = date === today
   const todayInYear = year.start <= today && today <= year.end
 
-  const dateIndex = daysBetween(year.start, date)
-  const markerDeg = angleFor(dateIndex + 0.5, year.totalDays)
+  const markerDeg = angleFor(daysBetween(year.start, date) + 0.5, year.totalDays)
   const [markerX, markerY] = polar(RING_RADIUS, markerDeg)
   const todayDeg = angleFor(daysBetween(year.start, today) + 0.5, year.totalDays)
   const [todayX, todayY] = polar(OUTER_EDGE + 5, todayDeg)
 
   const dateObj = isoToDate(date)
   const colorTheme = liturgicalColor ? getLiturgicalColorTheme(liturgicalColor) : undefined
-  const titleColor = colorTheme?.hex
+  const seasonHex = current ? getLiturgicalColorTheme(current.color).hex : undefined
   const startYear = Number(year.start.slice(0, 4))
 
-  const buttonClass = (active: boolean) =>
+  const toggleClass = (active: boolean) =>
     `rounded-full px-3 py-1 text-xs font-semibold transition ${
       active
         ? 'bg-amber-700 text-white dark:bg-amber-500 dark:text-neutral-950'
@@ -164,23 +172,23 @@ export function LiturgicalRing({ date, liturgicalTitle, liturgicalColor }: Litur
   return (
     <header
       aria-label="Ano litúrgico"
-      className="rounded-2xl border border-black/5 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-neutral-900"
+      className="rounded-2xl border border-black/5 bg-white p-5 shadow-sm sm:p-6 dark:border-white/10 dark:bg-neutral-900"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-xs font-semibold tracking-wide text-amber-700 uppercase dark:text-amber-400">
           Ano litúrgico {startYear}–{startYear + 1}
         </p>
         <div className="flex gap-1 rounded-full border border-black/10 p-0.5 dark:border-white/10" role="group" aria-label="Divisão dos tempos">
-          <button type="button" aria-pressed={missal === 'novo'} onClick={() => chooseMissal('novo')} className={buttonClass(missal === 'novo')}>
+          <button type="button" aria-pressed={missal === 'novo'} onClick={() => chooseMissal('novo')} className={toggleClass(missal === 'novo')}>
             Missal atual
           </button>
-          <button type="button" aria-pressed={missal === '1962'} onClick={() => chooseMissal('1962')} className={buttonClass(missal === '1962')}>
+          <button type="button" aria-pressed={missal === '1962'} onClick={() => chooseMissal('1962')} className={toggleClass(missal === '1962')}>
             Missal de 1962
           </button>
         </div>
       </div>
 
-      <div className="relative mx-auto mt-4 aspect-square w-full max-w-[360px]">
+      <div className="relative mx-auto mt-3 aspect-square w-full max-w-[440px]">
         <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="h-full w-full" role="group" aria-label={`Tempos do ano litúrgico, ${missal === '1962' ? 'missal de 1962' : 'missal atual'}`}>
           <defs>
             {placed.map((item) => {
@@ -198,7 +206,7 @@ export function LiturgicalRing({ date, liturgicalTitle, liturgicalColor }: Litur
             })}
           </defs>
 
-          <circle cx={CENTER} cy={CENTER} r={RING_RADIUS - RING_WIDTH / 2 - 5 - LABEL_FONT_PX - 6} fill="none" className="stroke-black/10 dark:stroke-white/10" strokeWidth={1} />
+          <circle cx={CENTER} cy={CENTER} r={INNER_DECOR_RADIUS} fill="none" className="stroke-black/10 dark:stroke-white/10" strokeWidth={1} />
 
           {placed.map((item) => {
             const { segment } = item
@@ -211,11 +219,12 @@ export function LiturgicalRing({ date, liturgicalTitle, liturgicalColor }: Litur
                 fill="none"
                 stroke={getLiturgicalColorTheme(segment.color).hex}
                 strokeWidth={RING_WIDTH}
-                opacity={isCurrent ? 1 : 0.55}
                 role="link"
                 tabIndex={0}
                 aria-label={`${label}. Ir para o início deste tempo.`}
-                className="cursor-pointer transition-opacity hover:opacity-90 focus:opacity-100 focus:outline-none"
+                className={`cursor-pointer transition-opacity focus:outline-none ${
+                  isCurrent ? 'opacity-100' : 'opacity-40 hover:opacity-75 focus:opacity-75'
+                }`}
                 onClick={() => navigate(`/dia/${segment.start}`)}
                 onKeyDown={(event) => {
                   if (event.key === 'Enter' || event.key === ' ') {
@@ -250,45 +259,74 @@ export function LiturgicalRing({ date, liturgicalTitle, liturgicalColor }: Litur
             ))}
 
           {todayInYear && !isToday && (
-            <circle cx={todayX} cy={todayY} r={3.5} className="fill-amber-600 dark:fill-amber-400">
+            <circle cx={todayX} cy={todayY} r={4} className="fill-amber-600 dark:fill-amber-400">
               <title>Hoje</title>
             </circle>
           )}
 
-          <circle
-            cx={markerX}
-            cy={markerY}
-            r={8}
-            strokeWidth={3}
-            className="fill-white stroke-amber-700 dark:fill-neutral-900 dark:stroke-amber-400"
-          >
+          <circle cx={markerX} cy={markerY} r={9} strokeWidth={3.5} className="fill-white stroke-amber-700 dark:fill-neutral-900 dark:stroke-amber-400">
             <title>Dia exibido</title>
           </circle>
         </svg>
 
-        <div className="pointer-events-none absolute inset-[24%] flex flex-col items-center justify-center text-center">
-          <p className="text-[11px] font-semibold tracking-widest text-neutral-500 uppercase dark:text-neutral-400">
-            {WEEKDAY.format(dateObj)}
-            {isToday && ' · hoje'}
-          </p>
-          <p className="font-serif-reading text-5xl leading-none text-neutral-900 dark:text-neutral-50">{dateObj.getUTCDate()}</p>
-          <p className="mt-1 font-serif-reading text-sm text-neutral-600 italic dark:text-neutral-400">{MONTH_YEAR.format(dateObj)}</p>
-          <span className="my-2 h-px w-10 bg-black/10 dark:bg-white/15" />
-          {missal === 'novo' && liturgicalTitle ? (
-            <h1 className="line-clamp-3 font-serif-reading text-base leading-snug font-semibold" style={{ color: titleColor }}>
-              {liturgicalTitle}
-            </h1>
-          ) : null}
-          {current && (
-            <p className="mt-1 text-[11px] font-semibold tracking-widest text-neutral-500 uppercase dark:text-neutral-400">
-              {current.name}
+        <div className="pointer-events-none absolute inset-0">
+          <button type="button" aria-label="Dia anterior" onClick={() => navigate(`/dia/${addDays(date, -1)}`)} className={`${ARROW_CLASS} left-[19%]`}>
+            ‹
+          </button>
+          <button type="button" aria-label="Próximo dia" onClick={() => navigate(`/dia/${addDays(date, 1)}`)} className={`${ARROW_CLASS} right-[19%]`}>
+            ›
+          </button>
+
+          <div className="absolute inset-x-[29%] inset-y-[24%] flex flex-col items-center justify-center text-center">
+            <p className="text-[11px] font-semibold tracking-widest text-neutral-500 uppercase dark:text-neutral-400">
+              {WEEKDAY.format(dateObj)}
+              {isToday && ' · hoje'}
             </p>
-          )}
+            <p className="font-serif-reading text-6xl leading-none text-neutral-900 dark:text-neutral-50">{dateObj.getUTCDate()}</p>
+            <p className="mt-1 font-serif-reading text-sm text-neutral-600 italic dark:text-neutral-400">{MONTH_YEAR.format(dateObj)}</p>
+            <span className="my-2 h-px w-10 bg-black/10 dark:bg-white/15" />
+            {missal === 'novo' && liturgicalTitle ? (
+              <h1 className="line-clamp-3 font-serif-reading text-lg leading-snug font-semibold text-neutral-900 sm:text-xl dark:text-neutral-50">
+                {liturgicalTitle}
+              </h1>
+            ) : null}
+            {current && (
+              // Texto neutro (o roxo/verde litúrgicos são escuros demais para ler no
+              // modo escuro); a cor do tempo vai na bolinha.
+              <p className="mt-1 inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-widest text-neutral-500 uppercase dark:text-neutral-400">
+                <span aria-hidden="true" className="h-2 w-2 rounded-full" style={{ backgroundColor: seasonHex }} />
+                {current.name}
+              </p>
+            )}
+          </div>
         </div>
       </div>
 
-      {colorTheme && (
-        <div className="mt-4 flex justify-center">
+      <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+        {/* Input nativo de data: seletor de calendário completo de graça,
+         * inclusive no celular (onde o PWA roda). `[color-scheme:dark]` faz o
+         * popup respeitar o tema escuro. */}
+        <input
+          type="date"
+          value={date}
+          onChange={(event) => {
+            if (isValidIsoDate(event.target.value)) {
+              navigate(`/dia/${event.target.value}`)
+            }
+          }}
+          aria-label="Escolher outra data"
+          className="rounded-full border border-black/10 bg-transparent px-3 py-1.5 text-sm text-neutral-700 outline-none transition hover:bg-black/5 dark:border-white/10 dark:text-neutral-200 dark:hover:bg-white/5 dark:[color-scheme:dark]"
+        />
+        {!isToday && (
+          <button
+            type="button"
+            onClick={() => navigate('/hoje')}
+            className="rounded-full px-3 py-1.5 text-sm font-semibold text-amber-700 underline decoration-dotted underline-offset-4 dark:text-amber-400"
+          >
+            Voltar para hoje
+          </button>
+        )}
+        {colorTheme && (
           <span
             className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${colorTheme.onColorText}`}
             style={{ backgroundColor: colorTheme.hex }}
@@ -296,8 +334,8 @@ export function LiturgicalRing({ date, liturgicalTitle, liturgicalColor }: Litur
             <span className="h-2 w-2 rounded-full bg-white/70" />
             Cor litúrgica{missal === '1962' ? ' (missal atual)' : ''}: {colorTheme.label}
           </span>
-        </div>
-      )}
+        )}
+      </div>
     </header>
   )
 }

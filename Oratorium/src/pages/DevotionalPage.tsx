@@ -1,7 +1,6 @@
 import { useParams } from 'react-router-dom'
 import { useDevotional } from '../hooks/useDevotional'
 import { LiturgicalRing } from '../components/LiturgicalRing'
-import { DateNav } from '../components/DateNav'
 import { SaintCard } from '../components/SaintCard'
 import { ReadingsList } from '../components/ReadingsList'
 import { HomilyCard } from '../components/HomilyCard'
@@ -38,11 +37,10 @@ export function DevotionalPage() {
       </aside>
 
       <main className="order-1 flex flex-col gap-4 lg:order-2">
-        <DateNav currentDate={displayDate} />
-
-        {/* Cabeçalho do dia (substituiu o antigo LiturgicalHeader). O anel é
-         * calculado localmente (sem API): aparece mesmo enquanto o devocional
-         * carrega ou se a API falhar; título e cor do dia entram quando chegam. */}
+        {/* Cabeçalho do dia + navegação de datas (substituiu o antigo
+         * LiturgicalHeader e o DateNav). O anel é calculado localmente (sem
+         * API): aparece mesmo enquanto o devocional carrega ou se a API
+         * falhar; título e cor do dia entram quando chegam. */}
         <LiturgicalRing
           date={displayDate}
           liturgicalTitle={data && !loading && !error ? data.liturgicalTitle : undefined}

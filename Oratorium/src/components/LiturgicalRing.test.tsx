@@ -63,6 +63,26 @@ describe('LiturgicalRing', () => {
     expect(screen.getByTestId('location')).toHaveTextContent('/dia/2027-02-10')
   })
 
+  it('setas e seletor de data navegam entre dias (substituem o antigo DateNav)', () => {
+    renderRing()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Próximo dia' }))
+    expect(screen.getByTestId('location')).toHaveTextContent('/dia/2026-11-30')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Dia anterior' }))
+    expect(screen.getByTestId('location')).toHaveTextContent('/dia/2026-11-28')
+
+    fireEvent.change(screen.getByLabelText('Escolher outra data'), { target: { value: '2027-04-04' } })
+    expect(screen.getByTestId('location')).toHaveTextContent('/dia/2027-04-04')
+  })
+
+  it('"Voltar para hoje" só aparece fora do dia de hoje e leva para /hoje', () => {
+    renderRing('2000-01-01')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Voltar para hoje' }))
+    expect(screen.getByTestId('location')).toHaveTextContent('/hoje')
+  })
+
   it('é o cabeçalho do dia: título como h1 e um único selo "Cor litúrgica" (o smoke test depende dele)', () => {
     renderRing()
     expect(screen.getByRole('heading', { level: 1, name: '1º Domingo do Advento' })).toBeInTheDocument()
