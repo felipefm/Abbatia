@@ -15,12 +15,15 @@ export function AppHeader() {
           <img src="/icon-source.svg" alt="" className="h-7 w-7 rounded-md" />
           <span className="font-serif-reading text-lg text-neutral-900 dark:text-neutral-50">Oratorium</span>
         </Link>
-        <nav aria-label="Seções" className="ml-auto flex gap-1">
+        <nav aria-label="Seções" className="-mr-2 ml-auto flex min-w-0 gap-1 overflow-x-auto pr-2 whitespace-nowrap [scrollbar-width:none]">
           <NavLink to="/hoje" className={NAV_LINK}>
             Hoje
           </NavLink>
           <NavLink to="/mes" className={NAV_LINK}>
             O mês
+          </NavLink>
+          <NavLink to="/oficio" className={NAV_LINK}>
+            Ofício
           </NavLink>
           <NavLink to="/santos" className={NAV_LINK}>
             Santos

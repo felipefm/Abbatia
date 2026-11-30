@@ -124,6 +124,30 @@ export interface TraditionalMassTextsResponse {
   sections: TraditionalSectionResponse[]
 }
 
+/** Tipo de linha do Ofício (ver OfficeLine no Scriptorium). */
+export type OfficeLineKind = 'versiculo' | 'resposta' | 'antifona' | 'titulo' | 'verso' | 'rubrica' | 'texto'
+
+export interface OfficeLineResponse {
+  kind: OfficeLineKind
+  /** Marcador (℣., ℟., Ant., Bênção.) ou número do versículo. */
+  label: string | null
+  text: string
+}
+
+export interface OfficeSectionResponse {
+  heading: string | null
+  note: string | null
+  lines: OfficeLineResponse[]
+}
+
+/** Uma Hora do Ofício Divino (1962), em português com latim onde falta tradução. */
+export interface OfficeHourResponse {
+  date: string // yyyy-MM-dd
+  hour: string
+  hourLabel: string
+  sections: OfficeSectionResponse[]
+}
+
 /** Martirológio Romano (1962) de um dia: lido na Prima da véspera. */
 export interface MartyrologyResponse {
   date: string // yyyy-MM-dd
