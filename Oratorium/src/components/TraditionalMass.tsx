@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import type { TraditionalDayResponse } from '../api/types'
+import { useShowLatin } from '../hooks/useShowLatin'
 import { LAYER_LABEL } from '../lib/calendarLayers'
-import { REFERENCE_LINE, sectionReference } from '../lib/massText'
-import { MassHeader, MassSection, READING_TEXT, type MassDetail } from './mass/MassLayout'
+import { MassHeader, type MassDetail } from './mass/MassLayout'
+import { LatinToggle, MassChooser, TraditionalSections } from './mass/TraditionalSections'
 
 /** Missa do dia no Missal de 1962, no mesmo desenho da do missal atual
  * (CurrentMass): quadro do dia (classe, cor, camada própria, comemorações,
@@ -12,9 +13,8 @@ import { MassHeader, MassSection, READING_TEXT, type MassDetail } from './mass/M
  * Os textos vêm do Divinum Officium via motor local; seções sem tradução
  * (`latinOnly`) aparecem só em latim, com aviso. Quando uma festa própria
  * (Brasil/FSSPX) prevalece, o motor ainda não tem os textos dela: a API manda
- * `textsNote` e os textos da Missa do universal. */
-
-const LATIN_STORAGE_KEY = 'oratorium:missa-latim'
+ * `textsNote` e os textos da Missa do universal. Dias com mais de uma Missa
+ * (Finados, Natal) ganham um seletor. */
 
 const SHORT_DATE = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', timeZone: 'UTC' })
 
@@ -23,54 +23,17 @@ function formatIsoDate(iso: string): string {
   return SHORT_DATE.format(new Date(Date.UTC(year, month - 1, day)))
 }
 
-function readShowLatin(): boolean {
-  try {
-    return window.localStorage.getItem(LATIN_STORAGE_KEY) !== 'nao'
-  } catch {
-    return true
-  }
-}
-
-/** Texto de uma seção: uma linha por parágrafo; referências em destaque. A
- * primeira referência já aparece no topo do card, então não se repete. */
-function MassText({ text, lang, skipFirstReference }: { text: string; lang: 'pt' | 'la'; skipFirstReference: boolean }) {
-  const lines = text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean)
-  const firstReference = skipFirstReference ? lines.findIndex((line) => REFERENCE_LINE.test(line)) : -1
-  return (
-    <div lang={lang} className="space-y-2">
-      {lines.map((line, index) => {
-        if (index === firstReference) return null
-        const reference = line.match(REFERENCE_LINE)
-        return reference ? (
-          <p key={index} className="text-sm font-semibold text-amber-800 italic dark:text-amber-400">
-            {reference[1]}
-          </p>
-        ) : (
-          <p key={index}>{line.replace(/\*/g, '')}</p>
-        )
-      })}
-    </div>
-  )
-}
-
 const MUTED = 'text-neutral-500 dark:text-neutral-400'
 
 export function TraditionalMass({ day }: { day: TraditionalDayResponse }) {
-  const [showLatin, setShowLatin] = useState(readShowLatin)
+  const [showLatin, toggleLatin] = useShowLatin()
+  const [chosenMass, setChosenMass] = useState(0)
   const { celebration, universal } = day
   const fromLayer = celebration.layer !== 'universal'
   const otherLayerFeasts = day.layerFeasts.filter((feast) => !(feast.prevails && feast.name === celebration.name))
 
-  const toggleLatin = () => {
-    setShowLatin((value) => {
-      try {
-        window.localStorage.setItem(LATIN_STORAGE_KEY, value ? 'nao' : 'sim')
-      } catch {
-        // sem armazenamento: só não lembra
-      }
-      return !value
-    })
-  }
+  const masses = [{ title: celebration.name, sections: day.sections }, ...(day.otherMasses ?? [])]
+  const shown = masses[Math.min(chosenMass, masses.length - 1)]
 
   const details: MassDetail[] = []
   if (fromLayer) {
@@ -98,6 +61,7 @@ export function TraditionalMass({ day }: { day: TraditionalDayResponse }) {
   if (day.commemorations.length > 0) details.push({ label: 'Comemoração', value: day.commemorations.join(' · ') })
   if (day.station) details.push({ label: 'Estação', value: day.station.replace(/^Estação\s*(em|:)?\s*/i, '') })
   if (day.impeded.length > 0) details.push({ label: 'Impedida neste dia', value: day.impeded.join(' · ') })
+  if (masses.length > 1) details.push({ label: 'Missa mostrada', value: shown.title })
 
   return (
     <section id="missa-1962" aria-labelledby="missa-1962-titulo" className="flex flex-col gap-4">
@@ -110,51 +74,18 @@ export function TraditionalMass({ day }: { day: TraditionalDayResponse }) {
         highlight={fromLayer ? LAYER_LABEL[celebration.layer] : undefined}
         details={details}
         note={day.textsNote ?? undefined}
-        parts={day.sections.map((section) => ({ id: `missa-${section.id}`, label: section.label }))}
+        parts={shown.sections.map((section) => ({ id: `missa-${section.id}`, label: section.label }))}
         action={
-          day.sections.length > 0 && (
-            <button
-              type="button"
-              aria-pressed={showLatin}
-              onClick={toggleLatin}
-              className="rounded-full border border-black/10 px-3 py-1 text-xs font-semibold text-neutral-600 transition hover:bg-black/5 dark:border-white/10 dark:text-neutral-300 dark:hover:bg-white/5"
-            >
-              {showLatin ? 'Esconder o latim' : 'Mostrar o latim ao lado'}
-            </button>
+          shown.sections.length > 0 && (
+            <div className="flex flex-wrap items-center gap-2">
+              <MassChooser titles={masses.map((mass) => mass.title)} chosen={chosenMass} onChoose={setChosenMass} />
+              <LatinToggle showLatin={showLatin} onToggle={toggleLatin} />
+            </div>
           )
         }
       />
 
-      {day.sections.map((section) => {
-        const reference = sectionReference(section)
-        return (
-          <MassSection
-            key={section.id}
-            id={`missa-${section.id}`}
-            label={section.label}
-            reference={reference}
-            badge={section.latinOnly ? 'Ainda sem tradução — em latim' : undefined}
-          >
-            {section.latinOnly ? (
-              <div className={READING_TEXT}>
-                <MassText text={section.latin} lang="la" skipFirstReference={false} />
-              </div>
-            ) : (
-              <div className={`grid gap-6 ${showLatin ? 'md:grid-cols-2' : ''}`}>
-                <div className={READING_TEXT}>
-                  <MassText text={section.portuguese} lang="pt" skipFirstReference={reference !== undefined} />
-                </div>
-                {showLatin && (
-                  <div className={`${READING_TEXT} border-t border-black/5 pt-4 !text-neutral-500 md:border-t-0 md:border-l md:pt-0 md:pl-6 dark:border-white/10 dark:!text-neutral-400`}>
-                    <p className="sr-only">Em latim:</p>
-                    <MassText text={section.latin} lang="la" skipFirstReference={reference !== undefined} />
-                  </div>
-                )}
-              </div>
-            )}
-          </MassSection>
-        )
-      })}
+      <TraditionalSections sections={shown.sections} showLatin={showLatin} anchorPrefix="missa" />
     </section>
   )
 }

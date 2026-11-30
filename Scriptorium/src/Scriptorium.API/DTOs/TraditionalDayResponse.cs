@@ -14,7 +14,37 @@ public sealed record TraditionalDayResponse(
     IReadOnlyList<string> Impeded,
     string? Station,
     IReadOnlyList<TraditionalSectionResponse> Sections,
-    string? TextsNote);
+    string? TextsNote,
+    IReadOnlyList<TraditionalMassTextsResponse> OtherMasses);
+
+/// <summary>Uma Missa (título, cores, partes) — as outras Missas do dia e as votivas.</summary>
+public sealed record TraditionalMassTextsResponse(
+    string Title,
+    IReadOnlyList<string> Colors,
+    IReadOnlyList<TraditionalSectionResponse> Sections);
+
+/// <summary>
+/// Martirológio Romano de um dia (GET /api/tradicional/martirologio/{data}):
+/// título (data romana, lua, ano), elogios (o primeiro é o principal) e o
+/// versículo final. Lido na Prima da véspera.
+/// </summary>
+public sealed record MartyrologyResponse(string Date, string Heading, IReadOnlyList<string> Entries, IReadOnlyList<string> Closing);
+
+/// <summary>Festa fixa do santoral de 1962 (GET /api/tradicional/santoral).</summary>
+/// <param name="MonthDay">"MM-DD".</param>
+/// <param name="Kind">"festa" ou "comemoração".</param>
+/// <param name="Layer">"universal", "brasil" ou "fsspx".</param>
+public sealed record SantoralEntryResponse(string MonthDay, string Name, string? Title, string Kind, string Layer, bool IsMarian);
+
+/// <summary>Missa votiva ou de defuntos na lista (GET /api/tradicional/votivas).</summary>
+public sealed record TraditionalVotiveListItemResponse(string Id, string Title, IReadOnlyList<string> Tags);
+
+/// <summary>Missa votiva ou de defuntos (GET /api/tradicional/votivas/{id}); a de defuntos traz as três Missas.</summary>
+public sealed record TraditionalVotiveResponse(
+    string Id,
+    string Title,
+    IReadOnlyList<string> Tags,
+    IReadOnlyList<TraditionalMassTextsResponse> Masses);
 
 /// <param name="Layer">"universal", "brasil" ou "fsspx".</param>
 public sealed record TraditionalCelebrationResponse(

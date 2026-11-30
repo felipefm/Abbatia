@@ -27,6 +27,12 @@ public class TraditionalMonthTests
             return new TraditionalMassResult($"tempora:Adv1-{date.Day}:4:v", $"Dia {date.Day}", null, 3,
                 [LiturgicalColor.Roxo], [], [], [], []);
         }
+
+        public Task<IReadOnlyList<TraditionalVotiveInfo>?> GetVotiveListAsync(CancellationToken cancellationToken) =>
+            Task.FromResult<IReadOnlyList<TraditionalVotiveInfo>?>([]);
+
+        public Task<TraditionalMassResult?> GetProperAsync(string id, CancellationToken cancellationToken) =>
+            Task.FromResult<TraditionalMassResult?>(null);
     }
 
     private static readonly LayerFeastCatalog Catalog = LayerFeastCatalog.LoadEmbedded();

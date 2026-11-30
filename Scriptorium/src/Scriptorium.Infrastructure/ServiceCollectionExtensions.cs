@@ -157,6 +157,19 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ILiturgicalCalendarScraper, GCatholicCalendarScraper>();
 
         // ---------------------------------------------------------------
+        // MARTIROLÓGIO — serviço interno divinum-officium (motor do Divinum
+        // Officium no próprio homelab; ver DivinumOfficium/README.md).
+        services.Configure<DivinumOfficiumOptions>(configuration.GetSection(DivinumOfficiumOptions.SectionName));
+        services.AddHttpClient(DivinumOfficiumMartyrology.HttpClientName, (serviceProvider, client) =>
+        {
+            var options = serviceProvider
+                .GetRequiredService<Microsoft.Extensions.Options.IOptions<DivinumOfficiumOptions>>()
+                .Value;
+            client.BaseAddress = new Uri(options.BaseUrl.TrimEnd('/') + "/");
+            client.Timeout = TimeSpan.FromSeconds(options.TimeoutSeconds);
+        });
+        services.AddSingleton<IMartyrologySource, DivinumOfficiumMartyrology>();
+
         // CALENDÁRIO DE 1962 — serviço interno Calendario1962 (Missalemeum +
         // patch em português, no próprio homelab; ver Calendario1962/README.md)
         // ---------------------------------------------------------------

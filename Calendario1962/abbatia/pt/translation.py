@@ -153,3 +153,57 @@ TRANSFORMATIONS = _TRANSFORMATIONS_COMMON + [
     (lambda x: 'Dominus' in x and 'obiscum' in x, _re.compile(r'^[&$]Dominus *[Vv]obiscum\.*'), '℣. O Senhor seja convosco. \n\r℟. E com o vosso espírito.'),
     (lambda x: 'Pater noster' in x, _re.compile(r'^\$Pater noster.*'), PATERNOSTER),
 ]
+
+
+# Títulos que o Ordo não cobre (missas votivas e as Missas 2 e 3 de Finados):
+# só entram quando o nome ainda está em inglês — um nome já vindo do Ordo
+# (ex.: São José em 19/3) não é trocado.
+_TITULOS_EXTRA = {
+    "I Mass of the B. V. M. – Rorate": "I Missa de Nossa Senhora — Rorate",
+    "II Mass of the B. V. M. – Vultum Tuum": "II Missa de Nossa Senhora — Vultum tuum",
+    "III Mass of the B. V. M. – Salve, Sancta Parens": "III Missa de Nossa Senhora — Salve, Sancta Parens",
+    "IV Mass of the B. V. M. – Salve, Sancta Parens": "IV Missa de Nossa Senhora — Salve, Sancta Parens",
+    "V Mass of the B. V. M. – Salve, Sancta Parens": "V Missa de Nossa Senhora — Salve, Sancta Parens",
+    "Most Holy Trinity": "Santíssima Trindade",
+    "Holy Angels": "Santos Anjos",
+    "St. Joseph": "São José",
+    "Our Lord Jesus Christ, Supreme and Eternal Priest": "Nosso Senhor Jesus Cristo, Sumo e Eterno Sacerdote",
+    "Sacred Heart of Jesus": "Sagrado Coração de Jesus",
+    "Immaculate Heart of Mary": "Imaculado Coração de Maria",
+    "Tempore Mortalitatis": "Em tempo de mortandade",
+    "Ad Vocationes": "Pelas vocações",
+    "Commemoration of All Souls – Second Mass": "Comemoração de Todos os Fiéis Defuntos — Segunda Missa",
+    "Commemoration of All Souls – Third Mass": "Comemoração de Todos os Fiéis Defuntos — Terceira Missa",
+    "The Nativity of Our Lord – Morning Mass": "Natividade de Nosso Senhor Jesus Cristo — Missa da Aurora",
+    "The Nativity of Our Lord – Day Mass": "Natividade de Nosso Senhor Jesus Cristo — Missa do Dia",
+}
+TITLES = {proper_id: (_TITULOS_EXTRA.get(name, name) if name == _TITLES_EN.get(proper_id) else name)
+          for proper_id, name in TITLES.items()}
+
+from ..en.translation import VOTIVE_MASSES as _VOTIVE_MASSES_EN
+
+_QUANDO = {
+    "Advent": "Advento",
+    "From Nativity util Purification": "Do Natal à Purificação",
+    "From Feb 3 until Holy Wednesday": "De 3 de fevereiro à Quarta-feira Santa",
+    "Eastertide": "Tempo Pascal",
+    "From Trinity Sunday until Advent": "Da Santíssima Trindade ao Advento",
+    "Votive": "Votiva",
+    "Monday": "Segunda-feira",
+    "Tuesday": "Terça-feira",
+    "Wednesday": "Quarta-feira",
+    "Thursday": "Quinta-feira",
+    "Friday": "Sexta-feira",
+    "First Saturday": "Primeiro sábado",
+    "For the deliverance from death in time of pestilence": "Pela libertação da morte em tempo de epidemia",
+    "For vocations": "Pelas vocações",
+}
+# Na lista de votivas o título vem do inglês traduzido (não do Ordo: para as
+# cinco Missas de Nossa Senhora o Ordo dá o mesmo nome, "de Nossa Senhora ao
+# sábado", e a lista ficaria sem como distinguir uma da outra).
+VOTIVE_MASSES = [
+    {**votiva,
+     "title": _TITULOS_EXTRA.get(votiva["title"], TITLES.get(votiva["id"], votiva["title"])),
+     "tags": [_QUANDO.get(tag, tag) for tag in votiva["tags"]]}
+    for votiva in _VOTIVE_MASSES_EN
+]

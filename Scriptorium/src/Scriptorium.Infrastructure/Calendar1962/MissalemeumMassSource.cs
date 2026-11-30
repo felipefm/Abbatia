@@ -27,9 +27,12 @@ public sealed class MissalemeumMassSource(
     public const string HttpClientName = "Calendario1962";
     private static readonly TimeSpan CacheDuration = TimeSpan.FromHours(12);
 
-    public async Task<TraditionalMassResult?> GetForDateAsync(DateOnly date, CancellationToken cancellationToken)
+    public Task<TraditionalMassResult?> GetForDateAsync(DateOnly date, CancellationToken cancellationToken) =>
+        GetProperAsync(date.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture), cancellationToken);
+
+    public async Task<TraditionalMassResult?> GetProperAsync(string id, CancellationToken cancellationToken)
     {
-        var key = $"calendario1962:{date:yyyy-MM-dd}";
+        var key = $"calendario1962:{id}";
         if (cache.TryGetValue(key, out TraditionalMassResult? cached))
         {
             return cached;
@@ -38,7 +41,13 @@ public sealed class MissalemeumMassSource(
         try
         {
             var client = httpClientFactory.CreateClient(HttpClientName);
-            await using var stream = await client.GetStreamAsync($"pt/api/v5/proper/{date:yyyy-MM-dd}", cancellationToken);
+            using var response = await client.GetAsync($"pt/api/v5/proper/{Uri.EscapeDataString(id)}", cancellationToken);
+            if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
+            {
+                return null;
+            }
+            response.EnsureSuccessStatusCode();
+            await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken);
             using var document = await JsonDocument.ParseAsync(stream, cancellationToken: cancellationToken);
             var result = Parse(document.RootElement);
             cache.Set(key, result, CacheDuration);
@@ -46,15 +55,58 @@ public sealed class MissalemeumMassSource(
         }
         catch (Exception ex) when (ex is HttpRequestException or JsonException or TaskCanceledException && !cancellationToken.IsCancellationRequested)
         {
-            logger.LogWarning(ex, "Calendario1962 não respondeu para {Data:yyyy-MM-dd}.", date);
+            logger.LogWarning(ex, "Calendario1962 não respondeu para {Id}.", id);
             return null;
         }
     }
 
-    /// <summary>Converte a resposta do Missalemeum (público para os testes).</summary>
+    public async Task<IReadOnlyList<TraditionalVotiveInfo>?> GetVotiveListAsync(CancellationToken cancellationToken)
+    {
+        const string key = "calendario1962:votivas";
+        if (cache.TryGetValue(key, out IReadOnlyList<TraditionalVotiveInfo>? cached))
+        {
+            return cached;
+        }
+
+        try
+        {
+            var client = httpClientFactory.CreateClient(HttpClientName);
+            await using var stream = await client.GetStreamAsync("pt/api/v5/votive", cancellationToken);
+            using var document = await JsonDocument.ParseAsync(stream, cancellationToken: cancellationToken);
+            IReadOnlyList<TraditionalVotiveInfo> result = document.RootElement.EnumerateArray()
+                .Select(item => new TraditionalVotiveInfo(
+                    item.GetProperty("id").GetString() ?? string.Empty,
+                    item.GetProperty("title").GetString() ?? string.Empty,
+                    Strings(item, "tags").ToList()))
+                .ToList();
+            cache.Set(key, result, CacheDuration);
+            return result;
+        }
+        catch (Exception ex) when (ex is HttpRequestException or JsonException or TaskCanceledException && !cancellationToken.IsCancellationRequested)
+        {
+            logger.LogWarning(ex, "Calendario1962 não devolveu a lista de missas votivas.");
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// Converte a resposta do Missalemeum (público para os testes). Quando o
+    /// dia tem várias Missas (Finados, Natal), a primeira traz as outras em
+    /// <see cref="TraditionalMassResult.OtherMasses"/>.
+    /// </summary>
     public static TraditionalMassResult Parse(JsonElement root)
     {
-        var item = root.ValueKind == JsonValueKind.Array ? root[0] : root;
+        if (root.ValueKind != JsonValueKind.Array)
+        {
+            return ParseOne(root);
+        }
+
+        var masses = root.EnumerateArray().Select(ParseOne).ToList();
+        return masses[0] with { OtherMasses = masses.Skip(1).ToList() };
+    }
+
+    private static TraditionalMassResult ParseOne(JsonElement item)
+    {
         var info = item.GetProperty("info");
 
         return new TraditionalMassResult(

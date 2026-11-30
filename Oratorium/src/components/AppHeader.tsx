@@ -22,6 +22,12 @@ export function AppHeader() {
           <NavLink to="/mes" className={NAV_LINK}>
             O mês
           </NavLink>
+          <NavLink to="/santos" className={NAV_LINK}>
+            Santos
+          </NavLink>
+          <NavLink to="/missal/votivas" className={NAV_LINK}>
+            Votivas
+          </NavLink>
         </nav>
       </div>
     </header>
