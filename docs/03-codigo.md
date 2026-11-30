@@ -338,9 +338,10 @@ Oratorium/
     │   ├── liturgicalSeasons.ts   ← Páscoa (Computus) + contagem pro próximo tempo litúrgico
     │   └── liturgicalYear.ts      ← ano litúrgico inteiro dividido em tempos (missal atual e 1962), base do anel
     ├── components/
-    │   ├── AppHeader.tsx, DateNav.tsx
+    │   ├── AppHeader.tsx
     │   ├── LiturgicalRing.tsx     ← cabeçalho do dia: anel SVG do ano litúrgico (seletor missal atual/1962),
-    │   │                              dia + título no centro, selo de cor; calculado local, sem API
+    │   │                              dia + título no centro, setas/seletor de data/"Voltar para hoje",
+    │   │                              selo de cor; calculado local, sem API (substituiu LiturgicalHeader e DateNav)
     │   ├── SaintCard.tsx, ReadingsList.tsx, HomilyCard.tsx
     │   ├── Card.tsx                ← wrapper compartilhado (borda/padding/eyebrow) por todos os cards
     │   ├── TableOfContents.tsx, MonthCalendar.tsx  ← barra lateral esquerda
