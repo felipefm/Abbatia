@@ -60,6 +60,7 @@ describe('LiturgicalRing', () => {
     expect(screen.getByRole('button', { name: /^Septuagésima: 24 de jan/ })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /^Tempo Comum/ })).not.toBeInTheDocument()
     expect(screen.queryByText('1º Domingo do Advento')).not.toBeInTheDocument()
+    expect(screen.queryByRole('list', { name: 'Selos do dia' })).not.toBeInTheDocument()
     expect(window.localStorage.getItem('oratorium:anel-missal')).toBe('1962')
 
     cleanup()
@@ -131,6 +132,17 @@ describe('LiturgicalRing', () => {
     expect(location()).toHaveTextContent('/dia/2027-04-04')
   })
 
+  it('fora de hoje, mostra em destaque a distância até hoje (ex.: "há 26 anos")', () => {
+    renderRing('2000-01-01')
+    expect(screen.getByText(/^há \d+ anos$/)).toBeInTheDocument()
+  })
+
+  it('o campo de data ignora anos parciais enquanto se digita (ex.: 0202)', () => {
+    renderRing()
+    fireEvent.change(screen.getByLabelText('Escolher outra data'), { target: { value: '0202-11-30' } })
+    expect(location()).toHaveTextContent('/dia/2026-11-29')
+  })
+
   it('"Voltar para hoje" só aparece fora do dia de hoje e leva para /hoje', () => {
     renderRing('2000-01-01')
 
@@ -142,7 +154,32 @@ describe('LiturgicalRing', () => {
     renderRing()
     expect(screen.getByRole('heading', { level: 1, name: '1º Domingo do Advento' })).toBeInTheDocument()
     expect(screen.getAllByText(/Cor litúrgica/)).toHaveLength(1)
-    expect(screen.getByText('Cor litúrgica: Roxo')).toBeInTheDocument()
+    const seals = screen.getByRole('list', { name: 'Selos do dia' })
+    expect(seals).toHaveTextContent('Cor litúrgica: Roxo')
+    expect(seals).toHaveTextContent('Domingo') // 29/11/2026 é domingo e o título não traz grau
+  })
+
+  it('limpa o título vindo da API (grau e dia da semana) e mostra o grau como selo', () => {
+    render(
+      <MemoryRouter>
+        <LiturgicalRing date="2026-11-30" liturgicalTitle="Santo André, Apóstolo - Festa | Segunda-feira" liturgicalColor="Vermelho" />
+      </MemoryRouter>,
+    )
+    expect(screen.getByRole('heading', { level: 1, name: 'Santo André, Apóstolo' })).toBeInTheDocument()
+    const seals = screen.getByRole('list', { name: 'Selos do dia' })
+    expect(seals).toHaveTextContent('Cor litúrgica: Vermelho')
+    expect(seals).toHaveTextContent('Festa')
+    expect(seals).not.toHaveTextContent('Domingo')
+  })
+
+  it('título placeholder "Feria do dia" não aparece como se fosse o nome do dia', () => {
+    render(
+      <MemoryRouter>
+        <LiturgicalRing date="2026-12-09" liturgicalTitle="Feria do dia 09/12/2026" liturgicalColor="Roxo" />
+      </MemoryRouter>,
+    )
+    expect(screen.queryByText(/Feria do dia/)).not.toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Advento' })).toBeInTheDocument()
   })
 
   it('sem dados da API (carregando/erro) mostra o anel, mas sem título nem selo de cor', () => {

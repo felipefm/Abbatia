@@ -1,6 +1,7 @@
 import { useParams } from 'react-router-dom'
 import { useDevotional } from '../hooks/useDevotional'
 import { LiturgicalRing } from '../components/LiturgicalRing'
+import { UpcomingDays } from '../components/UpcomingDays'
 import { SaintCard } from '../components/SaintCard'
 import { ReadingsList } from '../components/ReadingsList'
 import { HomilyCard } from '../components/HomilyCard'
@@ -46,6 +47,8 @@ export function DevotionalPage() {
           liturgicalTitle={data && !loading && !error ? data.liturgicalTitle : undefined}
           liturgicalColor={data && !loading && !error ? data.liturgicalColor : undefined}
         />
+
+        <UpcomingDays date={displayDate} />
 
         {loading && <LoadingState slow={slow} />}
         {error && !loading && <ErrorState error={error} onRetry={retry} />}
