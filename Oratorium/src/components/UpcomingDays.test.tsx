@@ -92,3 +92,39 @@ describe('UpcomingDays', () => {
     expect(screen.getByRole('button', { name: 'Tentar novamente' })).toBeInTheDocument()
   })
 })
+
+describe('UpcomingDays — missal de 1962', () => {
+  afterEach(() => {
+    cleanup()
+    vi.unstubAllGlobals()
+  })
+
+  it('usa o calendário de 1962: celebração, classe e camada própria', async () => {
+    const requested: string[] = []
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      requested.push(url.replace(/^.*\/api/, '/api'))
+      const days = Array.from({ length: 31 }, (_, index) => {
+        const date = `2027-10-${String(index + 1).padStart(2, '0')}`
+        const celebration =
+          date === '2027-10-12'
+            ? { name: 'Nossa Senhora da Conceição Aparecida', rank: 1, rankLabel: '1.ª classe', colors: ['Branco'], layer: 'brasil' }
+            : { name: `Féria ${index + 1}`, rank: 4, rankLabel: '4.ª classe', colors: ['Verde'], layer: 'universal' }
+        return { date, celebration, universal: celebration }
+      })
+      return new Response(JSON.stringify({ year: 2027, month: 10, days }), { status: 200, headers: { 'Content-Type': 'application/json' } })
+    }))
+
+    render(
+      <MemoryRouter>
+        <UpcomingDays date="2027-10-10" missal="1962" />
+      </MemoryRouter>,
+    )
+
+    const cards = await screen.findAllByRole('button', { name: /^\d+/ })
+    expect(cards).toHaveLength(7)
+    expect(requested).toEqual(['/api/tradicional/calendario/2027/10'])
+    expect(within(cards[1]).getByText('Nossa Senhora da Conceição Aparecida')).toBeInTheDocument()
+    expect(within(cards[1]).getByText('1.ª classe · Brasil')).toBeInTheDocument()
+    expect(within(cards[0]).getByText('4.ª classe')).toBeInTheDocument()
+  })
+})

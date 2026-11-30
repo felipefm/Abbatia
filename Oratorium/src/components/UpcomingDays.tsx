@@ -1,11 +1,12 @@
 import { useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
-import type { MonthCalendarDayResponse } from '../api/types'
+import type { MonthCalendarDayResponse, TraditionalMonthDayResponse } from '../api/types'
+import { LAYER_SHORT_LABEL } from '../lib/calendarLayers'
 import { addDays, todayISO } from '../lib/date'
 import { getLiturgicalColorTheme } from '../lib/liturgicalColor'
 import { parseLiturgicalTitle } from '../lib/liturgicalTitle'
-import { findSegment, getLiturgicalYear } from '../lib/liturgicalYear'
-import { useUpcomingDays } from '../hooks/useUpcomingDays'
+import { findSegment, getLiturgicalYear, type Missal } from '../lib/liturgicalYear'
+import { useUpcomingDays, type UpcomingDay } from '../hooks/useUpcomingDays'
 
 /** "Os próximos dias", como no Ordo: uma faixa com os 7 dias seguintes ao
  * dia exibido — número, dia da semana, celebração e grau, com uma barra na
@@ -14,7 +15,10 @@ import { useUpcomingDays } from '../hooks/useUpcomingDays'
  * Dias sem dado real na API (placeholder "Feria do dia") não aparecem como
  * se fossem dado: mostram o tempo litúrgico calculado localmente e a
  * etiqueta "prévia"; se a cor vier verde mas o tempo não for verde
- * (Advento, Quaresma, Natal, Páscoa), usa a cor do tempo. */
+ * (Advento, Quaresma, Natal, Páscoa), usa a cor do tempo.
+ *
+ * No missal de 1962 (`missal="1962"`) os dias vêm do calendário de 1962:
+ * celebração, classe e a camada própria (Brasil/FSSPX) quando é dela. */
 
 const WEEKDAY_SHORT = new Intl.DateTimeFormat('pt-BR', { weekday: 'short', timeZone: 'UTC' })
 
@@ -28,7 +32,27 @@ interface DayView {
   isPreview: boolean
 }
 
-function toView(day: MonthCalendarDayResponse): DayView {
+function toView1962(day: TraditionalMonthDayResponse): DayView {
+  const [year, month, dayOfMonth] = day.date.split('-').map(Number)
+  const dateObj = new Date(Date.UTC(year, month - 1, dayOfMonth))
+  const { celebration } = day
+  const layer = celebration.layer === 'universal' ? '' : ` · ${LAYER_SHORT_LABEL[celebration.layer]}`
+  return {
+    date: day.date,
+    dayNumber: dayOfMonth,
+    weekday: WEEKDAY_SHORT.format(dateObj).replace('.', ''),
+    name: celebration.name,
+    detail: `${celebration.rankLabel}${layer}`,
+    colorHex: getLiturgicalColorTheme(celebration.colors[0] ?? 'Branco').hex,
+    isPreview: false,
+  }
+}
+
+function toView(entry: UpcomingDay): DayView {
+  return entry.missal === '1962' ? toView1962(entry.day) : toViewCurrent(entry.day)
+}
+
+function toViewCurrent(day: MonthCalendarDayResponse): DayView {
   const [year, month, dayOfMonth] = day.date.split('-').map(Number)
   const dateObj = new Date(Date.UTC(year, month - 1, dayOfMonth))
   const parsed = parseLiturgicalTitle(day.liturgicalTitle)
@@ -59,10 +83,10 @@ function toView(day: MonthCalendarDayResponse): DayView {
   }
 }
 
-export function UpcomingDays({ date }: { date: string }) {
+export function UpcomingDays({ date, missal = 'novo' }: { date: string; missal?: Missal }) {
   const navigate = useNavigate()
   const scroller = useRef<HTMLDivElement>(null)
-  const { days, loading, error, retry } = useUpcomingDays(date)
+  const { days, loading, error, retry } = useUpcomingDays(date, missal)
   const tomorrow = addDays(todayISO(), 1)
 
   const scrollBy = (direction: 1 | -1) =>

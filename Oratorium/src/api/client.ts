@@ -3,6 +3,8 @@ import type {
   DevotionalResponse,
   DiaryEntryResponse,
   MonthCalendarResponse,
+  TraditionalDayResponse,
+  TraditionalMonthResponse,
 } from './types'
 
 // Ordem de prioridade: configuração de RUNTIME (window.__ORATORIUM_CONFIG__,
@@ -71,4 +73,14 @@ export function getDiaryEntry(date: string, signal?: AbortSignal): Promise<Diary
 
 export function saveDiaryEntry(date: string, text: string, signal?: AbortSignal): Promise<DiaryEntryResponse> {
   return request<DiaryEntryResponse>(`/api/diary/${date}`, { method: 'PUT', body: { text }, signal })
+}
+
+/** Dia no calendário de 1962, com a Missa em português e latim. */
+export function getTraditionalDay(date: string, signal?: AbortSignal): Promise<TraditionalDayResponse> {
+  return request<TraditionalDayResponse>(`/api/tradicional/${date}`, { signal })
+}
+
+/** Celebração de cada dia de um mês no calendário de 1962 (sem os textos). */
+export function getTraditionalMonth(year: number, month: number, signal?: AbortSignal): Promise<TraditionalMonthResponse> {
+  return request<TraditionalMonthResponse>(`/api/tradicional/calendario/${year}/${month}`, { signal })
 }

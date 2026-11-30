@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useMonthCalendar } from '../hooks/useMonthCalendar'
+import { useTraditionalMonth } from '../hooks/useTraditional'
+import { LAYER_SHORT_LABEL } from '../lib/calendarLayers'
+import type { Missal } from '../lib/liturgicalYear'
+import { parseLiturgicalTitle } from '../lib/liturgicalTitle'
 import { getLiturgicalColorTheme } from '../lib/liturgicalColor'
 import { todayISO } from '../lib/date'
 
@@ -8,6 +12,9 @@ interface MonthCalendarProps {
   /** Data atualmente exibida na página (yyyy-MM-dd) — define o mês inicial
    * mostrado e qual dia aparece destacado. */
   currentDate: string
+  /** Missal escolhido: decide a cor de cada dia. O título (dica ao passar o
+   * mouse) traz os dois missais. */
+  missal?: Missal
 }
 
 const WEEKDAY_LABELS = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S']
@@ -23,8 +30,12 @@ function parseYearMonth(iso: string): { year: number; month: number } {
  * dias (clicar num dia leva pra /dia/{date}) quanto para ver o ritmo do
  * mês. Escondido no mobile (ver `hidden lg:block` abaixo) — nessa largura
  * a navegação do LiturgicalRing (setas, seletor de data, "Voltar para hoje")
- * já cobre a navegação de data sozinha. */
-export function MonthCalendar({ currentDate }: MonthCalendarProps) {
+ * já cobre a navegação de data sozinha.
+ *
+ * Busca o mês nos dois missais: a cor segue o missal escolhido e a dica de
+ * cada dia mostra a celebração nos dois. Se o de 1962 falhar, o calendário
+ * continua com o missal atual (e vice-versa). */
+export function MonthCalendar({ currentDate, missal = 'novo' }: MonthCalendarProps) {
   const navigate = useNavigate()
   const [{ year, month }, setViewDate] = useState(() => parseYearMonth(currentDate))
 
@@ -34,8 +45,16 @@ export function MonthCalendar({ currentDate }: MonthCalendarProps) {
     setViewDate(parseYearMonth(currentDate))
   }, [currentDate])
 
-  const { data, loading, error } = useMonthCalendar(year, month)
+  const current = useMonthCalendar(year, month)
+  const traditional = useTraditionalMonth(year, month)
   const today = todayISO()
+
+  const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate()
+  const currentByDate = new Map(current.data?.days.map((day) => [day.date, day]))
+  const traditionalByDate = new Map(traditional.data?.days.map((day) => [day.date, day]))
+  const chosen = missal === '1962' ? traditional : current
+  const loading = chosen.loading && !chosen.data
+  const error = current.error && traditional.error
 
   const goToMonth = (deltaMonths: number) => {
     setViewDate(({ year: y, month: m }) => {
@@ -83,18 +102,32 @@ export function MonthCalendar({ currentDate }: MonthCalendarProps) {
           <span key={`blank-${index}`} />
         ))}
 
-        {data?.days.map((day) => {
-          const dayNumber = Number(day.date.slice(-2))
-          const isToday = day.date === today
-          const isSelected = day.date === currentDate
-          const theme = getLiturgicalColorTheme(day.liturgicalColor)
+        {!loading && (current.data || traditional.data) && Array.from({ length: daysInMonth }, (_, index) => {
+          const dayNumber = index + 1
+          const iso = `${year}-${String(month).padStart(2, '0')}-${String(dayNumber).padStart(2, '0')}`
+          const isToday = iso === today
+          const isSelected = iso === currentDate
+          const currentDay = currentByDate.get(iso)
+          const traditionalDay = traditionalByDate.get(iso)
+          const color = missal === '1962' ? traditionalDay?.celebration.colors[0] : currentDay?.liturgicalColor
+          const titles = [
+            currentDay &&
+              !parseLiturgicalTitle(currentDay.liturgicalTitle).isPlaceholder &&
+              `Missal atual: ${parseLiturgicalTitle(currentDay.liturgicalTitle).name}`,
+            traditionalDay &&
+              `Missal de 1962: ${traditionalDay.celebration.name}${
+                traditionalDay.celebration.layer === 'universal' ? '' : ` (${LAYER_SHORT_LABEL[traditionalDay.celebration.layer]})`
+              }`,
+          ].filter(Boolean)
+          // Ordem dos títulos: o missal escolhido primeiro.
+          if (missal === '1962') titles.reverse()
 
           return (
             <button
-              key={day.date}
+              key={iso}
               type="button"
-              title={day.liturgicalTitle}
-              onClick={() => navigate(`/dia/${day.date}`)}
+              title={titles.join('\n')}
+              onClick={() => navigate(`/dia/${iso}`)}
               className={`flex flex-col items-center gap-0.5 rounded-lg py-1 text-sm transition hover:bg-black/5 dark:hover:bg-white/5 ${
                 isSelected
                   ? 'bg-amber-100 font-semibold text-amber-900 dark:bg-amber-950/50 dark:text-amber-300'
@@ -102,13 +135,15 @@ export function MonthCalendar({ currentDate }: MonthCalendarProps) {
               } ${isToday && !isSelected ? 'underline decoration-dotted underline-offset-2' : ''}`}
             >
               {dayNumber}
-              <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: theme.hex }} />
+              <span
+                className={`h-1.5 w-1.5 rounded-full ${color ? '' : 'bg-neutral-300 dark:bg-neutral-700'}`}
+                style={color ? { backgroundColor: getLiturgicalColorTheme(color).hex } : undefined}
+              />
             </button>
           )
         })}
 
         {loading &&
-          !data &&
           Array.from({ length: 7 }).map((_, index) => (
             <span key={`skeleton-${index}`} className="py-1 text-sm text-neutral-300 dark:text-neutral-700">
               ⋯
