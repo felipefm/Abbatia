@@ -340,7 +340,8 @@ Oratorium/
     ├── components/
     │   ├── AppHeader.tsx
     │   ├── LiturgicalRing.tsx     ← cabeçalho do dia: anel SVG do ano litúrgico (seletor missal atual/1962),
-    │   │                              dia + título no centro, setas/seletor de data/"Voltar para hoje",
+    │   │                              dia + título no centro, clique/hover/teclado no anel escolhem o dia,
+    │   │                              setas/seletor de data/"Voltar para hoje",
     │   │                              selo de cor; calculado local, sem API (substituiu LiturgicalHeader e DateNav)
     │   ├── SaintCard.tsx, ReadingsList.tsx, HomilyCard.tsx
     │   ├── Card.tsx                ← wrapper compartilhado (borda/padding/eyebrow) por todos os cards

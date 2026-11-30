@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState, type KeyboardEvent, type MouseEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import type { LiturgicalColor } from '../api/types'
 import { addDays, isValidIsoDate, todayISO } from '../lib/date'
@@ -8,10 +8,13 @@ import { daysBetween, findSegment, getLiturgicalYear, type LiturgicalSegment, ty
 /** Cabeçalho do dia: anel do ano litúrgico + navegação de datas.
  *
  * Os tempos ficam em volta de um círculo (1º Domingo do Advento no topo,
- * sentido horário), com o dia exibido marcado sobre o anel e o resumo do dia
- * no centro, entre as setas de dia anterior/seguinte. Embaixo: seletor de
- * data, "Hoje" e o selo da cor litúrgica. Substituiu o antigo
- * LiturgicalHeader + DateNav (removidos).
+ * sentido horário). O anel inteiro é um seletor de dia: passar o mouse
+ * mostra o dia sob o cursor, clicar vai para ele, e com o foco no anel as
+ * setas do teclado andam dia a dia (PageUp/PageDown por semana, Home/End
+ * para o começo/fim do ano). O trecho já percorrido do tempo atual fica em
+ * destaque e uma seta aponta o dia exibido. No centro, o resumo do dia entre
+ * as setas de dia anterior/seguinte; embaixo, seletor de data, "Voltar para
+ * hoje" e o selo da cor litúrgica. Substituiu LiturgicalHeader + DateNav.
  *
  * O seletor alterna a DIVISÃO DOS TEMPOS entre o missal atual e o de 1962.
  * Por enquanto título/cor do dia (vindos da API) são só do missal atual — no
@@ -21,7 +24,7 @@ import { daysBetween, findSegment, getLiturgicalYear, type LiturgicalSegment, ty
 
 const STORAGE_KEY = 'oratorium:anel-missal'
 
-const SIZE = 400
+const SIZE = 440
 const CENTER = SIZE / 2
 const RING_RADIUS = 156
 const RING_WIDTH = 26
@@ -30,10 +33,15 @@ const LABEL_FONT_PX = 10
 const LABEL_CHAR_PX = 7.8 // largura média estimada de um caractere em caixa alta + espaçamento
 const LABEL_GAP_DEG = 3
 const SEGMENT_GAP_DEG = 0.6
+/** Faixa (em raio) que aceita clique/hover: o anel com uma folga para dentro e para fora. */
+const HIT_INNER = RING_RADIUS - RING_WIDTH / 2 - 8
+const HIT_OUTER = OUTER_EDGE + 10
 
 const MONTH_YEAR = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric', timeZone: 'UTC' })
 const WEEKDAY = new Intl.DateTimeFormat('pt-BR', { weekday: 'long', timeZone: 'UTC' })
 const SHORT_DATE = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'short', timeZone: 'UTC' })
+const HOVER_DATE = new Intl.DateTimeFormat('pt-BR', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' })
+const LONG_DATE = new Intl.DateTimeFormat('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 
 function isoToDate(iso: string): Date {
   const [year, month, day] = iso.split('-').map(Number)
@@ -46,6 +54,17 @@ function readStoredMissal(): Missal {
   } catch {
     return 'novo'
   }
+}
+
+/** Mistura a cor com branco (`amount` de 0 a 1) — versão clara da cor
+ * litúrgica para o trecho já percorrido do tempo atual. */
+function lighten(hex: string, amount: number): string {
+  const value = parseInt(hex.slice(1), 16)
+  const channel = (shift: number) => {
+    const c = (value >> shift) & 0xff
+    return Math.round(c + (255 - c) * amount)
+  }
+  return `rgb(${channel(16)}, ${channel(8)}, ${channel(0)})`
 }
 
 /** Ângulo em graus no SVG (0 = direita, 90 = baixo); o ano começa no topo (-90). */
@@ -94,7 +113,7 @@ interface PlacedSegment {
 
 /** Decide onde cada rótulo cabe sem se sobrepor: os tempos mais longos têm
  * prioridade; tenta por fora, depois por dentro; se não couber em nenhuma
- * faixa, o rótulo é omitido (o nome continua na dica e no aria-label). */
+ * faixa, o rótulo é omitido (o nome continua na lista acessível e no hover). */
 function placeSegments(segments: LiturgicalSegment[], yearStart: string, totalDays: number): PlacedSegment[] {
   const placed: PlacedSegment[] = segments.map((segment) => {
     const fromDeg = angleFor(daysBetween(yearStart, segment.start), totalDays)
@@ -133,7 +152,10 @@ interface LiturgicalRingProps {
 
 export function LiturgicalRing({ date, liturgicalTitle, liturgicalColor }: LiturgicalRingProps) {
   const navigate = useNavigate()
+  const svgRef = useRef<SVGSVGElement>(null)
   const [missal, setMissal] = useState<Missal>(readStoredMissal)
+  const [hoverIndex, setHoverIndex] = useState<number | null>(null)
+  const [sliderFocused, setSliderFocused] = useState(false)
 
   const chooseMissal = (value: Missal) => {
     setMissal(value)
@@ -152,8 +174,11 @@ export function LiturgicalRing({ date, liturgicalTitle, liturgicalColor }: Litur
   const isToday = date === today
   const todayInYear = year.start <= today && today <= year.end
 
-  const markerDeg = angleFor(daysBetween(year.start, date) + 0.5, year.totalDays)
+  const dateIndex = daysBetween(year.start, date)
+  const markerDeg = angleFor(dateIndex + 0.5, year.totalDays)
   const [markerX, markerY] = polar(RING_RADIUS, markerDeg)
+  const [arrowTailX, arrowTailY] = polar(OUTER_EDGE + 30, markerDeg)
+  const [arrowHeadX, arrowHeadY] = polar(RING_RADIUS + 12, markerDeg)
   const todayDeg = angleFor(daysBetween(year.start, today) + 0.5, year.totalDays)
   const [todayX, todayY] = polar(OUTER_EDGE + 5, todayDeg)
 
@@ -161,6 +186,47 @@ export function LiturgicalRing({ date, liturgicalTitle, liturgicalColor }: Litur
   const colorTheme = liturgicalColor ? getLiturgicalColorTheme(liturgicalColor) : undefined
   const seasonHex = current ? getLiturgicalColorTheme(current.color).hex : undefined
   const startYear = Number(year.start.slice(0, 4))
+
+  /** Índice do dia (0 = 1º Domingo do Advento) sob o ponto, ou null se o
+   * ponto estiver fora da faixa do anel. */
+  const indexAtPoint = (clientX: number, clientY: number): number | null => {
+    const rect = svgRef.current?.getBoundingClientRect()
+    if (!rect || rect.width === 0) return null
+    const x = ((clientX - rect.left) / rect.width) * SIZE - CENTER
+    const y = ((clientY - rect.top) / rect.height) * SIZE - CENTER
+    const radius = Math.hypot(x, y)
+    if (radius < HIT_INNER || radius > HIT_OUTER) return null
+    const fraction = (((Math.atan2(y, x) * 180) / Math.PI + 90 + 360) % 360) / 360
+    return Math.min(year.totalDays - 1, Math.floor(fraction * year.totalDays))
+  }
+
+  const goToIndex = (index: number) => {
+    const clamped = Math.max(0, Math.min(year.totalDays - 1, index))
+    navigate(`/dia/${addDays(year.start, clamped)}`)
+  }
+
+  const onRingMouseMove = (event: MouseEvent<SVGSVGElement>) => setHoverIndex(indexAtPoint(event.clientX, event.clientY))
+  const onRingClick = (event: MouseEvent<SVGSVGElement>) => {
+    const index = indexAtPoint(event.clientX, event.clientY)
+    if (index !== null) goToIndex(index)
+  }
+
+  const onSliderKeyDown = (event: KeyboardEvent<SVGCircleElement>) => {
+    const steps: Record<string, number> = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageDown: 7, PageUp: -7 }
+    if (event.key in steps) {
+      event.preventDefault()
+      goToIndex(dateIndex + steps[event.key])
+    } else if (event.key === 'Home' || event.key === 'End') {
+      event.preventDefault()
+      goToIndex(event.key === 'Home' ? 0 : year.totalDays - 1)
+    }
+  }
+
+  const hoverIso = hoverIndex !== null ? addDays(year.start, hoverIndex) : null
+  const hoverSegment = hoverIso ? findSegment(year, hoverIso) : undefined
+  const hoverDeg = hoverIndex !== null ? angleFor(hoverIndex + 0.5, year.totalDays) : 0
+  const [hoverX, hoverY] = polar(RING_RADIUS, hoverDeg)
+  const [tipX, tipY] = polar(OUTER_EDGE + 22, hoverDeg)
 
   const toggleClass = (active: boolean) =>
     `rounded-full px-3 py-1 text-xs font-semibold transition ${
@@ -188,8 +254,26 @@ export function LiturgicalRing({ date, liturgicalTitle, liturgicalColor }: Litur
         </div>
       </div>
 
-      <div className="relative mx-auto mt-3 aspect-square w-full max-w-[600px]">
-        <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="h-full w-full" role="group" aria-label={`Tempos do ano litúrgico, ${missal === '1962' ? 'missal de 1962' : 'missal atual'}`}>
+      {/* Atalho acessível para o começo de cada tempo (o anel em si é um seletor de dia). */}
+      <ul className="sr-only" aria-label="Tempos do ano litúrgico">
+        {year.segments.map((segment) => (
+          <li key={segment.key}>
+            <button type="button" onClick={() => navigate(`/dia/${segment.start}`)}>
+              {`${segment.name}: ${SHORT_DATE.format(isoToDate(segment.start))} a ${SHORT_DATE.format(isoToDate(segment.end))}`}
+            </button>
+          </li>
+        ))}
+      </ul>
+
+      <div className="relative mx-auto mt-2 aspect-square w-full max-w-[640px]">
+        <svg
+          ref={svgRef}
+          viewBox={`0 0 ${SIZE} ${SIZE}`}
+          className="h-full w-full"
+          onMouseMove={onRingMouseMove}
+          onMouseLeave={() => setHoverIndex(null)}
+          onClick={onRingClick}
+        >
           <defs>
             {placed.map((item) => {
               if (!item.lane) return null
@@ -208,35 +292,35 @@ export function LiturgicalRing({ date, liturgicalTitle, liturgicalColor }: Litur
 
           <circle cx={CENTER} cy={CENTER} r={INNER_DECOR_RADIUS} fill="none" className="stroke-black/10 dark:stroke-white/10" strokeWidth={1} />
 
-          {placed.map((item) => {
-            const { segment } = item
-            const isCurrent = segment.key === current?.key
-            const label = `${segment.name}: ${SHORT_DATE.format(isoToDate(segment.start))} a ${SHORT_DATE.format(isoToDate(segment.end))}`
-            return (
-              <path
-                key={segment.key}
-                d={arcPath(RING_RADIUS, item.fromDeg + SEGMENT_GAP_DEG, item.toDeg - SEGMENT_GAP_DEG)}
-                fill="none"
-                stroke={getLiturgicalColorTheme(segment.color).hex}
-                strokeWidth={RING_WIDTH}
-                role="link"
-                tabIndex={0}
-                aria-label={`${label}. Ir para o início deste tempo.`}
-                className={`cursor-pointer transition-opacity focus:outline-none ${
-                  isCurrent ? 'opacity-100' : 'opacity-40 hover:opacity-75 focus:opacity-75'
-                }`}
-                onClick={() => navigate(`/dia/${segment.start}`)}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault()
-                    navigate(`/dia/${segment.start}`)
-                  }
-                }}
-              >
-                <title>{label}</title>
-              </path>
-            )
-          })}
+          {placed.map((item) => (
+            <path
+              key={item.segment.key}
+              d={arcPath(RING_RADIUS, item.fromDeg + SEGMENT_GAP_DEG, item.toDeg - SEGMENT_GAP_DEG)}
+              fill="none"
+              stroke={getLiturgicalColorTheme(item.segment.color).hex}
+              strokeWidth={RING_WIDTH}
+              opacity={item.segment.key === current?.key ? 0.7 : 0.4}
+              pointerEvents="none"
+            />
+          ))}
+
+          {/* Trecho já percorrido do tempo atual (do começo dele até o dia exibido), em destaque. */}
+          {current && (
+            <path
+              d={arcPath(
+                RING_RADIUS,
+                angleFor(daysBetween(year.start, current.start), year.totalDays) + SEGMENT_GAP_DEG,
+                Math.max(
+                  angleFor(dateIndex + 1, year.totalDays),
+                  angleFor(daysBetween(year.start, current.start), year.totalDays) + SEGMENT_GAP_DEG + 0.1,
+                ),
+              )}
+              fill="none"
+              stroke={lighten(getLiturgicalColorTheme(current.color).hex, 0.35)}
+              strokeWidth={RING_WIDTH}
+              pointerEvents="none"
+            />
+          )}
 
           {placed
             .filter((item) => item.lane !== null)
@@ -246,6 +330,7 @@ export function LiturgicalRing({ date, liturgicalTitle, liturgicalColor }: Litur
                 aria-hidden="true"
                 fontSize={LABEL_FONT_PX}
                 letterSpacing="0.12em"
+                pointerEvents="none"
                 className={
                   item.segment.key === current?.key
                     ? 'fill-amber-700 font-semibold dark:fill-amber-400'
@@ -258,26 +343,98 @@ export function LiturgicalRing({ date, liturgicalTitle, liturgicalColor }: Litur
               </text>
             ))}
 
-          {todayInYear && !isToday && (
-            <circle cx={todayX} cy={todayY} r={4} className="fill-amber-600 dark:fill-amber-400">
-              <title>Hoje</title>
-            </circle>
-          )}
+          {/* Faixa de clique/hover e seletor por teclado (slider). */}
+          <circle
+            cx={CENTER}
+            cy={CENTER}
+            r={(HIT_INNER + HIT_OUTER) / 2}
+            fill="none"
+            stroke="transparent"
+            strokeWidth={HIT_OUTER - HIT_INNER}
+            className="cursor-pointer focus:outline-none"
+            onFocus={(event) => {
+              // Só mostra o contorno de foco quando ele veio do teclado (não de um clique).
+              let fromKeyboard = true
+              try {
+                fromKeyboard = event.currentTarget.matches(':focus-visible')
+              } catch {
+                // navegador sem :focus-visible: mostra sempre
+              }
+              setSliderFocused(fromKeyboard)
+            }}
+            onBlur={() => setSliderFocused(false)}
+            role="slider"
+            tabIndex={0}
+            aria-label="Dia no ano litúrgico"
+            aria-valuemin={1}
+            aria-valuemax={year.totalDays}
+            aria-valuenow={dateIndex + 1}
+            aria-valuetext={`${LONG_DATE.format(dateObj)}${current ? `, ${current.name}` : ''}`}
+            onKeyDown={onSliderKeyDown}
+          />
 
-          <circle cx={markerX} cy={markerY} r={9} strokeWidth={3.5} className="fill-white stroke-amber-700 dark:fill-neutral-900 dark:stroke-amber-400">
-            <title>Dia exibido</title>
-          </circle>
+          <g pointerEvents="none">
+            {sliderFocused && (
+              <circle
+                className="stroke-amber-500"
+                cx={CENTER}
+                cy={CENTER}
+                r={OUTER_EDGE + 3}
+                fill="none"
+                strokeWidth={1.5}
+                strokeDasharray="3 4"
+              />
+            )}
+
+            {todayInYear && !isToday && (
+              <circle cx={todayX} cy={todayY} r={4} className="fill-amber-600 dark:fill-amber-400">
+                <title>Hoje</title>
+              </circle>
+            )}
+
+            {hoverIso && hoverIso !== date && (
+              <circle cx={hoverX} cy={hoverY} r={7} strokeWidth={2} className="fill-white/40 stroke-white/80" />
+            )}
+
+            <line
+              x1={arrowTailX}
+              y1={arrowTailY}
+              x2={arrowHeadX}
+              y2={arrowHeadY}
+              strokeWidth={2.5}
+              strokeLinecap="round"
+              markerEnd="url(#anel-seta)"
+              className="stroke-amber-700 dark:stroke-amber-400"
+            />
+            <circle cx={markerX} cy={markerY} r={9} strokeWidth={3.5} className="fill-white stroke-amber-700 dark:fill-neutral-900 dark:stroke-amber-400" />
+          </g>
+
+          <defs>
+            <marker id="anel-seta" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" className="fill-amber-700 dark:fill-amber-400" />
+            </marker>
+          </defs>
         </svg>
 
+        {hoverIso && hoverIso !== date && (
+          <div
+            className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-1/2 rounded-full bg-neutral-900 px-2.5 py-1 text-xs font-semibold whitespace-nowrap text-white shadow dark:bg-neutral-100 dark:text-neutral-900"
+            style={{ left: `${(tipX / SIZE) * 100}%`, top: `${(tipY / SIZE) * 100}%` }}
+          >
+            {HOVER_DATE.format(isoToDate(hoverIso))}
+            {hoverSegment && <span className="font-normal opacity-70"> · {hoverSegment.shortName}</span>}
+          </div>
+        )}
+
         <div className="pointer-events-none absolute inset-0">
-          <button type="button" aria-label="Dia anterior" onClick={() => navigate(`/dia/${addDays(date, -1)}`)} className={`${ARROW_CLASS} left-[19%]`}>
+          <button type="button" aria-label="Dia anterior" onClick={() => navigate(`/dia/${addDays(date, -1)}`)} className={`${ARROW_CLASS} left-[21%]`}>
             ‹
           </button>
-          <button type="button" aria-label="Próximo dia" onClick={() => navigate(`/dia/${addDays(date, 1)}`)} className={`${ARROW_CLASS} right-[19%]`}>
+          <button type="button" aria-label="Próximo dia" onClick={() => navigate(`/dia/${addDays(date, 1)}`)} className={`${ARROW_CLASS} right-[21%]`}>
             ›
           </button>
 
-          <div className="absolute inset-x-[29%] inset-y-[24%] flex flex-col items-center justify-center text-center">
+          <div className="absolute inset-x-[30%] inset-y-[25%] flex flex-col items-center justify-center text-center">
             <p className="text-[11px] font-semibold tracking-widest text-neutral-500 uppercase dark:text-neutral-400">
               {WEEKDAY.format(dateObj)}
               {isToday && ' · hoje'}
@@ -302,7 +459,7 @@ export function LiturgicalRing({ date, liturgicalTitle, liturgicalColor }: Litur
         </div>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+      <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
         {/* Input nativo de data: seletor de calendário completo de graça,
          * inclusive no celular (onde o PWA roda). `[color-scheme:dark]` faz o
          * popup respeitar o tema escuro. */}
