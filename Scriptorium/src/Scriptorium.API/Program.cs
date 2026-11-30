@@ -13,6 +13,11 @@ var builder = WebApplication.CreateBuilder(args);
 // consistente entre API e Worker).
 builder.Services.AddScriptoriumApplication();
 
+// Feeds iCal do calendário litúrgico (Exportar / Assinar) e o serviço que os
+// deixa prontos em segundo plano — ver Scriptorium.API/Calendar.
+builder.Services.AddScoped<Scriptorium.API.Calendar.CalendarFeedService>();
+builder.Services.AddHostedService<Scriptorium.API.Calendar.CalendarFeedWarmup>();
+
 // Registra tudo da camada Infrastructure: DbContext (SQLite), scrapers,
 // serviço de tradução (LM Studio) e o repositório. Ver comentários
 // detalhados em Scriptorium.Infrastructure/ServiceCollectionExtensions.cs.
@@ -141,5 +146,8 @@ app.MapCalendarEndpoints();
 app.MapDiaryEndpoints();
 
 app.MapTraditionalEndpoints();
+
+// Registra /api/calendario/{atual|1962}.ics (exportar/assinar).
+app.MapCalendarFeedEndpoints();
 
 app.Run();

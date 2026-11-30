@@ -57,7 +57,26 @@ public static class CalendarEndpoints
             return Results.BadRequest(new { erro = $"Ano inválido: {year}." });
         }
 
-        var firstDayNextMonth = firstDay.AddMonths(1);
+        var days = await BuildDaysAsync(firstDay, firstDay.AddMonths(1), repository, calendarScraper, logger, cancellationToken);
+        return Results.Ok(new MonthCalendarResponse(year, month, days));
+    }
+
+    /// <summary>
+    /// Título e cor de cada dia de <paramref name="from"/> até
+    /// <paramref name="toExclusive"/> (exclusive): do banco quando já
+    /// persistido, senão do gcatholic.org ao vivo; "Feria do dia" quando não
+    /// há dado. Usado pelo calendário do mês e pelo feed iCal.
+    /// </summary>
+    public static async Task<List<MonthCalendarDayResponse>> BuildDaysAsync(
+        DateOnly from,
+        DateOnly toExclusive,
+        IDevotionalRepository repository,
+        ILiturgicalCalendarScraper calendarScraper,
+        ILogger logger,
+        CancellationToken cancellationToken)
+    {
+        var firstDay = from;
+        var firstDayNextMonth = toExclusive;
 
         var persisted = await repository.GetByMonthRangeAsync(firstDay, firstDayNextMonth, cancellationToken);
         var persistedByDate = persisted.ToDictionary(d => d.Date);
@@ -103,6 +122,6 @@ public static class CalendarEndpoints
                 (live?.Color ?? LiturgicalColor.Verde).ToString()));
         }
 
-        return Results.Ok(new MonthCalendarResponse(year, month, days));
+        return days;
     }
 }

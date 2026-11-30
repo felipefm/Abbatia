@@ -2,6 +2,7 @@ import { useRef, useState, type KeyboardEvent, type MouseEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import type { LiturgicalColor, TraditionalCelebrationResponse } from '../api/types'
 import { useMissal } from '../hooks/useMissal'
+import { MissalToggle } from './MissalToggle'
 import { LAYER_LABEL } from '../lib/calendarLayers'
 import { addDays, isPlausibleDate, relativeDayLabel, todayISO } from '../lib/date'
 import { getLiturgicalColorTheme } from '../lib/liturgicalColor'
@@ -155,7 +156,7 @@ interface LiturgicalRingProps {
 export function LiturgicalRing({ date, liturgicalTitle, liturgicalColor, traditional }: LiturgicalRingProps) {
   const navigate = useNavigate()
   const svgRef = useRef<SVGSVGElement>(null)
-  const [missal, chooseMissal] = useMissal()
+  const [missal] = useMissal()
   const [hoverIndex, setHoverIndex] = useState<number | null>(null)
   const [sliderFocused, setSliderFocused] = useState(false)
 
@@ -232,13 +233,6 @@ export function LiturgicalRing({ date, liturgicalTitle, liturgicalColor, traditi
   const [hoverX, hoverY] = polar(RING_RADIUS, hoverDeg)
   const [tipX, tipY] = polar(OUTER_EDGE + 22, hoverDeg)
 
-  const toggleClass = (active: boolean) =>
-    `rounded-full px-3 py-1 text-xs font-semibold transition ${
-      active
-        ? 'bg-amber-700 text-white dark:bg-amber-500 dark:text-neutral-950'
-        : 'text-neutral-600 hover:bg-black/5 dark:text-neutral-300 dark:hover:bg-white/5'
-    }`
-
   return (
     <header
       aria-label="Ano litúrgico"
@@ -248,14 +242,7 @@ export function LiturgicalRing({ date, liturgicalTitle, liturgicalColor, traditi
         <p className="text-xs font-semibold tracking-wide text-amber-700 uppercase dark:text-amber-400">
           Ano litúrgico {startYear}–{startYear + 1}
         </p>
-        <div className="flex gap-1 rounded-full border border-black/10 p-0.5 dark:border-white/10" role="group" aria-label="Divisão dos tempos">
-          <button type="button" aria-pressed={missal === 'novo'} onClick={() => chooseMissal('novo')} className={toggleClass(missal === 'novo')}>
-            Missal atual
-          </button>
-          <button type="button" aria-pressed={missal === '1962'} onClick={() => chooseMissal('1962')} className={toggleClass(missal === '1962')}>
-            Missal de 1962
-          </button>
-        </div>
+        <MissalToggle label="Divisão dos tempos" />
       </div>
 
       {/* Atalho acessível para o começo de cada tempo (o anel em si é um seletor de dia). */}
