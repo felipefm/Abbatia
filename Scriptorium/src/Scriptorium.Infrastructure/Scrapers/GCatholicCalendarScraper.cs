@@ -58,6 +58,14 @@ public class GCatholicCalendarScraper(
     // ajustado no futuro para processar dias em paralelo também).
     private readonly ConcurrentDictionary<int, Task<HtmlDocument?>> _yearDocumentCache = new();
 
+    // Quando o download de um ano FALHA, guardamos a hora da falha e só
+    // tentamos de novo depois deste intervalo — para que um mês inteiro do
+    // calendário (até 31 chamadas seguidas) não bata 31 vezes no site fora do
+    // ar, mas também para que a falha NÃO fique cacheada para sempre (ver
+    // Bug #11 em docs/04-inteligencia-de-codigo.md).
+    private static readonly TimeSpan RetryAfterFailure = TimeSpan.FromMinutes(5);
+    private readonly ConcurrentDictionary<int, DateTimeOffset> _yearFailedAt = new();
+
     public async Task<LiturgicalCalendarScrapeResult?> GetForDateAsync(DateOnly date, CancellationToken cancellationToken)
     {
         var document = await GetOrLoadYearDocumentAsync(date.Year, cancellationToken);
@@ -74,17 +82,29 @@ public class GCatholicCalendarScraper(
             return null;
         }
 
+        // Dias com mais de uma celebração possível (ex.: féria + memória
+        // facultativa) vêm em VÁRIAS linhas: a linha com o id só tem as
+        // células de data (rowspan="N") e cada celebração fica numa linha
+        // seguinte, sem id — a PRIMEIRA delas é a celebração principal do dia.
+        // Sem isto, esses dias caíam em "Feria do dia" + Verde (Bug #12).
+        var contentRow = row;
+        if (row.SelectSingleNode(".//p[contains(@class,'indent')]") is null
+            && row.SelectSingleNode("following-sibling::tr[1]") is { } firstCelebrationRow)
+        {
+            contentRow = firstCelebrationRow;
+        }
+
         // Classes de cor são exatamente uma destas 6 (sem sufixo numérico) —
         // por isso comparamos com igualdade exata em vez de "contains", que
         // também bateria acidentalmente com as classes de tamanho de fonte
         // "feast1", "feast2", "feast3", "feast4" usadas para o NOME da celebração.
-        var colorSpan = row.SelectSingleNode(
+        var colorSpan = contentRow.SelectSingleNode(
             ".//span[@class='feastw' or @class='feastg' or @class='feastv' " +
             "or @class='feastr' or @class='feastp' or @class='feastb']");
         var colorClass = colorSpan?.GetAttributeValue("class", string.Empty);
         var color = MapColor(colorClass);
 
-        var nameNode = row.SelectSingleNode(".//p[contains(@class,'indent')]");
+        var nameNode = contentRow.SelectSingleNode(".//p[contains(@class,'indent')]");
         var celebrationName = nameNode is null
             ? $"Feria do dia {date:dd/MM/yyyy}"
             : HtmlTextExtractor.CleanText(nameNode.InnerText);
@@ -92,23 +112,50 @@ public class GCatholicCalendarScraper(
         // O rank só existe como um <a class="feast" title="..."> quando há
         // uma celebração especial; em dias comuns de Tempo Comum essa célula
         // fica vazia — title é null nesse caso, o que é o comportamento correto.
-        var rankNode = row.SelectSingleNode(".//a[@class='feast']");
+        var rankNode = contentRow.SelectSingleNode(".//a[@class='feast']");
         var rank = rankNode?.GetAttributeValue("title", string.Empty);
 
         return new LiturgicalCalendarScrapeResult(color, celebrationName, rank);
     }
 
-    private Task<HtmlDocument?> GetOrLoadYearDocumentAsync(int year, CancellationToken cancellationToken)
+    private async Task<HtmlDocument?> GetOrLoadYearDocumentAsync(int year, CancellationToken cancellationToken)
     {
+        if (_yearFailedAt.TryGetValue(year, out var failedAt) && DateTimeOffset.UtcNow - failedAt < RetryAfterFailure)
+        {
+            return null;
+        }
+
         // GetOrAdd com uma factory que retorna Task garante que, mesmo se
         // duas chamadas concorrentes pedirem o mesmo ano ao mesmo tempo,
         // apenas UM download real acontece — a segunda chamada simplesmente
         // aguarda a mesma Task já em andamento (padrão comum de
         // "single-flight" para caches assíncronos em .NET).
-        return _yearDocumentCache.GetOrAdd(year, y => LoadYearDocumentAsync(y, cancellationToken));
+        //
+        // O download compartilhado NÃO recebe o CancellationToken de quem o
+        // disparou: se aquela requisição for cancelada (ex.: o navegador
+        // aborta o fetch do calendário ao trocar de mês), o download continua
+        // para os demais. Cada chamador só para de ESPERAR (WaitAsync).
+        // Antes, o cancelamento de uma requisição virava uma Task cancelada
+        // guardada no cache para sempre (Bug #11).
+        var load = _yearDocumentCache.GetOrAdd(year, LoadYearDocumentAsync);
+        var document = await load.WaitAsync(cancellationToken);
+
+        if (document is null)
+        {
+            // Falhou: tira do cache (só se ainda for esta mesma Task) para a
+            // próxima tentativa, depois do intervalo, baixar de novo.
+            _yearDocumentCache.TryRemove(new KeyValuePair<int, Task<HtmlDocument?>>(year, load));
+            _yearFailedAt[year] = DateTimeOffset.UtcNow;
+        }
+        else
+        {
+            _yearFailedAt.TryRemove(year, out _);
+        }
+
+        return document;
     }
 
-    private async Task<HtmlDocument?> LoadYearDocumentAsync(int year, CancellationToken cancellationToken)
+    private async Task<HtmlDocument?> LoadYearDocumentAsync(int year)
     {
         var httpClient = httpClientFactory.CreateClient(HttpClientName);
         var cycle = ComputeSundayCycle(year);
@@ -116,13 +163,18 @@ public class GCatholicCalendarScraper(
 
         try
         {
-            var html = await httpClient.GetStringAsync(url, cancellationToken);
+            // Sem token do chamador (ver GetOrLoadYearDocumentAsync); o limite
+            // de tempo é o Timeout do HttpClient nomeado "GCatholic".
+            var html = await httpClient.GetStringAsync(url, CancellationToken.None);
             var document = new HtmlDocument();
             document.LoadHtml(html);
             return document;
         }
-        catch (HttpRequestException ex)
+        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
         {
+            // TaskCanceledException aqui só pode ser o Timeout do HttpClient.
+            // Nunca deixamos a Task falhar/cancelar: devolvemos null para o
+            // chamador tratar (e tirar do cache).
             logger.LogWarning(ex, "Falha ao baixar calendário litúrgico de {Ano} (ciclo {Ciclo}) em gcatholic.org.", year, cycle);
             return null;
         }

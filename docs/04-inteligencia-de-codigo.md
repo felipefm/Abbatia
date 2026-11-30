@@ -565,6 +565,56 @@ via `localhost:8110` no mesmo host), comparando o status de
 `/calendar/2026/8` (500) contra `/today` (200) pra isolar que o problema
 era específico desse endpoint, não da API como um todo.
 
+### Bug #11 — Um único fetch cancelado envenenava o calendário do ano inteiro
+
+**Sintoma observado**: o calendário mensal do Oratorium mostrava dias como
+"Feria do dia dd/mm/aaaa" em **Verde** em pleno Advento (9–12/12/2026), no
+1º de janeiro (Santa Maria, Mãe de Deus) e em toda a Semana Santa de 2027 —
+enquanto o devocional DESSES MESMOS dias (`/api/devotional/{data}`) vinha
+certo. O log da API tinha 263 avisos "Falha ao buscar cor litúrgica ao
+vivo", todos `TaskCanceledException`.
+
+**Causa raiz**: `GCatholicCalendarScraper` (singleton) guarda em cache a
+`Task` do download da página do ano inteiro (`GetOrAdd`), mas criava essa
+Task com o `CancellationToken` de QUEM PEDIU PRIMEIRO. O `useMonthCalendar`
+do Oratorium aborta o fetch ao trocar de mês (AbortController) → o
+ASP.NET cancela a requisição → o download compartilhado era cancelado → a
+Task CANCELADA ficava no cache para sempre (até reiniciar a API). Todo dia
+daquele ano ainda não persistido no banco passava a cair no fallback
+"Feria do dia" + Verde. Além disso, `LoadYearDocumentAsync` só tratava
+`HttpRequestException`; uma falha de rede tratada também ficava cacheada
+como `null` para sempre.
+
+**Correção**: o download compartilhado não recebe mais o token do chamador
+(usa o Timeout do HttpClient); cada chamador só para de esperar
+(`WaitAsync(token)`). Se o download falhar, a Task sai do cache e o ano só
+é tentado de novo depois de 5 minutos (evita 31 tentativas seguidas num mês
+com o site fora do ar). `CalendarEndpoints` também passou a interromper o
+loop do mês quando o PRÓPRIO cliente cancela, em vez de seguir registrando
+um aviso por dia.
+
+**Como foi encontrado/validado**: reproduzido numa API isolada (porta 8198,
+cópia do banco): aquecer a API, cancelar um `GET /calendar/2027/1` no meio
+do download (`curl --max-time 1`) e pedir o mês de novo — imagem antiga:
+29 de 31 dias "Feria do dia"; imagem corrigida: dados reais. Os 4 smoke
+tests do Oratorium passaram contra a API corrigida.
+
+### Bug #12 — Dias com mais de uma celebração caíam em "Feria do dia" + Verde
+
+**Sintoma observado**: mesmo com o Bug #11 corrigido, ~8 dias por mês
+continuavam "Feria do dia" Verde — ex.: 07/01/2027, que é tempo do Natal
+(branco).
+
+**Causa raiz**: no gcatholic.org, dias com mais de uma celebração possível
+(féria + memória facultativa) ocupam VÁRIAS linhas: a linha com
+`id="MMDD"` só tem as células de data (`rowspan="3"`) e cada celebração
+vem numa linha seguinte, sem id. O scraper só lia a linha com id.
+
+**Correção**: se a linha com id não tem celebração, usa a linha seguinte
+(a primeira celebração = a principal do dia) para cor, nome e rank.
+Resultado no teste isolado: 0 de 31 dias "Feria do dia" em jan/2027, dez/2026
+e mar/2027 (Advento roxo, Semana Santa correta).
+
 ---
 
 ## 4. Limitações conhecidas e assumidas conscientemente
