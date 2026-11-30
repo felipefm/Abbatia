@@ -171,6 +171,19 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IMartyrologySource, DivinumOfficiumMartyrology>();
         services.AddSingleton<IDivineOfficeSource, DivinumOfficiumOffice>();
 
+        // PAPA — textos do dia e busca semântica do Vatican-Scraper (outro
+        // projeto do homelab), ligados por chaves (seção "Papa").
+        services.Configure<Papal.VaticanScraperOptions>(configuration.GetSection(Papal.VaticanScraperOptions.SectionName));
+        services.AddHttpClient(Papal.VaticanScraperSource.HttpClientName, (serviceProvider, client) =>
+        {
+            var options = serviceProvider
+                .GetRequiredService<Microsoft.Extensions.Options.IOptions<Papal.VaticanScraperOptions>>()
+                .Value;
+            client.BaseAddress = new Uri(options.BaseUrl.TrimEnd('/') + "/");
+            client.Timeout = TimeSpan.FromSeconds(options.TimeoutSeconds);
+        });
+        services.AddSingleton<IPapalDocumentsSource, Papal.VaticanScraperSource>();
+
         // CALENDÁRIO DE 1962 — serviço interno Calendario1962 (Missalemeum +
         // patch em português, no próprio homelab; ver Calendario1962/README.md)
         // ---------------------------------------------------------------

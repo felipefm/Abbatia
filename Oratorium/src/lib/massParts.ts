@@ -6,7 +6,7 @@ import { READING_TYPE_LABEL } from './readingLabels'
 export function currentMassParts(devotional: DevotionalResponse): MassPart[] {
   return [
     ...devotional.readings.map((reading) => ({ id: `leitura-${reading.type}`, label: READING_TYPE_LABEL[reading.type] })),
-    ...(devotional.homily ? [{ id: 'homily', label: 'Homilia do Papa' }] : []),
+    { id: 'papa', label: 'O Papa' },
     ...(devotional.saint ? [{ id: 'saint', label: 'Santo do dia' }] : []),
   ]
 }

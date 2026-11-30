@@ -1,5 +1,5 @@
 /// <reference types="@testing-library/jest-dom" />
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, render, screen, within } from '@testing-library/react'
 import type { DevotionalResponse } from '../api/types'
 import { CurrentMass } from './CurrentMass'
@@ -18,8 +18,23 @@ const ANDRE: DevotionalResponse = {
   otherSaints: [],
 }
 
+function json(body: unknown) {
+  return new Response(JSON.stringify(body), { status: 200, headers: { 'Content-Type': 'application/json' } })
+}
+
 describe('CurrentMass', () => {
-  afterEach(() => cleanup())
+  beforeEach(() => {
+    vi.stubGlobal('fetch', vi.fn(async () =>
+      json({
+        date: '2026-11-30', papaDoDia: true, papaSobreOEvangelho: false, available: true, related: null,
+        documents: [], others: [{ title: 'Aos participantes na plenária', category: 'outros', sourceUrl: 'https://www.vatican.va/x', awaitingTranslation: true }],
+      }),
+    ))
+  })
+  afterEach(() => {
+    cleanup()
+    vi.unstubAllGlobals()
+  })
 
   it('mostra o quadro do dia no mesmo desenho do missal de 1962', () => {
     render(<CurrentMass devotional={ANDRE} />)
@@ -35,18 +50,20 @@ describe('CurrentMass', () => {
       '1ª Leitura',
       'Salmo Responsorial',
       'Evangelho',
-      'Homilia do Papa',
+      'O Papa',
       'Santo do dia',
     ])
   })
 
-  it('cada leitura num card com a referência ao lado do título', () => {
+  it('cada leitura num card com a referência ao lado do título', async () => {
     render(<CurrentMass devotional={ANDRE} />)
 
     const gospel = screen.getByRole('heading', { name: 'Evangelho' }).closest('section')!
     expect(gospel).toHaveAttribute('id', 'leitura-Evangelho')
     expect(within(gospel).getByText('Mt 4,18-22')).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Homilia na festa' })).toBeInTheDocument()
+    // Sem textos do Vatican-Scraper no dia, aparece a homilia antiga do banco.
+    expect(await screen.findByRole('heading', { name: 'Homilia na festa' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Aos participantes na plenária' })).toBeInTheDocument()
   })
 
   it('dia sem título real usa o nome do tempo e não inventa grau', () => {

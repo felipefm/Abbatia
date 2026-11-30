@@ -4,10 +4,11 @@ import { currentMassParts } from '../lib/massParts'
 import { READING_TYPE_LABEL } from '../lib/readingLabels'
 import { MassHeader, MassSection, READING_TEXT } from './mass/MassLayout'
 import { Paragraphs } from './Paragraphs'
+import { PopeSection } from './PopeSection'
 
 /** Missa do dia no missal atual, no mesmo desenho da de 1962
  * (TraditionalMass): quadro do dia (celebração, cor, grau, partes) e um card
- * por parte — as leituras, a homilia do Papa (quando houve) e o santo do dia. */
+ * por parte — as leituras, os textos do Papa no dia (PopeSection) e o santo do dia. */
 
 interface CurrentMassProps {
   devotional: DevotionalResponse
@@ -42,24 +43,9 @@ export function CurrentMass({ devotional, seasonName }: CurrentMassProps) {
         ))}
       </div>
 
-      {homily && (
-        <MassSection id="homily" eyebrow="Homilia do Papa" label={homily.title}>
-          {homily.isAwaitingTranslation && (
-            <p className="mb-4 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800 dark:bg-amber-950/40 dark:text-amber-300">
-              Tradução para português ainda pendente — texto exibido no idioma original.
-            </p>
-          )}
-          <Paragraphs text={homily.displayText} className={READING_TEXT} />
-          <a
-            href={homily.sourceUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-4 inline-block text-sm text-amber-700 underline decoration-dotted underline-offset-4 dark:text-amber-400"
-          >
-            Ver fonte original no vatican.va →
-          </a>
-        </MassSection>
-      )}
+      {/* Textos do Papa no dia (Vatican-Scraper); a homilia antiga do banco fica de reserva. */}
+      <PopeSection date={devotional.date} fallbackHomily={homily} />
+
 
       {saint && (
         <MassSection id="saint" eyebrow="Santo do dia" label={saint.name}>

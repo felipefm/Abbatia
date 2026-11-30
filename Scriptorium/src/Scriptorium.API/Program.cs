@@ -150,4 +150,7 @@ app.MapTraditionalEndpoints();
 // Registra /api/calendario/{atual|1962}.ics (exportar/assinar).
 app.MapCalendarFeedEndpoints();
 
+// Registra /api/papa/{data} (textos do Papa via Vatican-Scraper).
+app.MapPapaEndpoints();
+
 app.Run();

@@ -2,6 +2,7 @@ import type {
   ApiErrorBody,
   MartyrologyResponse,
   OfficeHourResponse,
+  PapaDayResponse,
   DevotionalResponse,
   DiaryEntryResponse,
   MonthCalendarResponse,
@@ -88,6 +89,11 @@ export function saveDiaryEntry(date: string, text: string, signal?: AbortSignal)
 /** Dia no calendário de 1962, com a Missa em português e latim. */
 export function getTraditionalDay(date: string, signal?: AbortSignal): Promise<TraditionalDayResponse> {
   return request<TraditionalDayResponse>(`/api/tradicional/${date}`, { signal })
+}
+
+/** O Papa no dia: homilia, Angelus, audiência e (se ligado) o magistério sobre o Evangelho. */
+export function getPapaDay(date: string, signal?: AbortSignal): Promise<PapaDayResponse> {
+  return request<PapaDayResponse>(`/api/papa/${date}`, { signal })
 }
 
 /** Uma Hora do Ofício Divino (matinas, laudes, prima, terca, sexta, noa, vesperas, completas). */
