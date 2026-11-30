@@ -1,7 +1,7 @@
 import { useRef, useState, type KeyboardEvent, type MouseEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import type { LiturgicalColor } from '../api/types'
-import { addDays, isValidIsoDate, todayISO } from '../lib/date'
+import { addDays, isPlausibleDate, relativeDayLabel, todayISO } from '../lib/date'
 import { getLiturgicalColorTheme } from '../lib/liturgicalColor'
 import { parseLiturgicalTitle } from '../lib/liturgicalTitle'
 import { daysBetween, findSegment, getLiturgicalYear, type LiturgicalSegment, type Missal } from '../lib/liturgicalYear'
@@ -443,8 +443,12 @@ export function LiturgicalRing({ date, liturgicalTitle, liturgicalColor }: Litur
 
           <div className="absolute inset-x-[30%] inset-y-[25%] flex flex-col items-center justify-center text-center">
             <p className="text-[11px] font-semibold tracking-widest text-neutral-500 uppercase dark:text-neutral-400">
-              {WEEKDAY.format(dateObj)}
-              {isToday && ' · hoje'}
+              {WEEKDAY.format(dateObj)} ·{' '}
+              {/* Fora de hoje, a distância fica em destaque — para nunca parecer que
+               * a página está mostrando o dia de hoje quando não está. */}
+              <span className={isToday ? undefined : 'rounded-full bg-amber-100 px-1.5 py-0.5 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300'}>
+                {relativeDayLabel(date, today)}
+              </span>
             </p>
             <p className="font-serif-reading text-6xl leading-none text-neutral-900 xl:text-7xl dark:text-neutral-50">{dateObj.getUTCDate()}</p>
             <p className="mt-1 font-serif-reading text-sm text-neutral-600 italic xl:text-base dark:text-neutral-400">{MONTH_YEAR.format(dateObj)}</p>
@@ -487,7 +491,7 @@ export function LiturgicalRing({ date, liturgicalTitle, liturgicalColor }: Litur
           type="date"
           value={date}
           onChange={(event) => {
-            if (isValidIsoDate(event.target.value)) {
+            if (isPlausibleDate(event.target.value)) {
               navigate(`/dia/${event.target.value}`)
             }
           }}
@@ -498,7 +502,7 @@ export function LiturgicalRing({ date, liturgicalTitle, liturgicalColor }: Litur
           <button
             type="button"
             onClick={() => navigate('/hoje')}
-            className="rounded-full px-3 py-1.5 text-sm font-semibold text-amber-700 underline decoration-dotted underline-offset-4 dark:text-amber-400"
+            className="rounded-full bg-amber-700 px-4 py-1.5 text-sm font-semibold text-white transition hover:bg-amber-800 dark:bg-amber-500 dark:text-neutral-950 dark:hover:bg-amber-400"
           >
             Voltar para hoje
           </button>

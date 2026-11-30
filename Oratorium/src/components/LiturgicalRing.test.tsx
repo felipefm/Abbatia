@@ -132,6 +132,17 @@ describe('LiturgicalRing', () => {
     expect(location()).toHaveTextContent('/dia/2027-04-04')
   })
 
+  it('fora de hoje, mostra em destaque a distância até hoje (ex.: "há 26 anos")', () => {
+    renderRing('2000-01-01')
+    expect(screen.getByText(/^há \d+ anos$/)).toBeInTheDocument()
+  })
+
+  it('o campo de data ignora anos parciais enquanto se digita (ex.: 0202)', () => {
+    renderRing()
+    fireEvent.change(screen.getByLabelText('Escolher outra data'), { target: { value: '0202-11-30' } })
+    expect(location()).toHaveTextContent('/dia/2026-11-29')
+  })
+
   it('"Voltar para hoje" só aparece fora do dia de hoje e leva para /hoje', () => {
     renderRing('2000-01-01')
 
