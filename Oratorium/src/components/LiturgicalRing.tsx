@@ -188,7 +188,7 @@ export function LiturgicalRing({ date, liturgicalTitle, liturgicalColor }: Litur
         </div>
       </div>
 
-      <div className="relative mx-auto mt-3 aspect-square w-full max-w-[440px]">
+      <div className="relative mx-auto mt-3 aspect-square w-full max-w-[600px]">
         <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="h-full w-full" role="group" aria-label={`Tempos do ano litúrgico, ${missal === '1962' ? 'missal de 1962' : 'missal atual'}`}>
           <defs>
             {placed.map((item) => {
@@ -282,11 +282,11 @@ export function LiturgicalRing({ date, liturgicalTitle, liturgicalColor }: Litur
               {WEEKDAY.format(dateObj)}
               {isToday && ' · hoje'}
             </p>
-            <p className="font-serif-reading text-6xl leading-none text-neutral-900 dark:text-neutral-50">{dateObj.getUTCDate()}</p>
-            <p className="mt-1 font-serif-reading text-sm text-neutral-600 italic dark:text-neutral-400">{MONTH_YEAR.format(dateObj)}</p>
+            <p className="font-serif-reading text-6xl leading-none text-neutral-900 xl:text-7xl dark:text-neutral-50">{dateObj.getUTCDate()}</p>
+            <p className="mt-1 font-serif-reading text-sm text-neutral-600 italic xl:text-base dark:text-neutral-400">{MONTH_YEAR.format(dateObj)}</p>
             <span className="my-2 h-px w-10 bg-black/10 dark:bg-white/15" />
             {missal === 'novo' && liturgicalTitle ? (
-              <h1 className="line-clamp-3 font-serif-reading text-lg leading-snug font-semibold text-neutral-900 sm:text-xl dark:text-neutral-50">
+              <h1 className="line-clamp-3 font-serif-reading text-lg leading-snug font-semibold text-neutral-900 sm:text-xl xl:text-2xl dark:text-neutral-50">
                 {liturgicalTitle}
               </h1>
             ) : null}

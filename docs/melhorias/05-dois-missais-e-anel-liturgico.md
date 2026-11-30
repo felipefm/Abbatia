@@ -186,6 +186,30 @@ um dia o Ordo sair do ar. Isso entra na Fase 0 (validar) e na Fase 2
 - Partituras, idem.
 - Tudo atrás de flag de configuração; falha nunca bloqueia o devocional.
 
+## Recursos da página inicial do Ordo (pedido em 30/11/2026)
+
+Elementos da página inicial do Ordo que o Oratorium ainda não tem, e em que
+fase cada um entra:
+
+| Recurso do Ordo | O que é | Fase | Observação |
+|---|---|---|---|
+| Selos do dia (cor, classe, tipo) | "Vermelho · 2.ª classe · Festa" sob o anel | 1c (cor/tipo, missal atual) e 4 (classe, 1962) | O missal atual não tem "classe"; tem grau (Solenidade/Festa/Memória), que já vem no título da API ("… - Festa \| …") e pode ser extraído. Classe é do 1962 |
+| Atalhos do dia | Textos da Missa · Ofício do dia · Vida do santo · Martirológio | 4 e 5 | "Vida do santo" já existe (card do santo); os outros dependem do Divinum Officium |
+| **Os próximos dias** | Faixa com os 7 dias seguintes: número, dia da semana, celebração, classe, barra na cor | **1b (já dá para fazer)** | O endpoint `/api/devotional/calendar/{ano}/{mês}` já devolve título e cor de cada dia; classe entra na Fase 4 |
+| Hub de seções | Cards Calendário / Missal / Breviário / Santos com subpáginas | 5 | Cada item vira uma rota nova no Oratorium |
+| Calendário › O mês, O ano em gráfico, Tempos litúrgicos | Páginas de calendário | 1b/5 | "O ano em gráfico" é o anel (feito); "O mês" amplia o `MonthCalendar` |
+| Calendário › Todos os próprios, Código de rubricas | Próprios (Brasil/FSSPX) e rubricas de 1960 | 5 | Depende da importação das camadas (Fase 0/2) |
+| Missal › Missa do dia, votivas, defuntos, orações, bênçãos | Textos | 3/5 | Divinum Officium |
+| Breviário › Ofício do dia, Ofício parvo, defuntos, apêndice | Horas | 5 | Maior esforço (outro parser e muita tela) |
+| Santos › Índice, Nossa Senhora, por data, por lugar, por século, Martirológio | Santoral | 5 | Mescla Canção Nova + calendário 1962 + Divinum Officium |
+| Ferramentas › Exportar, Assinar (iCal) | Exportação | 5 | Gerado dos próprios dados |
+| Ferramentas › Integrar num site, API | Embutir/API | — | O Scriptorium já é uma API; documentar se for útil |
+| Ferramentas › Locais de Missa, Scriptura | Links externos do Ordo | — | Fora do escopo (são serviços da FSSPX) |
+
+Próximo passo sugerido: **Fase 1b — "Os próximos dias"** (faixa abaixo do
+anel, dados que já existem, sem depender do 1962) e **1c — selos do dia**
+(cor + grau do missal atual).
+
 ## Mapa das seções do Ordo
 
 | Seção do Ordo | Como trazer | Observação |
