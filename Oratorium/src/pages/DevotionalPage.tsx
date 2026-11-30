@@ -4,6 +4,7 @@ import { useMissal } from '../hooks/useMissal'
 import { useTraditionalDay } from '../hooks/useTraditional'
 import { TraditionalMass } from '../components/TraditionalMass'
 import { MartyrologyCard } from '../components/MartyrologyCard'
+import { OfficeLinksCard } from '../components/OfficeLinksCard'
 import { TwoMissalsCard } from '../components/sidebar/TwoMissalsCard'
 import { LiturgicalRing } from '../components/LiturgicalRing'
 import { UpcomingDays } from '../components/UpcomingDays'
@@ -52,6 +53,7 @@ export function DevotionalPage() {
       ? [
           { id: 'missa-1962', label: 'Missa de 1962' },
           ...traditionalDay.sections.map((section) => ({ id: `missa-${section.id}`, label: section.label })),
+          { id: 'oficio', label: 'Ofício do dia' },
           { id: 'martirologio', label: 'Martirológio' },
         ]
       : []
@@ -86,6 +88,7 @@ export function DevotionalPage() {
             {traditional.loading && <LoadingState slow={false} />}
             {traditional.error && !traditional.loading && <ErrorState error={traditional.error} onRetry={traditional.retry} />}
             {traditionalDay && <TraditionalMass key={traditionalDay.date} day={traditionalDay} />}
+            <OfficeLinksCard date={displayDate} />
             <MartyrologyCard date={displayDate} />
           </>
         ) : (

@@ -4,6 +4,7 @@ import { DevotionalPage } from './pages/DevotionalPage'
 import { MonthPage } from './pages/MonthPage'
 import { VotivePage } from './pages/VotivePage'
 import { SaintsPage } from './pages/SaintsPage'
+import { OfficePage } from './pages/OfficePage'
 
 export default function App() {
   return (
@@ -16,6 +17,9 @@ export default function App() {
         <Route path="/mes" element={<MonthPage />} />
         <Route path="/mes/:yearMonth" element={<MonthPage />} />
         <Route path="/santos" element={<SaintsPage />} />
+        <Route path="/oficio" element={<OfficePage />} />
+        <Route path="/oficio/:date" element={<OfficePage />} />
+        <Route path="/oficio/:date/:hour" element={<OfficePage />} />
         <Route path="/missal/votivas" element={<VotivePage />} />
         <Route path="/missal/votivas/:id" element={<VotivePage />} />
         <Route path="*" element={<Navigate to="/hoje" replace />} />

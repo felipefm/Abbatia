@@ -1,6 +1,7 @@
 import type {
   ApiErrorBody,
   MartyrologyResponse,
+  OfficeHourResponse,
   DevotionalResponse,
   DiaryEntryResponse,
   MonthCalendarResponse,
@@ -87,6 +88,11 @@ export function saveDiaryEntry(date: string, text: string, signal?: AbortSignal)
 /** Dia no calendário de 1962, com a Missa em português e latim. */
 export function getTraditionalDay(date: string, signal?: AbortSignal): Promise<TraditionalDayResponse> {
   return request<TraditionalDayResponse>(`/api/tradicional/${date}`, { signal })
+}
+
+/** Uma Hora do Ofício Divino (matinas, laudes, prima, terca, sexta, noa, vesperas, completas). */
+export function getOfficeHour(date: string, hour: string, signal?: AbortSignal): Promise<OfficeHourResponse> {
+  return request<OfficeHourResponse>(`/api/tradicional/oficio/${date}/${hour}`, { signal })
 }
 
 /** Martirológio Romano (1962) dos santos do dia. */

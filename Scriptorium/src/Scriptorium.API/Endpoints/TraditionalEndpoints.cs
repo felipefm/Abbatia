@@ -31,6 +31,19 @@ public static class TraditionalEndpoints
             .Produces(StatusCodes.Status400BadRequest)
             .Produces(StatusCodes.Status503ServiceUnavailable);
 
+        group.MapGet("/oficio/horas", () => Results.Ok(OfficeHour.All.Select(hour => new OfficeHourInfoResponse(hour.Id, hour.Label)).ToList()))
+            .WithName("GetOfficeHours")
+            .WithSummary("As Horas do Ofício Divino (matinas, laudes, prima, terca, sexta, noa, vesperas, completas).")
+            .Produces<IReadOnlyList<OfficeHourInfoResponse>>(StatusCodes.Status200OK);
+
+        group.MapGet("/oficio/{date}/{hour}", GetOfficeHourAsync)
+            .WithName("GetOfficeHour")
+            .WithSummary("Uma Hora do Ofício Divino (Breviário de 1962) em português, com latim onde falta tradução.")
+            .Produces<OfficeHourResponse>(StatusCodes.Status200OK)
+            .Produces(StatusCodes.Status400BadRequest)
+            .Produces(StatusCodes.Status404NotFound)
+            .Produces(StatusCodes.Status503ServiceUnavailable);
+
         group.MapGet("/santoral", (SantoralCatalog catalog) => Results.Ok(catalog.Entries
                 .Select(entry => new SantoralEntryResponse(entry.MonthDay, entry.Name, entry.Title, entry.Kind, entry.Layer, entry.IsMarian))
                 .ToList()))
@@ -95,6 +108,35 @@ public static class TraditionalEndpoints
         }
 
         return Results.Ok(new TraditionalMonthResponse(year, month, days.Select(ToMonthDay).ToList()));
+    }
+
+    private static async Task<IResult> GetOfficeHourAsync(string date, string hour, IDivineOfficeSource source, CancellationToken cancellationToken)
+    {
+        if (!DateOnly.TryParseExact(date, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var day))
+        {
+            return Results.BadRequest(new { erro = $"Formato de data inválido: '{date}'. Use AAAA-MM-DD." });
+        }
+
+        var officeHour = OfficeHour.Find(hour);
+        if (officeHour is null)
+        {
+            return Results.NotFound(new { erro = $"Hora desconhecida: '{hour}'. Use {string.Join(", ", OfficeHour.All.Select(h => h.Id))}." });
+        }
+
+        var result = await source.GetHourAsync(day, officeHour, cancellationToken);
+        if (result is null)
+        {
+            return Results.Json(new { erro = "O Ofício está indisponível no momento." },
+                statusCode: StatusCodes.Status503ServiceUnavailable);
+        }
+
+        return Results.Ok(new OfficeHourResponse(
+            result.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+            officeHour.Id,
+            officeHour.Label,
+            result.Sections.Select(section => new OfficeSectionResponse(
+                section.Heading, section.Note,
+                section.Lines.Select(line => new OfficeLineResponse(line.Kind, line.Label, line.Text)).ToList())).ToList()));
     }
 
     private static async Task<IResult> GetMartyrologyAsync(string date, IMartyrologySource source, CancellationToken cancellationToken)

@@ -1,0 +1,894 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML><HEAD>
+
+  <META NAME="Resource-type" CONTENT="Document">
+  <META NAME="description" CONTENT="Divine Office">
+  <META NAME="keywords" CONTENT="Divine Office, Breviarium, Liturgy, Traditional, Zsolozsma">
+  <META NAME="Copyright" CONTENT="Like GNU">
+  <meta name="color-scheme" content="dark light">
+  <STYLE>
+    /* https://www.30secondsofcode.org/css/s/offscreen/ */
+    .offscreen {
+      border: 0;
+      clip: rect(0 0 0 0);
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      padding: 0;
+      position: absolute;
+      width: 1px;
+    }
+    h1, h2 {
+      text-align: center;
+      font-weight: normal;
+    }
+    h2 {
+      margin-top: 4ex;
+      color: maroon;
+      font-size: 112%;
+      font-weight: bold;
+      font-style: italic;
+    }
+    p {
+      color: black;
+    }
+    a:link { color: blue; }
+    a:visited { color: blue; }
+    body {
+      background: #eeeeee;
+    }
+    .contrastbg { background: white; }
+    .nigra { color: black; }
+    .lw .gloss { display: none; }
+    body.interlinear-hint .lw { cursor: pointer; }
+    body.interlinear-hint .lw.revealed .gloss { display: inline; font-size: 0.85em; font-weight: normal; font-style: normal; }
+    body.interlinear-all .lw .gloss { display: inline; font-size: 0.85em; font-weight: normal; font-style: normal; }
+    body.interlinear-all .lw.learned .gloss { display: none; }
+    body.interlinear-all .lw { cursor: pointer; }
+    @media (prefers-color-scheme: dark) {
+      body {
+        background: black;
+        color: white;
+      }
+      table { color: white; }
+      a:link { color: #AFAFFF; }
+      a:visited { color: #AFAFFF; }
+      p { color: white; }
+      .contrastbg {
+        background: #3F3F3F;
+        color: white;
+      }
+      .nigra {  color: white;  }
+      }
+  </STYLE>
+  <TITLE>Divinum Officium Matutinum</TITLE>
+<SCRIPT TYPE='text/JavaScript' LANGUAGE='JavaScript1.2'>
+
+//position
+function startup() {
+  if (!"") {
+    var d = new Date();
+    var day = d.getDate();
+    document.forms[0].browsertime.value = (d.getMonth() + 1) + "-" + day + "-" + d.getFullYear();
+    if (!"12-01-2026") {
+      var a = (day > 01) ? "-+" : (day < 01) ? "--" : "";
+      document.forms[0].date.value = document.forms[0].browsertime.value + a;
+      if (a) document.forms[0].submit();
+    }
+  }
+  var i = 1;
+  while (i <= 0) {
+    a = document.getElementById('L' + i);
+    i++;
+    if (a) a.scrollIntoView();
+  }
+}
+
+//call a setup table
+function pset(p) {
+  clearradio();
+  
+  var pc = document.createElement("input");
+  pc.setAttribute("type", "hidden");
+  pc.setAttribute("name", "pcommand");
+  pc.setAttribute("value", "pray" + document.forms[0].command.value);
+  document.forms[0].appendChild(pc);
+  document.forms[0].command.value = "setup" + p;
+  document.forms[0].submit();
+}
+
+//call an individual hora
+function hset(p, d) {
+  clearradio();
+
+  if (p != 'Laudes' && d) {
+    document.forms[0].date.value = d;
+    document.forms[0].caller.value = 1;
+  }
+  if (0) {document.forms[0].caller.value = 1;}
+  document.forms[0].command.value = "pray" + p;
+  document.forms[0].action = "officium.pl";
+  document.forms[0].target = "_self"
+  document.forms[0].submit();
+}
+
+// call appendix
+function appendix(a) {
+  document.forms[0].command.value = "Appendix " + a;
+  console.log(document.forms[0].command.value);
+  document.forms[0].submit();
+}
+
+// Jump straight to an hour of the Office for the Dead.
+function defunctorum(hour) {
+  clearradio();
+
+  document.forms[0].caller.value = 1;
+  document.forms[0].votive.value = "C9";
+  document.forms[0].command.value = "pray" + hour;
+  document.forms[0].action = "officium.pl";
+  document.forms[0].target = "_self"
+  document.forms[0].submit();
+}
+
+//calls compare
+function callcompare() {
+  document.forms[0].action = "Cofficium.pl";
+  document.forms[0].target = "_self"
+  document.forms[0].submit();
+}
+//to prevent inhearitance of popup
+function clearradio() {
+  var a= document.forms[0].popup;
+  if (a) a.value = 0;
+  document.forms[0].action = "officium.pl";
+  document.forms[0].target = "_self"
+  return;
+}
+
+// set a popup tab
+function linkit(name,ind,lang) {
+  document.forms[0].popup.value = name;
+  document.forms[0].popuplang.value=lang;
+  document.forms[0].expandnum.value=ind;
+  if (ind == 0) {
+     document.forms[0].action = 'popup.pl';
+     document.forms[0].target = '_BLANK';
+  } else {
+     var c = document.forms[0].command.value;
+     if (!c.match('pray')) document.forms[0].command.value = "pray" + c;
+  }
+  document.forms[0].submit();
+}
+
+//finishing horas back to main page
+function okbutton() {
+  document.forms[0].action = "officium.pl";
+  document.forms[0].target = "_self"
+  document.forms[0].command.value = '';
+  document.forms[0].submit();
+}
+
+//restart the programlet if parameter change
+function parchange() {
+  var c = document.forms[0].command.value;
+  if (c && !c.match("change")) {
+     clearradio();
+  }
+  if (c && !c.match("pray")) document.forms[0].command.value = "pray" + c;
+  document.forms[0].submit();
+}
+
+//calls kalendar
+function callkalendar(mode) {
+  document.forms[0].action = 'kalendar.pl';
+  document.forms[0].target = "_self"
+  if (mode == 'kalendar') {
+    document.forms[0].kmonth.value = 15;
+    document.forms[0].submit();
+  }
+  document.forms[0].submit();
+}
+
+// for Cofficium
+function callbrevi(date) {
+  document.forms[0].date.value = date;
+  document.forms[0].action = 'officium.pl'
+  document.forms[0].target = "_self"
+  document.forms[0].submit();
+}
+
+//calls missa
+function callmissa() {
+  document.forms[0].action = "../missa/missa.pl";
+  if (document.forms[0].command.value != "") {
+    document.forms[0].command.value = "praySanctaMissa"
+  }
+  document.forms[0].target = "_self"
+  document.forms[0].submit();
+}
+
+function prevnext(ch) {
+  var dat = document.forms[0].date.value;
+  var adat = dat.split('-');
+  var mtab = new Array(31,28,31,30,31,30,31,31,30,31,30,31);
+  var m = eval(adat[0]);
+  var d = eval(adat[1]);
+  var y = eval(adat[2]);
+  var c = eval(ch);
+
+  var leapyear = 0;
+  if ((y % 4) == 0) leapyear = 1;
+  if ((y % 100) == 0) leapyear = 0;
+  if ((y % 400) == 0) leapyear = 1;
+  if (leapyear) mtab[1] = 29;
+  d = d + c;
+  if (d < 1) {
+    m--;
+	if (m < 1) {y--; m = 12;}
+	d = mtab[m-1];
+  }
+  if (d > mtab[m-1]) {
+    m++;
+	  d = 1;
+	  if (m > 12) {y++; m = 1;}
+  }
+  document.forms[0].date.value = m + "-" + d + "-" + y;
+}
+
+function applyLearnedWords() {
+  var learned = JSON.parse(localStorage.getItem('learnedWords') || '[]');
+  document.querySelectorAll('.lw').forEach(function(el) {
+    if (learned.indexOf(el.childNodes[0].textContent.toLowerCase()) !== -1) {
+      el.classList.add('learned');
+    }
+  });
+}
+
+function dismissGloss(el) {
+  var word = el.childNodes[0].textContent.toLowerCase();
+  var learned = JSON.parse(localStorage.getItem('learnedWords') || '[]');
+  var idx = learned.indexOf(word);
+  if (idx === -1) {
+    learned.push(word);
+  } else {
+    learned.splice(idx, 1);
+  }
+  localStorage.setItem('learnedWords', JSON.stringify(learned));
+  var hidden = idx === -1;
+  document.querySelectorAll('.lw').forEach(function(e) {
+    if (e.childNodes[0].textContent.toLowerCase() === word) {
+      e.classList.toggle('learned', hidden);
+    }
+  });
+}
+
+function resetLearnedWords() {
+  localStorage.removeItem('learnedWords');
+  document.querySelectorAll('.lw.learned').forEach(function(el) {
+    el.classList.remove('learned');
+  });
+}
+
+function toggleInterlinear() {
+  var on = document.body.classList.toggle('interlinear');
+  var toggle = document.getElementById('interlinear-toggle');
+  if (toggle) {
+    toggle.textContent = on ? 'Interlinear: on' : 'Interlinear: off';
+  }
+  var form = document.querySelector('form');
+  if (form) {
+    var data = new FormData(form);
+    data.set('interlinear', on ? '1' : '0');
+    fetch(form.action, { method: 'POST', body: data });
+  }
+}
+document.addEventListener('DOMContentLoaded', function() {
+  applyLearnedWords();
+  function handleGlossTap(e) {
+    var lw = e.target.closest && e.target.closest('.lw');
+    if (!lw) return;
+    if (document.body.classList.contains('interlinear-hint')) {
+      e.preventDefault();
+      lw.classList.toggle('revealed');
+    } else if (document.body.classList.contains('interlinear-all')) {
+      e.preventDefault();
+      dismissGloss(lw);
+    }
+  }
+  document.addEventListener('click', handleGlossTap);
+  document.addEventListener('touchend', handleGlossTap);
+});
+</SCRIPT>
+</HEAD>
+<BODY  onload="startup()"; onresize="layoutChant()">
+<FORM ACTION="officium.pl" METHOD="post" TARGET="_self">
+<P ALIGN=CENTER><FONT COLOR="purple">Feria III infra Hebdomadam I Adventus</FONT>&emsp;<SPAN STYLE="font-size:82%;"><SPAN STYLE="color:maroon;">III. classis</SPAN></SPAN></P>
+<H1><FONT COLOR='MAROON' SIZE='+1'><B><I>Divinum Officium</I></B></FONT>&nbsp;<FONT COLOR='RED' SIZE='+1'>Rubrics 1960 - 1960</FONT></H1>
+<P ALIGN=CENTER><A HREF="#" onclick="callcompare()">Compare</A>
+&ensp;
+<A HREF="#" onclick="callmissa();">Sancta Missa</A>
+&ensp;
+<LABEL FOR="date" CLASS="offscreen">Date</LABEL>
+<INPUT TYPE="TEXT" ID="date" NAME="date" VALUE="12-01-2026" SIZE="10">
+<A HREF="#" onclick="prevnext(-1)">&darr;</A>
+<INPUT TYPE="submit" NAME="SUBMIT" VALUE=" " onclick="parchange();">
+<A HREF="#" onclick="prevnext(1)">&uarr;</A>
+&ensp;
+<A HREF="#" onclick="callkalendar();">Ordo</A>
+&ensp;
+<A HREF="#" onclick="callkalendar('kalendar');">Kalendarium</A>
+&ensp;
+<A HREF="#" onclick="pset('parameters')">Options</A>
+&ensp;
+<!-- interlinear controls (re-enable in officium_html.pl if needed)
+<A HREF="#" id="interlinear-toggle" onclick="toggleInterlinear()">Interlinear: on</A>
+&ensp;
+<A HREF="#" onclick="resetLearnedWords()">Reset learned</A>
+-->
+</P>
+<H2 ID='Matutinumtop'>Ad Matutinum</H2>
+<TABLE BORDER='1' ALIGN='CENTER' CELLPADDING='8' WIDTH='100%'  class="contrastbg"><TR><TD VALIGN='TOP' WIDTH='100%' ID='Matutinum1'><DIV ALIGN='right'><FONT SIZE='1' COLOR='green'><A HREF='#Matutinumtop'>Top</A>&nbsp;&nbsp;<A HREF='#Matutinum2'>Next</A></FONT></DIV>
+<FONT SIZE='+1' COLOR="red"><B><I>Início</I></B></FONT> 
+<br/>
+<FONT COLOR="red"><I>℣.</I></FONT> Abri, Senhor, <span style='color:red; font-size:1.25em'>+</span> os meus lábios.<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> E a minha boca anunciará o vosso louvor.<br/>
+<FONT COLOR="red"><I>℣.</I></FONT> Deus, <span style='color:red; font-size:1.25em'>✠</span> vinde em meu auxílio.<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> Senhor, apressai-Vos em socorrer-me.<br/>
+<FONT SIZE='+2' COLOR="red"><B><I>G</I></B></FONT>lória ao Pai, e ao Filho, * e ao Espírito Santo.<br/>
+Como era no princípio, agora e sempre, * e por todos os séculos dos séculos. Amém.<br/>
+<FONT SIZE='+2' COLOR="red"><B><I>A</I></B></FONT>leluia.<br/>
+</TD>
+</TR>
+<TR><TD VALIGN='TOP' WIDTH='100%' ID='Matutinum2'><DIV ALIGN='right'><FONT SIZE='1' COLOR='green'><A HREF='#Matutinumtop'>Top</A>&nbsp;&nbsp;<A HREF='#Matutinum3'>Next</A></FONT></DIV>
+<FONT SIZE='+1' COLOR="red"><B><I>Invitatório</I></B></FONT> <FONT SIZE='-1' >{Antífona do Saltério do tempo correspondente}</FONT>
+<br/>
+<FONT COLOR="red"><I>Ant.</I></FONT> Ao Senhor, o Rei que há-de vir, * Vinde, adoremos.<br/>
+<FONT COLOR="red"><I>Ant.</I></FONT> Ao Senhor, o Rei que há-de vir, * Vinde, adoremos.<br/>
+<FONT SIZE='+2' COLOR="red"><B><I>V</I></B></FONT>inde, exultemos no Senhor, cantemos com júbilo a Deus, nosso Salvador: apresentemo-nos diante d’Ele em acção de graças, e celebremo-l’O com salmos.<br/>
+<FONT COLOR="red"><I>Ant.</I></FONT> Ao Senhor, o Rei que há-de vir, * Vinde, adoremos.<br/>
+<FONT SIZE='+2' COLOR="red"><B><I>P</I></B></FONT>orque o Senhor é o grande Deus, e o Rei grande sobre todos os deuses, porque o Senhor não rejeitará o seu povo: pois na sua mão estão todos os confins da terra, e Ele contempla as alturas dos montes.<br/>
+<FONT COLOR="red"><I>Ant.</I></FONT>  Vinde, adoremos.<br/>
+<FONT SIZE='+2' COLOR="red"><B><I>P</I></B></FONT>orque seu é o mar, e Ele o fez, e as suas mãos fundaram a terra árida <FONT SIZE='1' COLOR="red">(genuflecte-se)</FONT> vinde, adoremos e prostremo-nos diante de Deus: choremos diante do Senhor que nos fez, porque Ele é o Senhor, nosso Deus; e nós somos o seu povo e as ovelhas do seu pasto.<br/>
+<FONT COLOR="red"><I>Ant.</I></FONT> Ao Senhor, o Rei que há-de vir, * Vinde, adoremos.<br/>
+<FONT SIZE='+2' COLOR="red"><B><I>H</I></B></FONT>oje, se ouvirdes a sua voz, não endureçais os vossos corações, como quando me provocaram à ira, no dia da tentação no deserto: onde vossos pais me tentaram, me provaram e viram as minhas obras.<br/>
+<FONT COLOR="red"><I>Ant.</I></FONT>  Vinde, adoremos.<br/>
+<FONT SIZE='+2' COLOR="red"><B><I>Q</I></B></FONT>uarenta anos estive próximo desta geração, e disse: Sempre estes erram no coração, eles, porém, não conheceram os meus caminhos: aos quais jurei na minha ira: Não entrarão no meu repouso.<br/>
+<FONT COLOR="red"><I>Ant.</I></FONT> Ao Senhor, o Rei que há-de vir, * Vinde, adoremos.<br/>
+<FONT COLOR="red"><I>℣.</I></FONT> Glória ao Pai, e ao Filho, * e ao Espírito Santo.<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> Como era no princípio, agora e sempre, * e por todos os séculos dos séculos. Amém.<br/>
+<FONT COLOR="red"><I>Ant.</I></FONT>  Vinde, adoremos.<br/>
+<FONT COLOR="red"><I>Ant.</I></FONT> Ao Senhor, o Rei que há-de vir, * Vinde, adoremos.<br/>
+</TD>
+</TR>
+<TR><TD VALIGN='TOP' WIDTH='100%' ID='Matutinum3'><DIV ALIGN='right'><FONT SIZE='1' COLOR='green'><A HREF='#Matutinumtop'>Top</A>&nbsp;&nbsp;<A HREF='#Matutinum4'>Next</A></FONT></DIV>
+<FONT SIZE='+1' COLOR="red"><B><I>Hino</I></B></FONT> <FONT SIZE='-1' >{do Saltério do tempo correspondente}</FONT>
+<br/>
+<FONT SIZE='+2' COLOR="red"><B><I>Ó</I></B></FONT> Verbo do alto, que procedeis<br/>
+Do seio do Pai eterno,<br/>
+E, nascido, socorreis o mundo<br/>
+No correr fugaz do tempo:<br/>
+ <br/>
+<FONT SIZE='+1' COLOR="red"><B><I>I</I></B></FONT>luminai agora os corações,<br/>
+E abrasai-os com o vosso amor;<br/>
+Para que o coração, deixando o que é caduco,<br/>
+Seja cheio da delícia do céu.<br/>
+ <br/>
+<FONT SIZE='+1' COLOR="red"><B><I>P</I></B></FONT>ara que, quando o tribunal do Juiz<br/>
+Condenar ao fogo os culpados,<br/>
+E a voz amiga chamar<br/>
+Os piedosos ao céu que lhes é devido,<br/>
+ <br/>
+<FONT SIZE='+1' COLOR="red"><B><I>N</I></B></FONT>ão sejamos, pasto das chamas,<br/>
+Revolvidos entre negros turbilhões,<br/>
+Mas, admitidos à face de Deus,<br/>
+Gozemos das alegrias do céu.<br/>
+ <br/>
+<FONT SIZE='+1' COLOR="red"><B><I>A</I></B></FONT>o Pai, e juntamente ao Filho,<br/>
+E a Vós, ó Espírito Santo,<br/>
+Como foi, seja perpetuamente,<br/>
+Por todos os séculos, a glória.<br/>
+Amém.<br/>
+</TD>
+</TR>
+<TR><TD VALIGN='TOP' WIDTH='100%' ID='Matutinum4'><DIV ALIGN='right'><FONT SIZE='1' COLOR='green'><A HREF='#Matutinumtop'>Top</A>&nbsp;&nbsp;<A HREF='#Matutinum5'>Next</A></FONT></DIV>
+<FONT SIZE='+1' COLOR="red"><B><I>Salmos com leituras</I></B></FONT> <FONT SIZE='-1' >{Antífonas do Saltério do tempo correspondente}</FONT>
+<br/>
+<FONT COLOR="red"><I>Ao Noturno</I></FONT><br/>
+<FONT COLOR="red"><I>Ant.</I></FONT> Expugnai, Senhor, * os que me combatem.<br/>
+<FONT COLOR="red"><I>Salmo 34(1-10)</I></FONT><FONT SIZE='-1' > [1]</FONT><br/>
+<FONT SIZE='1' COLOR="red">34:1</FONT> Julgai, ó Senhor, os que me fazem mal, * expugnai os que me combatem.<br/>
+<FONT SIZE='1' COLOR="red">34:2</FONT> Tomai as vossas armas e o vosso escudo: * e levantai-Vos em meu socorro.<br/>
+<FONT SIZE='1' COLOR="red">34:3</FONT> Tirai da espada e cortai a passagem àqueles que me perseguem: * dizei à minha alma: eu sou a tua salvação.<br/>
+<FONT SIZE='1' COLOR="red">34:4</FONT> Sejam confundidos e envergonhados * os que buscam a minha vida.<br/>
+<FONT SIZE='1' COLOR="red">34:4</FONT> Retrocedam e sejam confundidos * os que tramam males contra mim.<br/>
+<FONT SIZE='1' COLOR="red">34:5</FONT> Tornem-se como o pó levado pelo vento: * e o anjo do Senhor os restrinja.<br/>
+<FONT SIZE='1' COLOR="red">34:6</FONT> Torne-se o seu caminho tenebroso e escorregadio: * e o anjo do Senhor os persiga.<br/>
+<FONT SIZE='1' COLOR="red">34:7</FONT> Porquanto sem causa e para minha ruína eles esconderam um laço: * sem causa insultaram a minha alma.<br/>
+<FONT SIZE='1' COLOR="red">34:8</FONT> A ruína que ignora venha sobre ele e a rede que escondeu o prenda: * e caia no próprio laço que armou.<br/>
+<FONT SIZE='1' COLOR="red">34:9</FONT> Minha alma, porém, exultar-se-á no Senhor: * e porá as suas delícias na sua salvação.<br/>
+<FONT SIZE='1' COLOR="red">34:10</FONT> Todos meus ossos dirão: * Senhor, quem a Vós é semelhante?<br/>
+<FONT SIZE='1' COLOR="red">34:10</FONT> Livrais o desvalido das mãos dos mais fortes que ele: * o necessitado e o pobre dos que o roubam.<br/>
+<FONT COLOR="red"><I>℣.</I></FONT> Glória ao Pai, e ao Filho, * e ao Espírito Santo.<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> Como era no princípio, agora e sempre, * e por todos os séculos dos séculos. Amém.<br/>
+<FONT COLOR="red"><I>Ant.</I></FONT> Expugnai, Senhor, os que me combatem.<br/>
+</TD>
+</TR>
+<TR><TD VALIGN='TOP' WIDTH='100%' ID='Matutinum5'><DIV ALIGN='right'><FONT SIZE='1' COLOR='green'><A HREF='#Matutinumtop'>Top</A>&nbsp;&nbsp;<A HREF='#Matutinum6'>Next</A></FONT></DIV>
+<FONT COLOR="red"><I>Ant.</I></FONT> Resgatai a minha alma * das suas maldades, Senhor.<br/>
+<FONT COLOR="red"><I>Salmo 34(11-17)</I></FONT><FONT SIZE='-1' > [2]</FONT><br/>
+<FONT SIZE='1' COLOR="red">34:11</FONT> Levantaram-se testemunhas iníquas, * interrogaram-me sobre o que ignorava.<br/>
+<FONT SIZE='1' COLOR="red">34:12</FONT> Repagaram-me o bem com o mal: * para a esterilização da minha alma.<br/>
+<FONT SIZE='1' COLOR="red">34:13</FONT> Eu, porém, quando eles me eram incómodos, * vestia-me de cilício.<br/>
+<FONT SIZE='1' COLOR="red">34:13</FONT> Humilhava a minha alma com o jejum: * e a minha oração dava voltas no meu peito.<br/>
+<FONT SIZE='1' COLOR="red">34:14</FONT> Como a um próximo e um irmão, assim fazia: * humilhava-me assim como quem está em lamentação e tristeza.<br/>
+<FONT SIZE='1' COLOR="red">34:15</FONT> Alegraram-se e juntaram-se contra mim: * amontoaram-se sobre mim flagelos, que ignorava.<br/>
+<FONT SIZE='1' COLOR="red">34:16</FONT> Foram dissipados, mas não se arrependeram, tentaram-me, insultaram-me com escárnios: * rangeram contra mim os seus dentes.<br/>
+<FONT SIZE='1' COLOR="red">34:17</FONT> Senhor, olhareis até quando? * Resgatai a minha alma da sua malícia: a minha única dos leões.<br/>
+<FONT COLOR="red"><I>℣.</I></FONT> Glória ao Pai, e ao Filho, * e ao Espírito Santo.<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> Como era no princípio, agora e sempre, * e por todos os séculos dos séculos. Amém.<br/>
+<FONT COLOR="red"><I>Ant.</I></FONT> Resgatai a minha alma das suas maldades, Senhor.<br/>
+</TD>
+</TR>
+<TR><TD VALIGN='TOP' WIDTH='100%' ID='Matutinum6'><DIV ALIGN='right'><FONT SIZE='1' COLOR='green'><A HREF='#Matutinumtop'>Top</A>&nbsp;&nbsp;<A HREF='#Matutinum7'>Next</A></FONT></DIV>
+<FONT COLOR="red"><I>Ant.</I></FONT> Levantai-Vos, Senhor, * e ao meu julgamento atendei.<br/>
+<FONT COLOR="red"><I>Salmo 34(18-28)</I></FONT><FONT SIZE='-1' > [3]</FONT><br/>
+<FONT SIZE='1' COLOR="red">34:18</FONT> Glorificar-Vos-ei numa grande igreja, * num povo sério Vos louvarei.<br/>
+<FONT SIZE='1' COLOR="red">34:19</FONT> Não regozijem sobre mim os que me atacam injustamente: * que me odeiam sem causa e piscam os olhos em troça.<br/>
+<FONT SIZE='1' COLOR="red">34:20</FONT> Porque, de facto, me dirigiam palavras de paz: * mas, falando na ira da terra, maquinavam enganos.<br/>
+<FONT SIZE='1' COLOR="red">34:21</FONT> Sua boca alargaram contra mim: * e disseram: bem, bem, os nossos olhos viram!<br/>
+<FONT SIZE='1' COLOR="red">34:22</FONT> Vistes-o, Senhor, não silencieis: * Senhor, não Vos aparteis de mim.<br/>
+<FONT SIZE='1' COLOR="red">34:23</FONT> Levantai-Vos e ao meu julgamento atendei: * à minha causa, Deus meu e Senhor meu.<br/>
+<FONT SIZE='1' COLOR="red">34:24</FONT> Julgai-me segundo a vossa justiça, Senhor, Deus meu, * e não se alegrem eles de mim.<br/>
+<FONT SIZE='1' COLOR="red">34:25</FONT> Não digam em seus corações: bem, bem, conseguimos o que desejávamos: * nem digam: nós o devorámos!<br/>
+<FONT SIZE='1' COLOR="red">34:26</FONT> Fiquem envergonhados e confundidos todos * os que se congratulam dos meus males.<br/>
+<FONT SIZE='1' COLOR="red">34:26</FONT> Sejam vestidos de confusão e de vergonha * os que falam com orgulho contra mim.<br/>
+<FONT SIZE='1' COLOR="red">34:27</FONT> Exultem-se e alegrem-se os que querem a minha justiça: * e digam sempre os que desejam a paz do seu servo: glorificado seja o Senhor.<br/>
+<FONT SIZE='1' COLOR="red">34:28</FONT> Minha língua proclamará a vossa justiça, * o vosso louvor todo o dia.<br/>
+<FONT COLOR="red"><I>℣.</I></FONT> Glória ao Pai, e ao Filho, * e ao Espírito Santo.<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> Como era no princípio, agora e sempre, * e por todos os séculos dos séculos. Amém.<br/>
+<FONT COLOR="red"><I>Ant.</I></FONT> Levantai-Vos, Senhor, e ao meu julgamento atendei.<br/>
+</TD>
+</TR>
+<TR><TD VALIGN='TOP' WIDTH='100%' ID='Matutinum7'><DIV ALIGN='right'><FONT SIZE='1' COLOR='green'><A HREF='#Matutinumtop'>Top</A>&nbsp;&nbsp;<A HREF='#Matutinum8'>Next</A></FONT></DIV>
+<FONT COLOR="red"><I>Ant.</I></FONT> Não invejes * o que tem prosperidade e obra a iniquidade.<br/>
+<FONT COLOR="red"><I>Salmo 36(1-15)</I></FONT><FONT SIZE='-1' > [4]</FONT><br/>
+<FONT SIZE='1' COLOR="red">36:1</FONT> Não imites os malignos: * nem invejes os que obram a iniquidade.<br/>
+<FONT SIZE='1' COLOR="red">36:2</FONT> Porque eles velozmente secarão como feno: * e como as verdes ervas logo murcharão.<br/>
+<FONT SIZE='1' COLOR="red">36:3</FONT> No Senhor espera e faz o bem: * e habitarás na terra e as suas riquezas sustentar-te-ão.<br/>
+<FONT SIZE='1' COLOR="red">36:4</FONT> Põe as tuas delícias no Senhor: * e Ele dar-te-á as petições de teu coração.<br/>
+<FONT SIZE='1' COLOR="red">36:5</FONT> Expõe o teu caminho ao Senhor e n’Ele espera: * e Ele procederá.<br/>
+<FONT SIZE='1' COLOR="red">36:6</FONT> Fará brilhar como luz a tua justiça e o teu juízo como o meio-dia: * sê obediente ao Senhor e roga-Lhe.<br/>
+<FONT SIZE='1' COLOR="red">36:7</FONT> Não invejes o que tem prosperidade no seu caminho: * o homem que comete injustiças.<br/>
+<FONT SIZE='1' COLOR="red">36:8</FONT> Guarda-te da ira e deixa a fúria: * não queiras ser rival em vileza.<br/>
+<FONT SIZE='1' COLOR="red">36:9</FONT> Porque os que cometem maldades serão exterminados: * mas os que esperam no Senhor herdarão a terra.<br/>
+<FONT SIZE='1' COLOR="red">36:10</FONT> Ainda um pouco e não mais existirá o pecador: * e procurarás o seu lugar e não o acharás.<br/>
+<FONT SIZE='1' COLOR="red">36:11</FONT> Porém, os mansos a terra herdarão: * e deleitar-se-ão na abundância da paz.<br/>
+<FONT SIZE='1' COLOR="red">36:12</FONT> O pecador observará o justo: * e rangerá com os dentes contra ele.<br/>
+<FONT SIZE='1' COLOR="red">36:13</FONT> O Senhor, porém, zombará dele: * porque vê que seu dia há-de chegar.<br/>
+<FONT SIZE='1' COLOR="red">36:14</FONT> Os pecadores desembainharam a espada: * estenderam o seu arco,<br/>
+<FONT SIZE='1' COLOR="red">36:14</FONT> Para arruinarem o pobre e o indigente: * para assassinarem os rectos de coração.<br/>
+<FONT SIZE='1' COLOR="red">36:15</FONT> Sua espada trespasse o seu próprio coração: * e seja quebrado o seu arco.<br/>
+<FONT COLOR="red"><I>℣.</I></FONT> Glória ao Pai, e ao Filho, * e ao Espírito Santo.<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> Como era no princípio, agora e sempre, * e por todos os séculos dos séculos. Amém.<br/>
+<FONT COLOR="red"><I>Ant.</I></FONT> Não invejes o que tem prosperidade e obra a iniquidade.<br/>
+</TD>
+</TR>
+<TR><TD VALIGN='TOP' WIDTH='100%' ID='Matutinum8'><DIV ALIGN='right'><FONT SIZE='1' COLOR='green'><A HREF='#Matutinumtop'>Top</A>&nbsp;&nbsp;<A HREF='#Matutinum9'>Next</A></FONT></DIV>
+<FONT COLOR="red"><I>Ant.</I></FONT> Os braços dos pecadores * serão quebrados, mas o Senhor fortalece os justos.<br/>
+<FONT COLOR="red"><I>Salmo 36(16-29)</I></FONT><FONT SIZE='-1' > [5]</FONT><br/>
+<FONT SIZE='1' COLOR="red">36:16</FONT> Mais vale o pouco do justo, * que as muitas riquezas dos pecadores.<br/>
+<FONT SIZE='1' COLOR="red">36:17</FONT> Porque os braços dos pecadores serão quebrados: * mas o Senhor fortalece os justos.<br/>
+<FONT SIZE='1' COLOR="red">36:18</FONT> O Senhor conhece os dias dos que são imaculados: * e eterna será a herança deles.<br/>
+<FONT SIZE='1' COLOR="red">36:19</FONT> Não serão confundidos no tempo mau e nos dias de fome estarão saciados: * pois os pecadores perecerão.<br/>
+<FONT SIZE='1' COLOR="red">36:20</FONT> Os inimigos do Senhor, tanto que tiverem sido honrados e exaltados: * cairão e se desvanecerão como o fumo.<br/>
+<FONT SIZE='1' COLOR="red">36:21</FONT> O pecador pedirá emprestado e não pagará: * o justo, porém, doa e é misericordioso.<br/>
+<FONT SIZE='1' COLOR="red">36:22</FONT> Pois os que bendizem a Deus herdarão a terra: * mas os que O maldizem perecerão.<br/>
+<FONT SIZE='1' COLOR="red">36:23</FONT> Os passos do homem serão dirigidos pelo Senhor: * e o seu caminho será aprovado por Ele.<br/>
+<FONT SIZE='1' COLOR="red">36:24</FONT> Quando cair não se ferirá: * pois o Senhor lhe põe a mão por baixo.<br/>
+<FONT SIZE='1' COLOR="red">36:25</FONT> Jovem fui e já sou velho: * e nunca vi o justo desamparado, nem sua descendência mendigando pão.<br/>
+<FONT SIZE='1' COLOR="red">36:26</FONT> Passa o dia sempre misericordioso e dando emprestado: * e a sua descendência será abençoada.<br/>
+<FONT SIZE='1' COLOR="red">36:27</FONT> Desvia-te do mal e faz o bem: * e terás uma eterna morada.<br/>
+<FONT SIZE='1' COLOR="red">36:28</FONT> Pois o Senhor ama a justiça e não desampara os seus santos: * eles serão conservados eternamente.<br/>
+<FONT SIZE='1' COLOR="red">36:28</FONT> Os injustos serão punidos: * e perecerá a descendência dos ímpios.<br/>
+<FONT SIZE='1' COLOR="red">36:29</FONT> Os justos, porém, a terra herdarão: * e habitarão sobre ela por todos os séculos.<br/>
+<FONT COLOR="red"><I>℣.</I></FONT> Glória ao Pai, e ao Filho, * e ao Espírito Santo.<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> Como era no princípio, agora e sempre, * e por todos os séculos dos séculos. Amém.<br/>
+<FONT COLOR="red"><I>Ant.</I></FONT> Os braços dos pecadores serão quebrados, mas o Senhor fortalece os justos.<br/>
+</TD>
+</TR>
+<TR><TD VALIGN='TOP' WIDTH='100%' ID='Matutinum9'><DIV ALIGN='right'><FONT SIZE='1' COLOR='green'><A HREF='#Matutinumtop'>Top</A>&nbsp;&nbsp;<A HREF='#Matutinum10'>Next</A></FONT></DIV>
+<FONT COLOR="red"><I>Ant.</I></FONT> Guarda a inocência * e atende à equidade.<br/>
+<FONT COLOR="red"><I>Salmo 36(30-40)</I></FONT><FONT SIZE='-1' > [6]</FONT><br/>
+<FONT SIZE='1' COLOR="red">36:30</FONT> A boca do justo meditará sabedoria: * e a sua língua falará prudência.<br/>
+<FONT SIZE='1' COLOR="red">36:31</FONT> A lei do seu Deus está no seu coração: * e seus passos não serão suplantados.<br/>
+<FONT SIZE='1' COLOR="red">36:32</FONT> O pecador observa o justo: * e procura dar-lhe a morte.<br/>
+<FONT SIZE='1' COLOR="red">36:33</FONT> O Senhor, contudo, não o abandonará nas suas mãos: * nem o condenará quando for julgado.<br/>
+<FONT SIZE='1' COLOR="red">36:34</FONT> Espera no Senhor, guarda o seu caminho e Ele exaltar-te-á para que a terra possuas em herança: * vê-lo-ás quando perecerem os pecadores.<br/>
+<FONT SIZE='1' COLOR="red">36:35</FONT> Vi o ímpio bastante exaltado, * e elevado como os cedros do Líbano.<br/>
+<FONT SIZE='1' COLOR="red">36:36</FONT> Passei e eis que já não existia: * e procurei-o e não encontrei o seu lugar.<br/>
+<FONT SIZE='1' COLOR="red">36:37</FONT> Guarda a inocência e atende à equidade: * porque ficarão restos para o homem pacífico.<br/>
+<FONT SIZE='1' COLOR="red">36:38</FONT> Os injustos, porém, perecerão igualmente: * o que restar dos ímpios será destruído.<br/>
+<FONT SIZE='1' COLOR="red">36:39</FONT> A salvação dos justos vem do Senhor: * e é Ele o seu protector no tempo da tribulação.<br/>
+<FONT SIZE='1' COLOR="red">36:40</FONT> O Senhor ajudá-los-á e livrá-los-á: * tirá-los-á da mão dos pecadores e salvá-los-á, pois n’Ele esperam.<br/>
+<FONT COLOR="red"><I>℣.</I></FONT> Glória ao Pai, e ao Filho, * e ao Espírito Santo.<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> Como era no princípio, agora e sempre, * e por todos os séculos dos séculos. Amém.<br/>
+<FONT COLOR="red"><I>Ant.</I></FONT> Guarda a inocência e atende à equidade.<br/>
+</TD>
+</TR>
+<TR><TD VALIGN='TOP' WIDTH='100%' ID='Matutinum10'><DIV ALIGN='right'><FONT SIZE='1' COLOR='green'><A HREF='#Matutinumtop'>Top</A>&nbsp;&nbsp;<A HREF='#Matutinum11'>Next</A></FONT></DIV>
+<FONT COLOR="red"><I>Ant.</I></FONT> Na vossa ira * não me castigueis, Senhor.<br/>
+<FONT COLOR="red"><I>Salmo 37(2-11)</I></FONT><FONT SIZE='-1' > [7]</FONT><br/>
+<FONT SIZE='1' COLOR="red">37:2</FONT> Não me repreendais, ó Senhor, na vossa indignação, * nem me castigueis na vossa ira.<br/>
+<FONT SIZE='1' COLOR="red">37:3</FONT> Porque em mim se cravaram as vossas setas: * e sobre mim caiu a vossa mão.<br/>
+<FONT SIZE='1' COLOR="red">37:4</FONT> Não há parte sã na minha carne devido à vossa ira: * não há paz nos meus ossos, à face dos meus pecados.<br/>
+<FONT SIZE='1' COLOR="red">37:5</FONT> Porque as minhas iniquidades se elevaram acima da minha cabeça: * e me esmagam como uma pesada carga.<br/>
+<FONT SIZE='1' COLOR="red">37:6</FONT> Apodreceram e corromperam-se as minhas chagas, * à face da minha ignorância.<br/>
+<FONT SIZE='1' COLOR="red">37:7</FONT> Tornei-me miserável e totalmente curvado: * todo o dia cheio de tristeza andava.<br/>
+<FONT SIZE='1' COLOR="red">37:8</FONT> Porque as minhas entranhas estão cheias de ilusões: * e não há parte alguma sã na minha carne.<br/>
+<FONT SIZE='1' COLOR="red">37:9</FONT> Estou aflito e sumamente humilhado: * rugi com o gemido do meu coração.<br/>
+<FONT SIZE='1' COLOR="red">37:10</FONT> Ó Senhor, bem vedes todos meus desejos: * e o meu gemido não Vos é oculto.<br/>
+<FONT SIZE='1' COLOR="red">37:11</FONT> Meu coração está abalado, a minha força desamparou-me: * e a própria luz dos meus olhos comigo já não está.<br/>
+<FONT COLOR="red"><I>℣.</I></FONT> Glória ao Pai, e ao Filho, * e ao Espírito Santo.<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> Como era no princípio, agora e sempre, * e por todos os séculos dos séculos. Amém.<br/>
+<FONT COLOR="red"><I>Ant.</I></FONT> Na vossa ira não me castigueis, Senhor.<br/>
+</TD>
+</TR>
+<TR><TD VALIGN='TOP' WIDTH='100%' ID='Matutinum11'><DIV ALIGN='right'><FONT SIZE='1' COLOR='green'><A HREF='#Matutinumtop'>Top</A>&nbsp;&nbsp;<A HREF='#Matutinum12'>Next</A></FONT></DIV>
+<FONT COLOR="red"><I>Ant.</I></FONT> Acudi em meu socorro, * ó Senhor, força da minha salvação.<br/>
+<FONT COLOR="red"><I>Salmo 37(12-23)</I></FONT><FONT SIZE='-1' > [8]</FONT><br/>
+<FONT SIZE='1' COLOR="red">37:12</FONT> Meus amigos e meus próximos * avançaram e puseram-se contra mim.<br/>
+<FONT SIZE='1' COLOR="red">37:12</FONT> Meus parentes puseram-se ao longe: * e usavam de violência, os que buscavam a minha vida.<br/>
+<FONT SIZE='1' COLOR="red">37:13</FONT> Os que me procuravam males cousas vãs falaram: * e todo o dia maquinavam enganos.<br/>
+<FONT SIZE='1' COLOR="red">37:14</FONT> Eu, porém, como um surdo, não ouvia: * e, como um mudo, não abria a boca.<br/>
+<FONT SIZE='1' COLOR="red">37:15</FONT> Tornei-me como um homem surdo: * e que não tem réplica na sua boca.<br/>
+<FONT SIZE='1' COLOR="red">37:16</FONT> Porque em Vós, ó Senhor, esperei: * Vós me ouvireis, ó Senhor meu Deus.<br/>
+<FONT SIZE='1' COLOR="red">37:17</FONT> Pois disse: nunca triunfem sobre mim os meus inimigos: * eles que, tendo visto os meus pés vacilantes, falaram de mim insolentemente.<br/>
+<FONT SIZE='1' COLOR="red">37:18</FONT> Porque estou preparado para o castigo: * e a minha dor está sempre ante mim.<br/>
+<FONT SIZE='1' COLOR="red">37:19</FONT> Porque confessarei a minha iniquidade: * e pensarei no meu pecado.<br/>
+<FONT SIZE='1' COLOR="red">37:20</FONT> Meus inimigos vivem e têm-se tornado mais fortes do que eu: * e os que injustamente me odeiam têm-se multiplicado.<br/>
+<FONT SIZE='1' COLOR="red">37:21</FONT> Os que pagam o bem com o mal, desdiziam de mim: * porque a bondade seguia.<br/>
+<FONT SIZE='1' COLOR="red">37:22</FONT> Não me desampareis, ó Senhor meu Deus: * de mim não Vos aparteis.<br/>
+<FONT SIZE='1' COLOR="red">37:23</FONT> Acudi em meu socorro, * ó Senhor Deus da minha salvação.<br/>
+<FONT COLOR="red"><I>℣.</I></FONT> Glória ao Pai, e ao Filho, * e ao Espírito Santo.<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> Como era no princípio, agora e sempre, * e por todos os séculos dos séculos. Amém.<br/>
+<FONT COLOR="red"><I>Ant.</I></FONT> Acudi em meu socorro, ó Senhor, força da minha salvação.<br/>
+</TD>
+</TR>
+<TR><TD VALIGN='TOP' WIDTH='100%' ID='Matutinum12'><DIV ALIGN='right'><FONT SIZE='1' COLOR='green'><A HREF='#Matutinumtop'>Top</A>&nbsp;&nbsp;<A HREF='#Matutinum13'>Next</A></FONT></DIV>
+<FONT COLOR="red"><I>Ant.</I></FONT> Afastai, Senhor, * de mim os vossos flagelos.<br/>
+<FONT COLOR="red"><I>Salmo 38</I></FONT><FONT SIZE='-1' > [9]</FONT><br/>
+<FONT SIZE='1' COLOR="red">38:2</FONT> Disse: meus caminhos velarei: * para que não peque com minha língua.<br/>
+<FONT SIZE='1' COLOR="red">38:2</FONT> Pus guarda à minha boca, * quando o pecador estava contra mim.<br/>
+<FONT SIZE='1' COLOR="red">38:3</FONT> Permaneci mudo, humilhado e mantive silêncio do bem: * e renovou-se a minha dor.<br/>
+<FONT SIZE='1' COLOR="red">38:4</FONT> Dentro de mim ardia o meu coração: * e na minha meditação acendiam-se chamas de fogo.<br/>
+<FONT SIZE='1' COLOR="red">38:5</FONT> Falei com minha língua: * ó Senhor, fazei-me conhecer o meu fim.<br/>
+<FONT SIZE='1' COLOR="red">38:5</FONT> Qual é o número dos meus dias: * para que saiba o quanto me resta.<br/>
+<FONT SIZE='1' COLOR="red">38:6</FONT> Eis que pusestes os meus dias em medida: * e ante Vós a minha existência nada é.<br/>
+<FONT SIZE='1' COLOR="red">38:6</FONT> Realmente tudo é vaidade, * todo o homem vivente.<br/>
+<FONT SIZE='1' COLOR="red">38:7</FONT> Certamente que o homem como uma sombra passa: * e em vão se conturba.<br/>
+<FONT SIZE='1' COLOR="red">38:7</FONT> Acumula: * e ignora para quem junta.<br/>
+<FONT SIZE='1' COLOR="red">38:8</FONT> Agora, qual é a minha esperança? Não é o Senhor? * Em Vós está a minha substância.<br/>
+<FONT SIZE='1' COLOR="red">38:9</FONT> Livrai-me de todas minhas iniquidades: * um objecto de escárnio para o insensato me fizestes.<br/>
+<FONT SIZE='1' COLOR="red">38:10</FONT> Calei-me e não abri a minha boca, porque Vós o fizestes: * afastai de mim os vossos flagelos.<br/>
+<FONT SIZE='1' COLOR="red">38:12</FONT> Repreendestes-me e debaixo da força de vossa mão desfaleci: * por causa da iniquidade castigastes o homem.<br/>
+<FONT SIZE='1' COLOR="red">38:12</FONT> Fizestes que sua vida se consumisse como uma aranha: * é contudo em vão que todo o homem se inquieta.<br/>
+<FONT SIZE='1' COLOR="red">38:13</FONT> Senhor, escutai a minha oração e a minha súplica: * atendei às minhas lágrimas.<br/>
+<FONT SIZE='1' COLOR="red">38:13</FONT> Não Vos caleis, porque ante Vós eu sou um peregrino, * e um estranho como foram todos meus pais.<br/>
+<FONT SIZE='1' COLOR="red">38:14</FONT> Perdoai-me, para que possa ser refrescado, * antes que parta e deixe de existir.<br/>
+<FONT COLOR="red"><I>℣.</I></FONT> Glória ao Pai, e ao Filho, * e ao Espírito Santo.<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> Como era no princípio, agora e sempre, * e por todos os séculos dos séculos. Amém.<br/>
+<FONT COLOR="red"><I>Ant.</I></FONT> Afastai, Senhor, de mim os vossos flagelos.<br/>
+</TD>
+</TR>
+<TR><TD VALIGN='TOP' WIDTH='100%' ID='Matutinum13'><DIV ALIGN='right'><FONT SIZE='1' COLOR='green'><A HREF='#Matutinumtop'>Top</A>&nbsp;&nbsp;<A HREF='#Matutinum14'>Next</A></FONT></DIV>
+<FONT COLOR="red"><I>℣.</I></FONT> Enviai, Senhor, o Cordeiro, Dominador da terra.<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> Da Pedra do deserto ao monte da filha de Sião.<br/>
+</TD>
+</TR>
+<TR><TD VALIGN='TOP' WIDTH='100%' ID='Matutinum14'><DIV ALIGN='right'><FONT SIZE='1' COLOR='green'><A HREF='#Matutinumtop'>Top</A>&nbsp;&nbsp;<A HREF='#Matutinum15'>Next</A></FONT></DIV>
+<FONT SIZE='1' COLOR="red"><span class='nigra'>Pai Nosso</span> é dito silenciosamente até <span class='nigra'>E não nos deixeis cair em tentação:</span></FONT><br/>
+<FONT SIZE='+2' COLOR="red"><B><I>P</I></B></FONT>ai Nosso, que estais nos céus, santificado seja o vosso Nome, venha a nós o vosso Reino; seja feita a vossa vontade assim na terra como no Céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas dívidas, assim como nós perdoamos aos nossos devedores:<br/>
+<FONT COLOR="red"><I>℣.</I></FONT> E não nos deixeis cair em tentação:<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> Mas livrai-nos do mal.<br/>
+<FONT COLOR="red"><I>Absolvição.</I></FONT> Ajude-nos a piedade e a misericórdia d’Aquele que, com o Pai e o Espírito Santo, vive e reina pelos séculos dos séculos.<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> Amém.<br/>
+</TD>
+</TR>
+<TR><TD VALIGN='TOP' WIDTH='100%' ID='Matutinum15'><DIV ALIGN='right'><FONT SIZE='1' COLOR='green'><A HREF='#Matutinumtop'>Top</A>&nbsp;&nbsp;<A HREF='#Matutinum16'>Next</A></FONT></DIV>
+<FONT COLOR="red"><I>℣.</I></FONT> Dignai-Vos, Senhor, dar a bênção.<br/>
+<FONT COLOR="red"><I>Bênção.</I></FONT> Deus Pai omnipotente nos seja propício e clemente.<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> Amém.<br/>
+ <br/>
+<FONT SIZE='+1' COLOR="red"><B><I>Leitura 1</I></B></FONT><br/>
+De Isaía Prophéta<br/>
+<FONT COLOR="red"><I>Isa 2:1-3</I></FONT><br/>
+<FONT SIZE='1' COLOR="red">1</FONT> Verbum, quod vidit Isaías, fílius Amos, super Judam et Jerúsalem.<br/>
+<FONT SIZE='1' COLOR="red">2</FONT> Et erit in novíssimis diébus præparátus mons domus Dómini in vértice móntium, et elevábitur super colles; et fluent ad eum omnes gentes.<br/>
+<FONT SIZE='1' COLOR="red">3</FONT> Et ibunt pópuli multi, et dicent: Veníte, et ascendámus ad montem Dómini, et ad domum Dei Jacob, et docébit nos vias suas, et ambulábimus in sémitis ejus: quia de Sion exíbit lex, et verbum Dómini de Jerúsalem.<br/>
+<FONT COLOR="red"><I>℣.</I></FONT> E Vós, Senhor, tende misericórdia de nós.<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> Graças a Deus.<br/>
+ <br/>
+<FONT COLOR="red"><I>℟.</I></FONT> Montes Israël, ramos vestros expándite, et floréte, et fructus fácite:<br/>
+* Prope est ut véniat dies Dómini.<br/>
+<FONT COLOR="red"><I>℣.</I></FONT> Roráte, cæli, désuper, et nubes pluant justum: aperiátur terra, et gérminet Salvatórem.<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> Prope est ut véniat dies Dómini.<br/>
+</TD>
+</TR>
+<TR><TD VALIGN='TOP' WIDTH='100%' ID='Matutinum16'><DIV ALIGN='right'><FONT SIZE='1' COLOR='green'><A HREF='#Matutinumtop'>Top</A>&nbsp;&nbsp;<A HREF='#Matutinum17'>Next</A></FONT></DIV>
+<FONT COLOR="red"><I>℣.</I></FONT> Dignai-Vos, Senhor, dar a bênção.<br/>
+<FONT COLOR="red"><I>Bênção.</I></FONT> Cristo nos dê as alegrias da vida perpétua.<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> Amém.<br/>
+ <br/>
+<FONT SIZE='+1' COLOR="red"><B><I>Leitura 2</I></B></FONT><br/>
+<FONT COLOR="red"><I>Isa 2:4-6</I></FONT><br/>
+<FONT SIZE='1' COLOR="red">4</FONT> Et judicábit gentes, et árguet pópulos multos: et conflábunt gládios suos in vómeres, et lánceas suas in falces: non levábit gens contra gentem gládium, nec exercebúntur ultra ad prǽlium.<br/>
+<FONT SIZE='1' COLOR="red">5</FONT> Domus Jacob, veníte, et ambulémus in lúmine Dómini.<br/>
+<FONT SIZE='1' COLOR="red">6</FONT> Projecísti enim pópulum tuum, domum Jacob: quia repléti sunt ut olim, et áugures habuérunt ut Philísthiim, et púeris aliénis adhæsérunt.<br/>
+<FONT COLOR="red"><I>℣.</I></FONT> E Vós, Senhor, tende misericórdia de nós.<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> Graças a Deus.<br/>
+ <br/>
+<FONT COLOR="red"><I>℟.</I></FONT> Erúmpant montes jucunditátem, et colles justítiam:<br/>
+* Quia lux mundi Dóminus cum poténtia venit.<br/>
+<FONT COLOR="red"><I>℣.</I></FONT> De Sion exíbit lex, et verbum Dómini de Jerúsalem.<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> Quia lux mundi Dóminus cum poténtia venit.<br/>
+</TD>
+</TR>
+<TR><TD VALIGN='TOP' WIDTH='100%' ID='Matutinum17'><DIV ALIGN='right'><FONT SIZE='1' COLOR='green'><A HREF='#Matutinumtop'>Top</A>&nbsp;&nbsp;<A HREF='#Matutinum18'>Next</A></FONT></DIV>
+<FONT COLOR="red"><I>℣.</I></FONT> Dignai-Vos, Senhor, dar a bênção.<br/>
+<FONT COLOR="red"><I>Bênção.</I></FONT> Acenda Deus nos nossos corações o fogo do seu amor.<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> Amém.<br/>
+ <br/>
+<FONT SIZE='+1' COLOR="red"><B><I>Leitura 3</I></B></FONT><br/>
+<FONT COLOR="red"><I>Isa 2:7-9</I></FONT><br/>
+<FONT SIZE='1' COLOR="red">7</FONT> Repléta est terra argénto et auro: et non est finis thesaurórum ejus:<br/>
+<FONT SIZE='1' COLOR="red">8</FONT> Et repléta est terra ejus equis: et innumerábiles quadrígæ ejus. Et repléta est terra ejus idólis: opus mánuum suárum adoravérunt, quod fecérunt dígiti eórum.<br/>
+<FONT SIZE='1' COLOR="red">9</FONT> Et incurvávit se homo, et humiliátus est vir, ne ergo dimíttas eis.<br/>
+<FONT COLOR="red"><I>℣.</I></FONT> E Vós, Senhor, tende misericórdia de nós.<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> Graças a Deus.<br/>
+ <br/>
+<FONT COLOR="red"><I>℟.</I></FONT> Ecce ab Austro vénio, ego Dóminus Deus vester,<br/>
+* Visitáre vos in pace.<br/>
+<FONT COLOR="red"><I>℣.</I></FONT> Aspíciam vos, et créscere fáciam: multiplicabímini, et firmábo pactum meum vobíscum.<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> Visitáre vos in pace.<br/>
+<FONT COLOR="red"><I>℣.</I></FONT> Glória ao Pai, e ao Filho, * e ao Espírito Santo.<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> Visitáre vos in pace.<br/>
+</TD>
+</TR>
+<TR><TD VALIGN='TOP' WIDTH='100%' ID='Matutinum18'><FONT COLOR="red"><I>Pule o resto, a menos que ore <A HREF="#" onclick="hset('Laudes');">Laudes</A> separadamente.</I></FONT><br/>
+</TD>
+</TR>
+<TR><TD VALIGN='TOP' WIDTH='100%' ID='Matutinum19'><DIV ALIGN='right'><FONT SIZE='1' COLOR='green'><A HREF='#Matutinumtop'>Top</A>&nbsp;&nbsp;<A HREF='#Matutinum20'>Next</A></FONT></DIV>
+<FONT SIZE='+1' COLOR="red"><B><I>Oração</I></B></FONT> <FONT SIZE='-1' >{do Próprio do Tempo}</FONT>
+<br/>
+<FONT COLOR="red"><I>℣.</I></FONT> Senhor, ouvi a minha oração.<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> E que o meu clamor chegue até Vós.<br/>
+<FONT SIZE='+2' COLOR="red"><B><I>O</I></B></FONT>remos<br/>
+<FONT SIZE='+2' COLOR="red"><B><I>S</I></B></FONT>enhor Vos suplicamos, manifestai o vosso poder, e «vinde já ao mundo», a fim de que com vossa protecção mereçamos ser preservados dos iminentes perigos em que incorremos por causa dos nossos pecados, e sejamos livres e salvos:<br/>
+<FONT SIZE='+1' COLOR="red"><B><I>Ó</I></B></FONT> Vós, que viveis e reinais com Deus Pai em unidade do Espírito Santo, Deus, por todos os séculos dos séculos.<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> Amém.<br/>
+</TD>
+</TR>
+<TR><TD VALIGN='TOP' WIDTH='100%' ID='Matutinum20'><DIV ALIGN='right'><FONT SIZE='1' COLOR='green'><A HREF='#Matutinumtop'>Top</A>&nbsp;&nbsp;<A HREF='#Matutinum21'>Next</A></FONT></DIV>
+<FONT SIZE='+1' COLOR="red"><B><I>Conclusão</I></B></FONT> 
+<br/>
+<FONT COLOR="red"><I>℣.</I></FONT> Senhor, ouvi a minha oração.<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> E que o meu clamor chegue até Vós.<br/>
+<FONT COLOR="red"><I>℣.</I></FONT> Bendigamos o Senhor.<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> Graças a Deus.<br/>
+<FONT COLOR="red"><I>℣.</I></FONT> E que as almas dos fiéis, pela misericórdia de Deus, descansem em paz.<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> Amém.<br/>
+</TD>
+</TR>
+</TABLE><A ID='Matutinum20'></A><P ALIGN=CENTER><INPUT TYPE='SUBMIT' VALUE='Matutinum persolut.' onclick='okbutton();'></P>
+<P ALIGN=CENTER><I>
+<A HREF=# onclick="hset('Matutinum');">Matutinum</A>
+&nbsp;&nbsp;
+<A HREF=# onclick="hset('Laudes');">Laudes</A>
+&nbsp;&nbsp;
+<A HREF=# onclick="hset('Prima');">Prima</A>
+&nbsp;&nbsp;
+<A HREF=# onclick="hset('Tertia');">Tertia</A>
+&nbsp;&nbsp;
+<A HREF=# onclick="hset('Sexta');">Sexta</A>
+&nbsp;&nbsp;
+<A HREF=# onclick="hset('Nona');">Nona</A>
+&nbsp;&nbsp;
+<A HREF=# onclick="hset('Vesperae');">Vesperae</A>
+&nbsp;&nbsp;
+<A HREF=# onclick="hset('Completorium');">Completorium</A>
+<br/>
+<A HREF=# onclick="hset('Omnes');">Omnes</A>
+&nbsp;&nbsp;
+<A HREF=# onclick="hset('Plures');">Plures</A>
+&nbsp;&nbsp;
+<A HREF="#" onclick="appendix('Index')"><FONT COLOR=>Appendix</FONT></A>
+</I></P>
+<P ALIGN=CENTER><LABEL FOR='expand' CLASS='offscreen'>Expand</LABEL>
+<SELECT ID=expand NAME=expand SIZE=1 onchange="parchange();">
+<OPTION SELECTED VALUE="tota">tota
+<OPTION  VALUE="psalteria">psalteria
+<OPTION  VALUE="propria">propria
+<OPTION  VALUE="lineamenta">lineamenta
+</SELECT>
+&ensp;<LABEL FOR='version' CLASS='offscreen'>Version</LABEL>
+<SELECT ID=version NAME=version SIZE=1 onchange="parchange();">
+<OPTION  VALUE="Tridentine - 1570">Tridentine - 1570
+<OPTION  VALUE="Tridentine - 1888">Tridentine - 1888
+<OPTION  VALUE="Tridentine - 1906">Tridentine - 1906
+<OPTION  VALUE="Divino Afflatu - 1939">Divino Afflatu - 1939
+<OPTION  VALUE="Divino Afflatu - 1954">Divino Afflatu - 1954
+<OPTION  VALUE="Reduced - 1955">Reduced - 1955
+<OPTION SELECTED VALUE="Rubrics 1960 - 1960">Rubrics 1960 - 1960
+<OPTION  VALUE="Rubrics 1960 - 2020 USA">Rubrics 1960 - 2020 USA
+<OPTION  VALUE="Monastic Tridentinum 1617">Monastic - 1617
+<OPTION  VALUE="Monastic Divino 1930">Monastic - 1930
+<OPTION  VALUE="Monastic - 1963">Monastic - 1963
+<OPTION  VALUE="Monastic - 1963 - Barroux">Monastic - 1963 - Barroux
+<OPTION  VALUE="Monastic Tridentinum Cisterciensis 1951">Ordo Cisterciensis - 1951
+<OPTION  VALUE="Monastic Tridentinum Cisterciensis Altovadensis">Ordo Cisterciensis - Abbatia B.M.V. de Altovado
+<OPTION  VALUE="Ordo Praedicatorum - 1962">Ordo Praedicatorum - 1962
+</SELECT>
+&ensp;<LABEL FOR='dioecesis' CLASS='offscreen'>Dioecesis</LABEL>
+<SELECT ID=dioecesis NAME=dioecesis SIZE=1 onchange="parchange();">
+<OPTION SELECTED VALUE="Generale">Calendarium Generale
+<OPTION  VALUE="Urbis">Diœcesis Urbis seu Romana
+<OPTION  VALUE="Monacensis">Archidiœcesis Monacensis et Frisingensis
+<OPTION  VALUE="Passaviensis">Diœcesis Passaviensis
+<OPTION  VALUE="Ratisbonensis">Diœcesis Ratisbonensis
+<OPTION  VALUE="Spirensis">Diœcesis Spirensis
+<OPTION  VALUE="Brasilia">Brasília (Brasil)
+<OPTION  VALUE="Ultrajectum">Archidiœcesis Ultrajectensis
+<OPTION  VALUE="Groningen">Diœcesis Groningensis
+</SELECT>
+&ensp;<LABEL FOR='lang2' CLASS='offscreen'>Language 2</LABEL>
+<SELECT ID=lang2 NAME=lang2 SIZE=1 onchange="parchange();">
+<OPTION  VALUE="Latin">Latin
+<OPTION  VALUE="Latin-gabc">Cantilenæ
+<OPTION  VALUE="English">English
+<OPTION  VALUE="Bohemice">Čeština
+<OPTION  VALUE="Cesky-Schaller">Čeština - Schaller
+<OPTION  VALUE="Dansk">Dansk
+<OPTION  VALUE="Deutsch">Deutsch
+<OPTION  VALUE="Espanol">Español
+<OPTION  VALUE="Francais">Français
+<OPTION  VALUE="Italiano">Italiano
+<OPTION  VALUE="Magyar">Magyar
+<OPTION  VALUE="Magyar-Kaldi">Magyar-Káldi
+<OPTION  VALUE="Nederlands">Nederlands
+<OPTION  VALUE="Polski">Polski
+<OPTION SELECTED VALUE="Portugues">Português
+<OPTION  VALUE="Vietnamice">Tiếng Việt
+<OPTION  VALUE="Latin-Bea">Latin-Bea
+<OPTION  VALUE="Polski-Newer">Polski-Newer
+<OPTION  VALUE="Hebrew">עברית
+</SELECT>
+&ensp;<LABEL FOR='votive' CLASS='offscreen'>Votive</LABEL>
+<SELECT ID=votive NAME=votive SIZE=1 onchange="parchange();">
+<OPTION SELECTED VALUE="Hodie">Hodie
+<OPTION  VALUE="C1">Apostolorum
+<OPTION  VALUE="C1a">Evangelistarum
+<OPTION  VALUE="C2">Unius Martyris Pontificis
+<OPTION  VALUE="C2a">Unius Martyris non Pontificis
+<OPTION  VALUE="C3">Plurium Martyrum Pontificum
+<OPTION  VALUE="C3a">Plurium Martyrum non Pontificum
+<OPTION  VALUE="C4">Confessoris Pontificis
+<OPTION  VALUE="C4a">Doctoris Pontificis
+<OPTION  VALUE="C4c">Plurium Confessorum Pontificum
+<OPTION  VALUE="C5">Confessoris non Pontificis
+<OPTION  VALUE="C5a">Doctoris non Pontificis
+<OPTION  VALUE="C5b">Abbatis
+<OPTION  VALUE="C5c">Plurium Confessorum non Pontificum
+<OPTION  VALUE="C6">Unius Virginis Martyris
+<OPTION  VALUE="C6a">Unius Virginis tantum
+<OPTION  VALUE="C6b">Plurium Virginum Martyrum
+<OPTION  VALUE="C7">Unius non Virginis Martyris
+<OPTION  VALUE="C7a">Unius non Virginis nec Martyris
+<OPTION  VALUE="C7b">Plurium non Virginum Martyrum
+<OPTION  VALUE="C8">Dedicationis Ecclesiae
+<OPTION  VALUE="C9">Officium defunctorum
+<OPTION  VALUE="C10">Beata Maria in Sabbato
+<OPTION  VALUE="C11">Beatae Mariae Virginis
+<OPTION  VALUE="C12">Officium parvum Beatae Mariae Virginis
+<OPTION  VALUE="V4">De S. Joseph Sponso BMV (Feria IV)
+<OPTION  VALUE="V6">De Passione DNJC (Feria VI)
+</SELECT>
+</P>
+<P ALIGN=CENTER>
+<A HREF="../../www/horas/Help/versions.html" TARGET="_BLANK">Versions</A>
+&emsp;
+<A HREF="../../www/horas/Help/credits.html" TARGET="_BLANK">Credits</A>
+&emsp;
+<A HREF="../../www/horas/Help/download.html" TARGET="_BLANK">Download</A>
+&emsp;
+<A HREF="../../www/horas/Help/rubrics.html" TARGET="_BLANK">Rubrics</A>
+&emsp;
+<A HREF="../../www/horas/Help/technical.html" TARGET="_BLANK">Technical</A>
+&emsp;
+<A HREF="../../www/horas/Help/help.html" TARGET="_BLANK">Help</A>
+</P>
+<INPUT TYPE="HIDDEN" NAME="expandnum" VALUE="">
+<INPUT TYPE="HIDDEN" NAME="popup" VALUE="">
+<INPUT TYPE="HIDDEN" NAME="popuplang" VALUE="">
+<INPUT TYPE="HIDDEN" NAME="setup" VALUE="general;;;$expand='tota';;$version='Rubrics 1960 - 1960';;$dioecesis='Generale';;$lang2='Portugues';;$votive='Hodie';;;generalc;;;$expand='tota';;$version='Divino Afflatu';;$version2='Rubrics 1960 - 1960';;$dioecesis='Generale';;$langc='Latin';;$votive='Hodie';;$accented='plain';;;generalccheck;;;ooooooo;;;generalcheck;;;ooooo;;;parameters;;;$priest='0';;$building='0';;$lang1='Portugues';;$psalmvar='0';;$whitebground='1';;$blackfont='';;$smallblack='-1';;$redfont=' italic red';;$initiale='+2 bold italic red';;$largefont='+1 bold italic red';;$smallfont='1 red';;$titlefont='+1 red';;$screenheight='1024';;$textwidth='100';;$oldhymns='0';;$nonumbers='0';;$nofancychars='0';;$noinnumbers='1';;$noflexa='1';;$langfb='Latin';;$testmode='Proper';;$singleCell='1';;$interlinear='disabled';;$glossfont='';;;parameterscheck;;;bbtbbbtcccccnnbbbbbttbot;;;">
+<INPUT TYPE="HIDDEN" NAME="command" VALUE="Matutinum">
+<INPUT TYPE="HIDDEN" NAME="date1" VALUE="12-01-2026">
+<INPUT TYPE="HIDDEN" NAME="searchvalue" VALUE="0">
+<INPUT TYPE="HIDDEN" NAME="officium" VALUE="officium.pl">
+<INPUT TYPE="HIDDEN" NAME="browsertime" VALUE="">
+<INPUT TYPE="HIDDEN" NAME="version" VALUE="Rubrics 1960 - 1960">
+<INPUT TYPE="HIDDEN" NAME="version2" VALUE="">
+<INPUT TYPE="HIDDEN" NAME="caller" VALUE='0'>
+<INPUT TYPE="HIDDEN" NAME="compare" VALUE=>
+<INPUT TYPE="HIDDEN" NAME="plures" VALUE="">
+<INPUT TYPE="HIDDEN" NAME="kmonth" VALUE="">
+
+<SCRIPT TYPE='text/JavaScript'>
+    
+  
+  
+    const scores = [];
+    const mappings = [];
+    const ctexts = [];
+    var gabcSources = [];
+    var chantContainers = [];
+  
+    $('.GABC').each(function(gabcidx, gabcSource) {
+      gabcSources.push(gabcSource);
+      chantContainer = document.getElementById(gabcSource.id.replace("GABC", "GCHANT"));
+      chantContainers.push(chantContainer);
+    });
+  
+  var updateChant = function() {
+    if (scores.length) {
+      for (let i = 0; i < scores.length; i++) {
+        exsurge.Gabc.updateMappingsFromSource(ctexts[i], mappings[i], gabcSources[i].innerHTML.replace(/&gt;/g, '>').replace(/&lt;/g, '<'));
+        scores[i].updateNotations(ctexts[i]);
+      }
+    } else {
+      for (let i = 0; i < gabcSources.length; i++) {
+        let ctxt = new exsurge.ChantContext();
+        ctxt.lyricTextFont = "'Crimson Text', serif";
+        ctxt.lyricTextSize *= 1.2;
+        ctxt.spaceBetweenSystems = 0;
+        ctxt.dropCapTextFont = ctxt.lyricTextFont;
+        ctxt.annotationTextFont = ctxt.lyricTextFont;
+      
+
+        header = getHeader(gabcSources[i].innerHTML);
+        header["centering-scheme"] = 'latin';
+        let mapping = exsurge.Gabc.createMappingsFromSource(ctxt, gabcSources[i].innerHTML.replace(/&gt;/g, '>').replace(/&lt;/g, '<'));
+        let score = new exsurge.ChantScore(ctxt, mapping, header['initial-style']!=='0');
+        if(header['initial-style']!=='0' && header.annotation) {
+          score.annotation = new exsurge.Annotation(ctxt, header.annotation);
+        }
+        ctexts.push(ctxt);
+        scores.push(score);
+        mappings.push(mapping);
+      };
+    }
+    layoutChant();
+  };
+
+  var layoutChant = function() {
+    for (let i = 0; i < chantContainers.length; i++) {
+      // perform layout on the chant
+      if(scores.length) {
+        scores[i].performLayoutAsync(ctexts[i], function() {
+          scores[i].layoutChantLines(ctexts[i], chantContainers[i].clientWidth, function() {
+            // render the score to svg code
+            chantContainers[i].innerHTML = scores[i].createSvg(ctexts[i]);
+          });
+        });
+        
+        gabcSources[i].style.display = 'none'; // hide Chant text
+      }
+    }
+  };
+  
+  updateChant();
+  
+  
+  $("body").on("resize", layoutChant());
+    </SCRIPT>
+</FORM></BODY></HTML>

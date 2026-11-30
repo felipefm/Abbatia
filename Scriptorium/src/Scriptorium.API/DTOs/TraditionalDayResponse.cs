@@ -30,6 +30,20 @@ public sealed record TraditionalMassTextsResponse(
 /// </summary>
 public sealed record MartyrologyResponse(string Date, string Heading, IReadOnlyList<string> Entries, IReadOnlyList<string> Closing);
 
+/// <summary>
+/// Uma Hora do Ofício Divino (GET /api/tradicional/oficio/{data}/{hora}), em
+/// português — latim onde falta tradução. Kind de cada linha: versiculo,
+/// resposta, antifona, titulo, verso (Label = número), rubrica, texto.
+/// </summary>
+public sealed record OfficeHourResponse(string Date, string Hour, string HourLabel, IReadOnlyList<OfficeSectionResponse> Sections);
+
+public sealed record OfficeSectionResponse(string? Heading, string? Note, IReadOnlyList<OfficeLineResponse> Lines);
+
+public sealed record OfficeLineResponse(string Kind, string? Label, string Text);
+
+/// <summary>Hora na lista (GET /api/tradicional/oficio/horas).</summary>
+public sealed record OfficeHourInfoResponse(string Id, string Label);
+
 /// <summary>Festa fixa do santoral de 1962 (GET /api/tradicional/santoral).</summary>
 /// <param name="MonthDay">"MM-DD".</param>
 /// <param name="Kind">"festa" ou "comemoração".</param>

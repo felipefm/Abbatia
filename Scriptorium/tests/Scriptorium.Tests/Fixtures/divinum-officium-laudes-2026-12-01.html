@@ -1,0 +1,748 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML><HEAD>
+
+  <META NAME="Resource-type" CONTENT="Document">
+  <META NAME="description" CONTENT="Divine Office">
+  <META NAME="keywords" CONTENT="Divine Office, Breviarium, Liturgy, Traditional, Zsolozsma">
+  <META NAME="Copyright" CONTENT="Like GNU">
+  <meta name="color-scheme" content="dark light">
+  <STYLE>
+    /* https://www.30secondsofcode.org/css/s/offscreen/ */
+    .offscreen {
+      border: 0;
+      clip: rect(0 0 0 0);
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      padding: 0;
+      position: absolute;
+      width: 1px;
+    }
+    h1, h2 {
+      text-align: center;
+      font-weight: normal;
+    }
+    h2 {
+      margin-top: 4ex;
+      color: maroon;
+      font-size: 112%;
+      font-weight: bold;
+      font-style: italic;
+    }
+    p {
+      color: black;
+    }
+    a:link { color: blue; }
+    a:visited { color: blue; }
+    body {
+      background: #eeeeee;
+    }
+    .contrastbg { background: white; }
+    .nigra { color: black; }
+    .lw .gloss { display: none; }
+    body.interlinear-hint .lw { cursor: pointer; }
+    body.interlinear-hint .lw.revealed .gloss { display: inline; font-size: 0.85em; font-weight: normal; font-style: normal; }
+    body.interlinear-all .lw .gloss { display: inline; font-size: 0.85em; font-weight: normal; font-style: normal; }
+    body.interlinear-all .lw.learned .gloss { display: none; }
+    body.interlinear-all .lw { cursor: pointer; }
+    @media (prefers-color-scheme: dark) {
+      body {
+        background: black;
+        color: white;
+      }
+      table { color: white; }
+      a:link { color: #AFAFFF; }
+      a:visited { color: #AFAFFF; }
+      p { color: white; }
+      .contrastbg {
+        background: #3F3F3F;
+        color: white;
+      }
+      .nigra {  color: white;  }
+      }
+  </STYLE>
+  <TITLE>Divinum Officium Laudes</TITLE>
+<SCRIPT TYPE='text/JavaScript' LANGUAGE='JavaScript1.2'>
+
+//position
+function startup() {
+  if (!"") {
+    var d = new Date();
+    var day = d.getDate();
+    document.forms[0].browsertime.value = (d.getMonth() + 1) + "-" + day + "-" + d.getFullYear();
+    if (!"12-01-2026") {
+      var a = (day > 01) ? "-+" : (day < 01) ? "--" : "";
+      document.forms[0].date.value = document.forms[0].browsertime.value + a;
+      if (a) document.forms[0].submit();
+    }
+  }
+  var i = 1;
+  while (i <= 0) {
+    a = document.getElementById('L' + i);
+    i++;
+    if (a) a.scrollIntoView();
+  }
+}
+
+//call a setup table
+function pset(p) {
+  clearradio();
+  
+  var pc = document.createElement("input");
+  pc.setAttribute("type", "hidden");
+  pc.setAttribute("name", "pcommand");
+  pc.setAttribute("value", "pray" + document.forms[0].command.value);
+  document.forms[0].appendChild(pc);
+  document.forms[0].command.value = "setup" + p;
+  document.forms[0].submit();
+}
+
+//call an individual hora
+function hset(p, d) {
+  clearradio();
+
+  if (p != 'Laudes' && d) {
+    document.forms[0].date.value = d;
+    document.forms[0].caller.value = 1;
+  }
+  if (0) {document.forms[0].caller.value = 1;}
+  document.forms[0].command.value = "pray" + p;
+  document.forms[0].action = "officium.pl";
+  document.forms[0].target = "_self"
+  document.forms[0].submit();
+}
+
+// call appendix
+function appendix(a) {
+  document.forms[0].command.value = "Appendix " + a;
+  console.log(document.forms[0].command.value);
+  document.forms[0].submit();
+}
+
+// Jump straight to an hour of the Office for the Dead.
+function defunctorum(hour) {
+  clearradio();
+
+  document.forms[0].caller.value = 1;
+  document.forms[0].votive.value = "C9";
+  document.forms[0].command.value = "pray" + hour;
+  document.forms[0].action = "officium.pl";
+  document.forms[0].target = "_self"
+  document.forms[0].submit();
+}
+
+//calls compare
+function callcompare() {
+  document.forms[0].action = "Cofficium.pl";
+  document.forms[0].target = "_self"
+  document.forms[0].submit();
+}
+//to prevent inhearitance of popup
+function clearradio() {
+  var a= document.forms[0].popup;
+  if (a) a.value = 0;
+  document.forms[0].action = "officium.pl";
+  document.forms[0].target = "_self"
+  return;
+}
+
+// set a popup tab
+function linkit(name,ind,lang) {
+  document.forms[0].popup.value = name;
+  document.forms[0].popuplang.value=lang;
+  document.forms[0].expandnum.value=ind;
+  if (ind == 0) {
+     document.forms[0].action = 'popup.pl';
+     document.forms[0].target = '_BLANK';
+  } else {
+     var c = document.forms[0].command.value;
+     if (!c.match('pray')) document.forms[0].command.value = "pray" + c;
+  }
+  document.forms[0].submit();
+}
+
+//finishing horas back to main page
+function okbutton() {
+  document.forms[0].action = "officium.pl";
+  document.forms[0].target = "_self"
+  document.forms[0].command.value = '';
+  document.forms[0].submit();
+}
+
+//restart the programlet if parameter change
+function parchange() {
+  var c = document.forms[0].command.value;
+  if (c && !c.match("change")) {
+     clearradio();
+  }
+  if (c && !c.match("pray")) document.forms[0].command.value = "pray" + c;
+  document.forms[0].submit();
+}
+
+//calls kalendar
+function callkalendar(mode) {
+  document.forms[0].action = 'kalendar.pl';
+  document.forms[0].target = "_self"
+  if (mode == 'kalendar') {
+    document.forms[0].kmonth.value = 15;
+    document.forms[0].submit();
+  }
+  document.forms[0].submit();
+}
+
+// for Cofficium
+function callbrevi(date) {
+  document.forms[0].date.value = date;
+  document.forms[0].action = 'officium.pl'
+  document.forms[0].target = "_self"
+  document.forms[0].submit();
+}
+
+//calls missa
+function callmissa() {
+  document.forms[0].action = "../missa/missa.pl";
+  if (document.forms[0].command.value != "") {
+    document.forms[0].command.value = "praySanctaMissa"
+  }
+  document.forms[0].target = "_self"
+  document.forms[0].submit();
+}
+
+function prevnext(ch) {
+  var dat = document.forms[0].date.value;
+  var adat = dat.split('-');
+  var mtab = new Array(31,28,31,30,31,30,31,31,30,31,30,31);
+  var m = eval(adat[0]);
+  var d = eval(adat[1]);
+  var y = eval(adat[2]);
+  var c = eval(ch);
+
+  var leapyear = 0;
+  if ((y % 4) == 0) leapyear = 1;
+  if ((y % 100) == 0) leapyear = 0;
+  if ((y % 400) == 0) leapyear = 1;
+  if (leapyear) mtab[1] = 29;
+  d = d + c;
+  if (d < 1) {
+    m--;
+	if (m < 1) {y--; m = 12;}
+	d = mtab[m-1];
+  }
+  if (d > mtab[m-1]) {
+    m++;
+	  d = 1;
+	  if (m > 12) {y++; m = 1;}
+  }
+  document.forms[0].date.value = m + "-" + d + "-" + y;
+}
+
+function applyLearnedWords() {
+  var learned = JSON.parse(localStorage.getItem('learnedWords') || '[]');
+  document.querySelectorAll('.lw').forEach(function(el) {
+    if (learned.indexOf(el.childNodes[0].textContent.toLowerCase()) !== -1) {
+      el.classList.add('learned');
+    }
+  });
+}
+
+function dismissGloss(el) {
+  var word = el.childNodes[0].textContent.toLowerCase();
+  var learned = JSON.parse(localStorage.getItem('learnedWords') || '[]');
+  var idx = learned.indexOf(word);
+  if (idx === -1) {
+    learned.push(word);
+  } else {
+    learned.splice(idx, 1);
+  }
+  localStorage.setItem('learnedWords', JSON.stringify(learned));
+  var hidden = idx === -1;
+  document.querySelectorAll('.lw').forEach(function(e) {
+    if (e.childNodes[0].textContent.toLowerCase() === word) {
+      e.classList.toggle('learned', hidden);
+    }
+  });
+}
+
+function resetLearnedWords() {
+  localStorage.removeItem('learnedWords');
+  document.querySelectorAll('.lw.learned').forEach(function(el) {
+    el.classList.remove('learned');
+  });
+}
+
+function toggleInterlinear() {
+  var on = document.body.classList.toggle('interlinear');
+  var toggle = document.getElementById('interlinear-toggle');
+  if (toggle) {
+    toggle.textContent = on ? 'Interlinear: on' : 'Interlinear: off';
+  }
+  var form = document.querySelector('form');
+  if (form) {
+    var data = new FormData(form);
+    data.set('interlinear', on ? '1' : '0');
+    fetch(form.action, { method: 'POST', body: data });
+  }
+}
+document.addEventListener('DOMContentLoaded', function() {
+  applyLearnedWords();
+  function handleGlossTap(e) {
+    var lw = e.target.closest && e.target.closest('.lw');
+    if (!lw) return;
+    if (document.body.classList.contains('interlinear-hint')) {
+      e.preventDefault();
+      lw.classList.toggle('revealed');
+    } else if (document.body.classList.contains('interlinear-all')) {
+      e.preventDefault();
+      dismissGloss(lw);
+    }
+  }
+  document.addEventListener('click', handleGlossTap);
+  document.addEventListener('touchend', handleGlossTap);
+});
+</SCRIPT>
+</HEAD>
+<BODY  onload="startup()"; onresize="layoutChant()">
+<FORM ACTION="officium.pl" METHOD="post" TARGET="_self">
+<P ALIGN=CENTER><FONT COLOR="purple">Feria III infra Hebdomadam I Adventus</FONT>&emsp;<SPAN STYLE="font-size:82%;"><SPAN STYLE="color:maroon;">III. classis</SPAN></SPAN></P>
+<H1><FONT COLOR='MAROON' SIZE='+1'><B><I>Divinum Officium</I></B></FONT>&nbsp;<FONT COLOR='RED' SIZE='+1'>Rubrics 1960 - 1960</FONT></H1>
+<P ALIGN=CENTER><A HREF="#" onclick="callcompare()">Compare</A>
+&ensp;
+<A HREF="#" onclick="callmissa();">Sancta Missa</A>
+&ensp;
+<LABEL FOR="date" CLASS="offscreen">Date</LABEL>
+<INPUT TYPE="TEXT" ID="date" NAME="date" VALUE="12-01-2026" SIZE="10">
+<A HREF="#" onclick="prevnext(-1)">&darr;</A>
+<INPUT TYPE="submit" NAME="SUBMIT" VALUE=" " onclick="parchange();">
+<A HREF="#" onclick="prevnext(1)">&uarr;</A>
+&ensp;
+<A HREF="#" onclick="callkalendar();">Ordo</A>
+&ensp;
+<A HREF="#" onclick="callkalendar('kalendar');">Kalendarium</A>
+&ensp;
+<A HREF="#" onclick="pset('parameters')">Options</A>
+&ensp;
+<!-- interlinear controls (re-enable in officium_html.pl if needed)
+<A HREF="#" id="interlinear-toggle" onclick="toggleInterlinear()">Interlinear: on</A>
+&ensp;
+<A HREF="#" onclick="resetLearnedWords()">Reset learned</A>
+-->
+</P>
+<H2 ID='Laudestop'>Ad Laudes</H2>
+<TABLE BORDER='1' ALIGN='CENTER' CELLPADDING='8' WIDTH='100%'  class="contrastbg"><TR><TD VALIGN='TOP' WIDTH='100%' ID='Laudes1'><DIV ALIGN='right'><FONT SIZE='1' COLOR='green'><A HREF='#Laudestop'>Top</A>&nbsp;&nbsp;<A HREF='#Laudes2'>Next</A></FONT></DIV>
+<FONT SIZE='+1' COLOR="red"><B><I>Início</I></B></FONT> 
+<br/>
+<FONT COLOR="red"><I>℣.</I></FONT> Deus, <span style='color:red; font-size:1.25em'>✠</span> vinde em meu auxílio.<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> Senhor, apressai-Vos em socorrer-me.<br/>
+<FONT SIZE='+2' COLOR="red"><B><I>G</I></B></FONT>lória ao Pai, e ao Filho, * e ao Espírito Santo.<br/>
+Como era no princípio, agora e sempre, * e por todos os séculos dos séculos. Amém.<br/>
+<FONT SIZE='+2' COLOR="red"><B><I>A</I></B></FONT>leluia.<br/>
+</TD>
+</TR>
+<TR><TD VALIGN='TOP' WIDTH='100%' ID='Laudes2'><DIV ALIGN='right'><FONT SIZE='1' COLOR='green'><A HREF='#Laudestop'>Top</A>&nbsp;&nbsp;<A HREF='#Laudes3'>Next</A></FONT></DIV>
+<FONT SIZE='+1' COLOR="red"><B><I>Salmos</I></B></FONT> <FONT SIZE='-1' >{Laudes:2 Salmos e antífonas  do Saltério do dia correspondente}</FONT>
+<br/>
+<FONT COLOR="red"><I>Ant.</I></FONT> Segundo a multidão de vossas bondades, * apagai a minha iniquidade.<br/>
+<FONT COLOR="red"><I>Salmo 50</I></FONT><FONT SIZE='-1' > [1]</FONT><br/>
+<FONT SIZE='1' COLOR="red">50:3</FONT> Tende piedade de mim, ó Deus, * segundo a vossa grande misericórdia.<br/>
+<FONT SIZE='1' COLOR="red">50:3</FONT> E, segundo a multidão de vossas bondades, * apagai a minha iniquidade.<br/>
+<FONT SIZE='1' COLOR="red">50:4</FONT> Lavai-me inteiramente da minha iniquidade: * e purificai-me do meu pecado.<br/>
+<FONT SIZE='1' COLOR="red">50:5</FONT> Porque reconheço a minha iniquidade: * e o meu pecado está sempre ante mim.<br/>
+<FONT SIZE='1' COLOR="red">50:6</FONT> Contra Vós só pequei e ante Vós fiz o mal: * para que sejais justificado nas vossas palavras e vençais quando fordes julgado.<br/>
+<FONT SIZE='1' COLOR="red">50:7</FONT> Eis que fui concebido em iniquidades: * e minha mãe no pecado me concebeu.<br/>
+<FONT SIZE='1' COLOR="red">50:8</FONT> Eis que amastes a verdade: * e me revelastes o incerto e o oculto de vossa sabedoria.<br/>
+<FONT SIZE='1' COLOR="red">50:9</FONT> Aspergir-me-eis com o hissope e ficarei limpo: * lavar-me-eis e me tornarei mais branco que a neve.<br/>
+<FONT SIZE='1' COLOR="red">50:10</FONT> Far-me-eis ouvir palavras de consolação e alegria: * e exultarão os ossos humilhados.<br/>
+<FONT SIZE='1' COLOR="red">50:11</FONT> Afastai o vosso rosto dos meus pecados: * e apagai todas minhas iniquidades.<br/>
+<FONT SIZE='1' COLOR="red">50:12</FONT> Criai um coração puro em mim, ó Deus: * e renovai nas minhas entranhas um espírito recto.<br/>
+<FONT SIZE='1' COLOR="red">50:13</FONT> Não me expulseis de vossa presença: * e de mim não afasteis o vosso espírito santo.<br/>
+<FONT SIZE='1' COLOR="red">50:14</FONT> Restaurai em mim a alegria de vossa salvação: * e confortai-me com um espírito magnânimo.<br/>
+<FONT SIZE='1' COLOR="red">50:15</FONT> Ensinarei aos iníquos os vossos caminhos: * e a Vós converter-se-ão os ímpios.<br/>
+<FONT SIZE='1' COLOR="red">50:16</FONT> Livrai-me das penas de sangue, ó Deus, Deus da minha salvação: * e a minha língua exaltará a vossa justiça.<br/>
+<FONT SIZE='1' COLOR="red">50:17</FONT> Abrireis os meus lábios, ó Senhor: * e a minha boca anunciará os vossos louvores.<br/>
+<FONT SIZE='1' COLOR="red">50:18</FONT> Porque se quisésseis um sacrifício, tê-lo-ia oferecido: * mas não Vos deleitais com holocaustos.<br/>
+<FONT SIZE='1' COLOR="red">50:19</FONT> O sacrifício para Deus é um espírito contrito: * não desprezareis, ó Deus, um coração contrito e humilhado.<br/>
+<FONT SIZE='1' COLOR="red">50:20</FONT> Pela vossa bondade, ó Senhor, sede benigno para com Sião: * para que se edifiquem os muros de Jerusalém.<br/>
+<FONT SIZE='1' COLOR="red">50:21</FONT> Aceitareis então os sacrifícios legítimos, oferendas e holocaustos: * então sobre o vosso altar serão colocados vitelos.<br/>
+<FONT COLOR="red"><I>℣.</I></FONT> Glória ao Pai, e ao Filho, * e ao Espírito Santo.<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> Como era no princípio, agora e sempre, * e por todos os séculos dos séculos. Amém.<br/>
+<FONT COLOR="red"><I>Ant.</I></FONT> Segundo a multidão de vossas bondades, apagai a minha iniquidade.<br/>
+</TD>
+</TR>
+<TR><TD VALIGN='TOP' WIDTH='100%' ID='Laudes3'><DIV ALIGN='right'><FONT SIZE='1' COLOR='green'><A HREF='#Laudestop'>Top</A>&nbsp;&nbsp;<A HREF='#Laudes4'>Next</A></FONT></DIV>
+<FONT COLOR="red"><I>Ant.</I></FONT> Ó Deus, defendei a minha causa * da gente infiel.<br/>
+<FONT COLOR="red"><I>Salmo 42</I></FONT><FONT SIZE='-1' > [2]</FONT><br/>
+<FONT SIZE='1' COLOR="red">42:1</FONT> Julgai-me, ó Deus, e defendei a minha causa da gente infiel, * livrai-me do homem iníquo e ardiloso.<br/>
+<FONT SIZE='1' COLOR="red">42:2</FONT> Pois Vós sois a minha fortaleza, ó Deus: * porque me repelistes? E porque hei-de andar triste, enquanto me aflige o inimigo?<br/>
+<FONT SIZE='1' COLOR="red">42:3</FONT> Enviai a vossa luz e a vossa verdade: * elas me conduziram e me levaram ao vosso santo monte e aos vossos tabernáculos.<br/>
+<FONT SIZE='1' COLOR="red">42:4</FONT> Irei até ao Altar de Deus: * até Deus, que é a alegria da minha juventude.<br/>
+<FONT SIZE='1' COLOR="red">42:5</FONT> Ó Deus, ó meu Deus, louvar-Vos-ei com a cítara: * porque estás triste, alma minha? E porque me conturbas?<br/>
+<FONT SIZE='1' COLOR="red">42:6</FONT> Confia em Deus, porque ainda O louvarei: * a Ele que é a salvação do meu rosto e o meu Deus.<br/>
+<FONT COLOR="red"><I>℣.</I></FONT> Glória ao Pai, e ao Filho, * e ao Espírito Santo.<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> Como era no princípio, agora e sempre, * e por todos os séculos dos séculos. Amém.<br/>
+<FONT COLOR="red"><I>Ant.</I></FONT> Ó Deus, defendei a minha causa da gente infiel.<br/>
+</TD>
+</TR>
+<TR><TD VALIGN='TOP' WIDTH='100%' ID='Laudes4'><DIV ALIGN='right'><FONT SIZE='1' COLOR='green'><A HREF='#Laudestop'>Top</A>&nbsp;&nbsp;<A HREF='#Laudes5'>Next</A></FONT></DIV>
+<FONT COLOR="red"><I>Ant.</I></FONT> Deus tenha piedade de nós * e nos abençoe. <FONT SIZE='1' COLOR="red">‡</FONT><br/>
+<FONT COLOR="red"><I>Salmo 66</I></FONT><FONT SIZE='-1' > [3]</FONT><br/>
+<FONT SIZE='1' COLOR="red">66:2</FONT>  Deus tenha piedade de nós e nos abençoe: * <FONT SIZE='1' COLOR="red">‡</FONT> faça resplandecer a sua face sobre nós e tenha de nós piedade.<br/>
+<FONT SIZE='1' COLOR="red">66:3</FONT> Para que conheçamos na terra o vosso caminho, * e entre todas as gentes a vossa salvação.<br/>
+<FONT SIZE='1' COLOR="red">66:4</FONT> Que os povos Vos glorifiquem, ó Deus: * que todos os povos Vos glorifiquem.<br/>
+<FONT SIZE='1' COLOR="red">66:5</FONT> Alegrem-se as gentes e regozijem-se: * porquanto julgais os povos com equidade e dirigis as gentes sobre a terra.<br/>
+<FONT SIZE='1' COLOR="red">66:6</FONT> Que os povos Vos glorifiquem, ó Deus, que os povos todos Vos glorifiquem: *  a terra deu o seu fruto.<br/>
+<FONT SIZE='1' COLOR="red">66:7</FONT> Abençoe-nos Deus, o nosso Deus,  abençoe-nos Deus: * e temam-n’O todos os confins da terra.<br/>
+<FONT COLOR="red"><I>℣.</I></FONT> Glória ao Pai, e ao Filho, * e ao Espírito Santo.<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> Como era no princípio, agora e sempre, * e por todos os séculos dos séculos. Amém.<br/>
+<FONT COLOR="red"><I>Ant.</I></FONT> Deus tenha piedade de nós e nos abençoe.<br/>
+</TD>
+</TR>
+<TR><TD VALIGN='TOP' WIDTH='100%' ID='Laudes5'><DIV ALIGN='right'><FONT SIZE='1' COLOR='green'><A HREF='#Laudestop'>Top</A>&nbsp;&nbsp;<A HREF='#Laudes6'>Next</A></FONT></DIV>
+<FONT COLOR="red"><I>Ant.</I></FONT> Restabelece-me Senhor, * e me devolverás a vida.<br/>
+<FONT COLOR="red"><I>Cântico de Ezequias</I></FONT><FONT SIZE='-1' > [4]</FONT><br/>
+<FONT COLOR="red"><I>Isa 38:10-24</I></FONT><br/>
+<FONT SIZE='1' COLOR="red">38:10</FONT> Eu disse: Na metade de meus dias, * lá me vou para as portas do abismo:<br/>
+<FONT SIZE='1' COLOR="red">38:11</FONT> Procurei o resto dos meus anos. * Eu disse: Não mais verei o meu Senhor Deus na terra dos vivos.<br/>
+<FONT SIZE='1' COLOR="red">38:12</FONT> Não verei mais homem algum * nem o habitante do repouso.<br/>
+<FONT SIZE='1' COLOR="red">38:13</FONT> A minha geração foi tirada, e enrolada para longe de mim, * como tenda de pastores.<br/>
+<FONT SIZE='1' COLOR="red">38:14</FONT> A minha vida foi cortada como por um tecelão: quando eu ainda a urdia, ele cortou-me: * desde manhã até à tarde Vós acabareis comigo.<br/>
+<FONT SIZE='1' COLOR="red">38:15</FONT> Eu esperava até amanhecer, * como um leão, assim ele esmagou todos os meus ossos:<br/>
+<FONT SIZE='1' COLOR="red">38:16</FONT> Da manhã até à tarde acabareis comigo: * como a cria da andorinha assim clamarei, gemerei como a pomba:<br/>
+<FONT SIZE='1' COLOR="red">38:17</FONT> Cansaram-se meus olhos * de olhar para o alto:<br/>
+<FONT SIZE='1' COLOR="red">38:18</FONT> Senhor, estou angustiado, socorrei-me. * Que direi, ou que me responderá, tendo-o Ele mesmo feito?<br/>
+<FONT SIZE='1' COLOR="red">38:19</FONT> Repassarei diante de Vós todos os meus anos * na amargura da minha alma.<br/>
+<FONT SIZE='1' COLOR="red">38:20</FONT> Senhor, se é assim que se vive, e se a vida do meu espírito consiste em tais coisas, corrigir-me-eis e far-me-eis viver. * Eis, em paz a minha amargosíssima aflição.<br/>
+<FONT SIZE='1' COLOR="red">38:21</FONT> Mas Vós livrastes a minha alma para que não perecesse: * lançastes para trás das vossas costas todos os meus pecados.<br/>
+<FONT SIZE='1' COLOR="red">38:22</FONT> Com efeito, o inferno não Vos louvará, nem a morte Vos celebrará: * os que descem à cova não esperarão mais na vossa verdade.<br/>
+<FONT SIZE='1' COLOR="red">38:23</FONT> O que vive, o que vive, esse Vos louvará, como faço hoje: * o pai dará a conhecer aos filhos a vossa verdade.<br/>
+<FONT SIZE='1' COLOR="red">38:24</FONT> Senhor, salvai-me, * e cantaremos nossos salmos, todos os dias da nossa vida, na casa do Senhor.<br/>
+<FONT COLOR="red"><I>℣.</I></FONT> Glória ao Pai, e ao Filho, * e ao Espírito Santo.<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> Como era no princípio, agora e sempre, * e por todos os séculos dos séculos. Amém.<br/>
+<FONT COLOR="red"><I>Ant.</I></FONT> Restabelece-me Senhor, e me devolverás a vida.<br/>
+</TD>
+</TR>
+<TR><TD VALIGN='TOP' WIDTH='100%' ID='Laudes6'><DIV ALIGN='right'><FONT SIZE='1' COLOR='green'><A HREF='#Laudestop'>Top</A>&nbsp;&nbsp;<A HREF='#Laudes7'>Next</A></FONT></DIV>
+<FONT COLOR="red"><I>Ant.</I></FONT> Louvai * o Senhor, pois o Senhor é bom, e compadecer-se-á dos seus servos.<br/>
+<FONT COLOR="red"><I>Salmo 134</I></FONT><FONT SIZE='-1' > [5]</FONT><br/>
+<FONT SIZE='1' COLOR="red">134:1</FONT> Louvai o nome do Senhor, * louvai o Senhor, vós seus servos.<br/>
+<FONT SIZE='1' COLOR="red">134:2</FONT> Vós que estais na casa do Senhor, * nos átrios da casa do nosso Deus.<br/>
+<FONT SIZE='1' COLOR="red">134:3</FONT> Louvai o Senhor, pois o Senhor é bom: * cantai seu nome, porque é suave.<br/>
+<FONT SIZE='1' COLOR="red">134:4</FONT> Porque o Senhor escolheu para si Jacob, * e Israel para sua possessão.<br/>
+<FONT SIZE='1' COLOR="red">134:5</FONT> Pois eu conheci que o Senhor é grande, * e que o nosso Deus é sobre todos os deuses.<br/>
+<FONT SIZE='1' COLOR="red">134:6</FONT> Tudo o que quis, o fez o Senhor no céu, na terra, * no mar e em todos os abismos.<br/>
+<FONT SIZE='1' COLOR="red">134:7</FONT> Ele faz subir as nuvens das extremidades da terra: * converte os relâmpagos em chuva.<br/>
+<FONT SIZE='1' COLOR="red">134:7</FONT> Ele faz sair os ventos dos seus tesouros: *  que feriu os primogénitos do Egipto, desde o homem até ao animal.<br/>
+<FONT SIZE='1' COLOR="red">134:9</FONT> Enviou sinais e prodígios no meio de ti, ó Egipto: * contra Faraó e contra todos seus servos.<br/>
+<FONT SIZE='1' COLOR="red">134:10</FONT> Que feriu muitas gentes: * e matou reis poderosos:<br/>
+<FONT SIZE='1' COLOR="red">134:11</FONT> Seon, rei dos Amorreus e Ogue, rei de Basã, * e todos os reinos de Canaan.<br/>
+<FONT SIZE='1' COLOR="red">134:12</FONT> E deu as terras deles em herança, * em herança a Israel, seu povo.<br/>
+<FONT SIZE='1' COLOR="red">134:13</FONT> Vosso nome, ó Senhor, na eternidade: * vossa memória, ó Senhor, de geração em geração.<br/>
+<FONT SIZE='1' COLOR="red">134:14</FONT> Pois o Senhor julgará o seu povo: * e compadecer-se-á dos seus servos.<br/>
+<FONT SIZE='1' COLOR="red">134:15</FONT> Os ídolos das gentes são prata e ouro, * obras das mãos dos homens.<br/>
+<FONT SIZE='1' COLOR="red">134:16</FONT> Têm boca e não falam: * têm olhos e não vêem.<br/>
+<FONT SIZE='1' COLOR="red">134:17</FONT> Têm ouvidos e não ouvem: * pois, nem na sua boca há qualquer respiração.<br/>
+<FONT SIZE='1' COLOR="red">134:18</FONT> Sejam semelhantes a eles os que os fazem: * e todos os que confiam neles.<br/>
+<FONT SIZE='1' COLOR="red">134:19</FONT> Bendizei o Senhor, ó casa de Israel: * bendizei o Senhor, ó casa de Arão.<br/>
+<FONT SIZE='1' COLOR="red">134:20</FONT> Bendizei o Senhor, ó casa de Levi: * vós, que temeis o Senhor, bendizei o Senhor.<br/>
+<FONT SIZE='1' COLOR="red">134:21</FONT> Desde Sião seja bendito o Senhor, * que habita em Jerusalém.<br/>
+<FONT COLOR="red"><I>℣.</I></FONT> Glória ao Pai, e ao Filho, * e ao Espírito Santo.<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> Como era no princípio, agora e sempre, * e por todos os séculos dos séculos. Amém.<br/>
+<FONT COLOR="red"><I>Ant.</I></FONT> Louvai o Senhor, pois o Senhor é bom, e compadecer-se-á dos seus servos.<br/>
+</TD>
+</TR>
+<TR><TD VALIGN='TOP' WIDTH='100%' ID='Laudes7'><DIV ALIGN='right'><FONT SIZE='1' COLOR='green'><A HREF='#Laudestop'>Top</A>&nbsp;&nbsp;<A HREF='#Laudes8'>Next</A></FONT></DIV>
+<FONT SIZE='+1' COLOR="red"><B><I>Capítulo Hino Verso</I></B></FONT> <FONT SIZE='-1' >{do Saltério do dia correspondente}</FONT>
+<br/>
+<FONT COLOR="red"><I>Isa 2:3</I></FONT><br/>
+<FONT SIZE='+2' COLOR="red"><B><I>V</I></B></FONT>inde e subamos ao monte do Senhor, à casa do Deus de Jacó, e Ele nos ensinará os seus caminhos, e andaremos pelas suas veredas, porque de Sião sairá a lei, e de Jerusalém a palavra do Senhor.<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> Graças a Deus.<br/>
+ <br/>
+<FONT COLOR="red"><I>Hino</I></FONT><br/>
+<FONT SIZE='+2' COLOR="red"><B><I>R</I></B></FONT>essoa clara a voz<br/>
+Que aos sonhos afugenta.<br/>
+Já perto, para nós,<br/>
+O Cristo se apresenta.<br/>
+ <br/>
+<FONT SIZE='+1' COLOR="red"><B><I>A</I></B></FONT> alma entorpecida<br/>
+Sacode o vão torpor:<br/>
+Já brilha o sol da vida<br/>
+Que vence a crua dor.<br/>
+ <br/>
+<FONT SIZE='+1' COLOR="red"><B><I>D</I></B></FONT>o céu desce o Cordeiro<br/>
+Que vem pagar por nós.<br/>
+Para o perdão, ligeiro,<br/>
+Ergamos nossa voz!<br/>
+ <br/>
+<FONT SIZE='+1' COLOR="red"><B><I>P</I></B></FONT>ara que ao vir de novo<br/>
+Julgar o mundo aflito,<br/>
+Proteja então seu povo<br/>
+Lembrando o seu grito.<br/>
+ <br/>
+<FONT SIZE='+1' COLOR="red"><B><I>A</I></B></FONT>o Pai e ao Filho glória,<br/>
+Ao Espírito também,<br/>
+Louvor, honra e vitória<br/>
+Agora e sempre. Amém.<br/>
+ <br/>
+<FONT COLOR="red"><I>℣.</I></FONT> É a voz que clama no deserto: Preparai a via do Senhor.<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> Aplanai os seus caminhos.<br/>
+</TD>
+</TR>
+<TR><TD VALIGN='TOP' WIDTH='100%' ID='Laudes8'><DIV ALIGN='right'><FONT SIZE='1' COLOR='green'><A HREF='#Laudestop'>Top</A>&nbsp;&nbsp;<A HREF='#Laudes9'>Next</A></FONT></DIV>
+<FONT SIZE='+1' COLOR="red"><B><I>Cântico: Benedictus</I></B></FONT> <FONT SIZE='-1' >{Antífona do Próprio do Tempo}</FONT>
+<br/>
+<FONT COLOR="red"><I>Ant.</I></FONT> Antequam convenírent, * invénta est María habens in útero de Spíritu Sancto, allelúja.<br/>
+<FONT COLOR="red"><I>Cântico de Zacarias</I></FONT><br/>
+<FONT COLOR="red"><I>Lucas 1:68-79</I></FONT><br/>
+<FONT SIZE='1' COLOR="red">1:68</FONT> Bendito seja o Senhor, <span style='color:red; font-size:1.25em'>✠</span> Deus de Israel * pois visitou e resgatou o seu povo.<br/>
+<FONT SIZE='1' COLOR="red">1:69</FONT> Fez surgir para nós uma força salvadora, * na casa de David, seu servo.<br/>
+<FONT SIZE='1' COLOR="red">1:70</FONT> Assim como falou pela boca dos santos, * dos seus profetas desde os tempos antigos.<br/>
+<FONT SIZE='1' COLOR="red">1:71</FONT> Para nos salvar dos inimigos, * e da mão dos que nos odeiam.<br/>
+<FONT SIZE='1' COLOR="red">1:72</FONT> Usando de misericórdia com nossos pais, * lembrando a sua santa aliança.<br/>
+<FONT SIZE='1' COLOR="red">1:73</FONT> E o juramento que fizera a nosso pai Abraão, * em nosso favor:<br/>
+<FONT SIZE='1' COLOR="red">1:74</FONT> De que, livres das mãos dos inimigos, * o serviríamos sem temor,<br/>
+<FONT SIZE='1' COLOR="red">1:75</FONT> Em santidade e justiça diante dele, * todos os dias de nossa vida.<br/>
+<FONT SIZE='1' COLOR="red">1:76</FONT> E tu, menino, serás chamado Profeta do Altíssimo, * porque irás na frente do Senhor, preparando os seus caminhos;<br/>
+<FONT SIZE='1' COLOR="red">1:77</FONT> Dando ao seu povo o conhecimento da salvação, * para a remissão dos seus pecados.<br/>
+<FONT SIZE='1' COLOR="red">1:78</FONT> Graças à terna misericórdia de nosso Deus, * pela qual nos visitou a luz do alto.<br/>
+<FONT SIZE='1' COLOR="red">1:79</FONT> Para iluminar os que jazem nas trevas e na sombra da morte, * dirigir nossos pés no caminho da paz.<br/>
+<FONT COLOR="red"><I>℣.</I></FONT> Glória ao Pai, e ao Filho, * e ao Espírito Santo.<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> Como era no princípio, agora e sempre, * e por todos os séculos dos séculos. Amém.<br/>
+<FONT COLOR="red"><I>Ant.</I></FONT> Antequam convenírent, invénta est María habens in útero de Spíritu Sancto, allelúja.<br/>
+</TD>
+</TR>
+<TR><TD VALIGN='TOP' WIDTH='100%' ID='Laudes9'><FONT SIZE='-1' >Preces Feriais{omitido}</FONT><br/>
+</TD>
+</TR>
+<TR><TD VALIGN='TOP' WIDTH='100%' ID='Laudes10'><DIV ALIGN='right'><FONT SIZE='1' COLOR='green'><A HREF='#Laudestop'>Top</A>&nbsp;&nbsp;<A HREF='#Laudes11'>Next</A></FONT></DIV>
+<FONT SIZE='+1' COLOR="red"><B><I>Oração</I></B></FONT> <FONT SIZE='-1' >{do Próprio do Tempo}</FONT>
+<br/>
+<FONT COLOR="red"><I>℣.</I></FONT> Senhor, ouvi a minha oração.<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> E que o meu clamor chegue até Vós.<br/>
+<FONT SIZE='+2' COLOR="red"><B><I>O</I></B></FONT>remos<br/>
+<FONT SIZE='+2' COLOR="red"><B><I>S</I></B></FONT>enhor Vos suplicamos, manifestai o vosso poder, e «vinde já ao mundo», a fim de que com vossa protecção mereçamos ser preservados dos iminentes perigos em que incorremos por causa dos nossos pecados, e sejamos livres e salvos:<br/>
+<FONT SIZE='+1' COLOR="red"><B><I>Ó</I></B></FONT> Vós, que viveis e reinais com Deus Pai em unidade do Espírito Santo, Deus, por todos os séculos dos séculos.<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> Amém.<br/>
+</TD>
+</TR>
+<TR><TD VALIGN='TOP' WIDTH='100%' ID='Laudes11'><DIV ALIGN='right'><FONT SIZE='1' COLOR='green'><A HREF='#Laudestop'>Top</A>&nbsp;&nbsp;<A HREF='#Laudes12'>Next</A></FONT></DIV>
+<FONT SIZE='+1' COLOR="red"><B><I>Conclusão</I></B></FONT> 
+<br/>
+<FONT COLOR="red"><I>℣.</I></FONT> Senhor, ouvi a minha oração.<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> E que o meu clamor chegue até Vós.<br/>
+<FONT COLOR="red"><I>℣.</I></FONT> Bendigamos o Senhor.<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> Graças a Deus.<br/>
+<FONT COLOR="red"><I>℣.</I></FONT> E que as almas dos fiéis, pela misericórdia de Deus, descansem em paz.<br/>
+<FONT COLOR="red"><I>℟.</I></FONT> Amém.<br/>
+</TD>
+</TR>
+</TABLE><A ID='Laudes11'></A><P ALIGN=CENTER><INPUT TYPE='SUBMIT' VALUE='Laudes persolut.' onclick='okbutton();'></P>
+<P ALIGN=CENTER><I>
+<A HREF=# onclick="hset('Matutinum');">Matutinum</A>
+&nbsp;&nbsp;
+<A HREF=# onclick="hset('Laudes');">Laudes</A>
+&nbsp;&nbsp;
+<A HREF=# onclick="hset('Prima');">Prima</A>
+&nbsp;&nbsp;
+<A HREF=# onclick="hset('Tertia');">Tertia</A>
+&nbsp;&nbsp;
+<A HREF=# onclick="hset('Sexta');">Sexta</A>
+&nbsp;&nbsp;
+<A HREF=# onclick="hset('Nona');">Nona</A>
+&nbsp;&nbsp;
+<A HREF=# onclick="hset('Vesperae');">Vesperae</A>
+&nbsp;&nbsp;
+<A HREF=# onclick="hset('Completorium');">Completorium</A>
+<br/>
+<A HREF=# onclick="hset('Omnes');">Omnes</A>
+&nbsp;&nbsp;
+<A HREF=# onclick="hset('Plures');">Plures</A>
+&nbsp;&nbsp;
+<A HREF="#" onclick="appendix('Index')"><FONT COLOR=>Appendix</FONT></A>
+</I></P>
+<P ALIGN=CENTER><LABEL FOR='expand' CLASS='offscreen'>Expand</LABEL>
+<SELECT ID=expand NAME=expand SIZE=1 onchange="parchange();">
+<OPTION SELECTED VALUE="tota">tota
+<OPTION  VALUE="psalteria">psalteria
+<OPTION  VALUE="propria">propria
+<OPTION  VALUE="lineamenta">lineamenta
+</SELECT>
+&ensp;<LABEL FOR='version' CLASS='offscreen'>Version</LABEL>
+<SELECT ID=version NAME=version SIZE=1 onchange="parchange();">
+<OPTION  VALUE="Tridentine - 1570">Tridentine - 1570
+<OPTION  VALUE="Tridentine - 1888">Tridentine - 1888
+<OPTION  VALUE="Tridentine - 1906">Tridentine - 1906
+<OPTION  VALUE="Divino Afflatu - 1939">Divino Afflatu - 1939
+<OPTION  VALUE="Divino Afflatu - 1954">Divino Afflatu - 1954
+<OPTION  VALUE="Reduced - 1955">Reduced - 1955
+<OPTION SELECTED VALUE="Rubrics 1960 - 1960">Rubrics 1960 - 1960
+<OPTION  VALUE="Rubrics 1960 - 2020 USA">Rubrics 1960 - 2020 USA
+<OPTION  VALUE="Monastic Tridentinum 1617">Monastic - 1617
+<OPTION  VALUE="Monastic Divino 1930">Monastic - 1930
+<OPTION  VALUE="Monastic - 1963">Monastic - 1963
+<OPTION  VALUE="Monastic - 1963 - Barroux">Monastic - 1963 - Barroux
+<OPTION  VALUE="Monastic Tridentinum Cisterciensis 1951">Ordo Cisterciensis - 1951
+<OPTION  VALUE="Monastic Tridentinum Cisterciensis Altovadensis">Ordo Cisterciensis - Abbatia B.M.V. de Altovado
+<OPTION  VALUE="Ordo Praedicatorum - 1962">Ordo Praedicatorum - 1962
+</SELECT>
+&ensp;<LABEL FOR='dioecesis' CLASS='offscreen'>Dioecesis</LABEL>
+<SELECT ID=dioecesis NAME=dioecesis SIZE=1 onchange="parchange();">
+<OPTION SELECTED VALUE="Generale">Calendarium Generale
+<OPTION  VALUE="Urbis">Diœcesis Urbis seu Romana
+<OPTION  VALUE="Monacensis">Archidiœcesis Monacensis et Frisingensis
+<OPTION  VALUE="Passaviensis">Diœcesis Passaviensis
+<OPTION  VALUE="Ratisbonensis">Diœcesis Ratisbonensis
+<OPTION  VALUE="Spirensis">Diœcesis Spirensis
+<OPTION  VALUE="Brasilia">Brasília (Brasil)
+<OPTION  VALUE="Ultrajectum">Archidiœcesis Ultrajectensis
+<OPTION  VALUE="Groningen">Diœcesis Groningensis
+</SELECT>
+&ensp;<LABEL FOR='lang2' CLASS='offscreen'>Language 2</LABEL>
+<SELECT ID=lang2 NAME=lang2 SIZE=1 onchange="parchange();">
+<OPTION  VALUE="Latin">Latin
+<OPTION  VALUE="Latin-gabc">Cantilenæ
+<OPTION  VALUE="English">English
+<OPTION  VALUE="Bohemice">Čeština
+<OPTION  VALUE="Cesky-Schaller">Čeština - Schaller
+<OPTION  VALUE="Dansk">Dansk
+<OPTION  VALUE="Deutsch">Deutsch
+<OPTION  VALUE="Espanol">Español
+<OPTION  VALUE="Francais">Français
+<OPTION  VALUE="Italiano">Italiano
+<OPTION  VALUE="Magyar">Magyar
+<OPTION  VALUE="Magyar-Kaldi">Magyar-Káldi
+<OPTION  VALUE="Nederlands">Nederlands
+<OPTION  VALUE="Polski">Polski
+<OPTION SELECTED VALUE="Portugues">Português
+<OPTION  VALUE="Vietnamice">Tiếng Việt
+<OPTION  VALUE="Latin-Bea">Latin-Bea
+<OPTION  VALUE="Polski-Newer">Polski-Newer
+<OPTION  VALUE="Hebrew">עברית
+</SELECT>
+&ensp;<LABEL FOR='votive' CLASS='offscreen'>Votive</LABEL>
+<SELECT ID=votive NAME=votive SIZE=1 onchange="parchange();">
+<OPTION SELECTED VALUE="Hodie">Hodie
+<OPTION  VALUE="C1">Apostolorum
+<OPTION  VALUE="C1a">Evangelistarum
+<OPTION  VALUE="C2">Unius Martyris Pontificis
+<OPTION  VALUE="C2a">Unius Martyris non Pontificis
+<OPTION  VALUE="C3">Plurium Martyrum Pontificum
+<OPTION  VALUE="C3a">Plurium Martyrum non Pontificum
+<OPTION  VALUE="C4">Confessoris Pontificis
+<OPTION  VALUE="C4a">Doctoris Pontificis
+<OPTION  VALUE="C4c">Plurium Confessorum Pontificum
+<OPTION  VALUE="C5">Confessoris non Pontificis
+<OPTION  VALUE="C5a">Doctoris non Pontificis
+<OPTION  VALUE="C5b">Abbatis
+<OPTION  VALUE="C5c">Plurium Confessorum non Pontificum
+<OPTION  VALUE="C6">Unius Virginis Martyris
+<OPTION  VALUE="C6a">Unius Virginis tantum
+<OPTION  VALUE="C6b">Plurium Virginum Martyrum
+<OPTION  VALUE="C7">Unius non Virginis Martyris
+<OPTION  VALUE="C7a">Unius non Virginis nec Martyris
+<OPTION  VALUE="C7b">Plurium non Virginum Martyrum
+<OPTION  VALUE="C8">Dedicationis Ecclesiae
+<OPTION  VALUE="C9">Officium defunctorum
+<OPTION  VALUE="C10">Beata Maria in Sabbato
+<OPTION  VALUE="C11">Beatae Mariae Virginis
+<OPTION  VALUE="C12">Officium parvum Beatae Mariae Virginis
+<OPTION  VALUE="V4">De S. Joseph Sponso BMV (Feria IV)
+<OPTION  VALUE="V6">De Passione DNJC (Feria VI)
+</SELECT>
+</P>
+<P ALIGN=CENTER>
+<A HREF="../../www/horas/Help/versions.html" TARGET="_BLANK">Versions</A>
+&emsp;
+<A HREF="../../www/horas/Help/credits.html" TARGET="_BLANK">Credits</A>
+&emsp;
+<A HREF="../../www/horas/Help/download.html" TARGET="_BLANK">Download</A>
+&emsp;
+<A HREF="../../www/horas/Help/rubrics.html" TARGET="_BLANK">Rubrics</A>
+&emsp;
+<A HREF="../../www/horas/Help/technical.html" TARGET="_BLANK">Technical</A>
+&emsp;
+<A HREF="../../www/horas/Help/help.html" TARGET="_BLANK">Help</A>
+</P>
+<INPUT TYPE="HIDDEN" NAME="expandnum" VALUE="">
+<INPUT TYPE="HIDDEN" NAME="popup" VALUE="">
+<INPUT TYPE="HIDDEN" NAME="popuplang" VALUE="">
+<INPUT TYPE="HIDDEN" NAME="setup" VALUE="general;;;$expand='tota';;$version='Rubrics 1960 - 1960';;$dioecesis='Generale';;$lang2='Portugues';;$votive='Hodie';;;generalc;;;$expand='tota';;$version='Divino Afflatu';;$version2='Rubrics 1960 - 1960';;$dioecesis='Generale';;$langc='Latin';;$votive='Hodie';;$accented='plain';;;generalccheck;;;ooooooo;;;generalcheck;;;ooooo;;;parameters;;;$priest='0';;$building='0';;$lang1='Portugues';;$psalmvar='0';;$whitebground='1';;$blackfont='';;$smallblack='-1';;$redfont=' italic red';;$initiale='+2 bold italic red';;$largefont='+1 bold italic red';;$smallfont='1 red';;$titlefont='+1 red';;$screenheight='1024';;$textwidth='100';;$oldhymns='0';;$nonumbers='0';;$nofancychars='0';;$noinnumbers='1';;$noflexa='1';;$langfb='Latin';;$testmode='Proper';;$singleCell='1';;$interlinear='disabled';;$glossfont='';;;parameterscheck;;;bbtbbbtcccccnnbbbbbttbot;;;">
+<INPUT TYPE="HIDDEN" NAME="command" VALUE="Laudes">
+<INPUT TYPE="HIDDEN" NAME="date1" VALUE="12-01-2026">
+<INPUT TYPE="HIDDEN" NAME="searchvalue" VALUE="0">
+<INPUT TYPE="HIDDEN" NAME="officium" VALUE="officium.pl">
+<INPUT TYPE="HIDDEN" NAME="browsertime" VALUE="">
+<INPUT TYPE="HIDDEN" NAME="version" VALUE="Rubrics 1960 - 1960">
+<INPUT TYPE="HIDDEN" NAME="version2" VALUE="">
+<INPUT TYPE="HIDDEN" NAME="caller" VALUE='0'>
+<INPUT TYPE="HIDDEN" NAME="compare" VALUE=>
+<INPUT TYPE="HIDDEN" NAME="plures" VALUE="">
+<INPUT TYPE="HIDDEN" NAME="kmonth" VALUE="">
+
+<SCRIPT TYPE='text/JavaScript'>
+    
+  
+  
+    const scores = [];
+    const mappings = [];
+    const ctexts = [];
+    var gabcSources = [];
+    var chantContainers = [];
+  
+    $('.GABC').each(function(gabcidx, gabcSource) {
+      gabcSources.push(gabcSource);
+      chantContainer = document.getElementById(gabcSource.id.replace("GABC", "GCHANT"));
+      chantContainers.push(chantContainer);
+    });
+  
+  var updateChant = function() {
+    if (scores.length) {
+      for (let i = 0; i < scores.length; i++) {
+        exsurge.Gabc.updateMappingsFromSource(ctexts[i], mappings[i], gabcSources[i].innerHTML.replace(/&gt;/g, '>').replace(/&lt;/g, '<'));
+        scores[i].updateNotations(ctexts[i]);
+      }
+    } else {
+      for (let i = 0; i < gabcSources.length; i++) {
+        let ctxt = new exsurge.ChantContext();
+        ctxt.lyricTextFont = "'Crimson Text', serif";
+        ctxt.lyricTextSize *= 1.2;
+        ctxt.spaceBetweenSystems = 0;
+        ctxt.dropCapTextFont = ctxt.lyricTextFont;
+        ctxt.annotationTextFont = ctxt.lyricTextFont;
+      
+
+        header = getHeader(gabcSources[i].innerHTML);
+        header["centering-scheme"] = 'latin';
+        let mapping = exsurge.Gabc.createMappingsFromSource(ctxt, gabcSources[i].innerHTML.replace(/&gt;/g, '>').replace(/&lt;/g, '<'));
+        let score = new exsurge.ChantScore(ctxt, mapping, header['initial-style']!=='0');
+        if(header['initial-style']!=='0' && header.annotation) {
+          score.annotation = new exsurge.Annotation(ctxt, header.annotation);
+        }
+        ctexts.push(ctxt);
+        scores.push(score);
+        mappings.push(mapping);
+      };
+    }
+    layoutChant();
+  };
+
+  var layoutChant = function() {
+    for (let i = 0; i < chantContainers.length; i++) {
+      // perform layout on the chant
+      if(scores.length) {
+        scores[i].performLayoutAsync(ctexts[i], function() {
+          scores[i].layoutChantLines(ctexts[i], chantContainers[i].clientWidth, function() {
+            // render the score to svg code
+            chantContainers[i].innerHTML = scores[i].createSvg(ctexts[i]);
+          });
+        });
+        
+        gabcSources[i].style.display = 'none'; // hide Chant text
+      }
+    }
+  };
+  
+  updateChant();
+  
+  
+  $("body").on("resize", layoutChant());
+    </SCRIPT>
+</FORM></BODY></HTML>

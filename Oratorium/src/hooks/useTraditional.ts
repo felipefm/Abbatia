@@ -1,5 +1,5 @@
-import { getMartyrology, getSantoral, getTraditionalDay, getTraditionalMonth, getTraditionalVotive, getTraditionalVotives } from '../api/client'
-import type { MartyrologyResponse, SantoralEntryResponse, TraditionalDayResponse, TraditionalMonthResponse, TraditionalVotiveListItemResponse, TraditionalVotiveResponse } from '../api/types'
+import { getMartyrology, getOfficeHour, getSantoral, getTraditionalDay, getTraditionalMonth, getTraditionalVotive, getTraditionalVotives } from '../api/client'
+import type { MartyrologyResponse, OfficeHourResponse, SantoralEntryResponse, TraditionalDayResponse, TraditionalMonthResponse, TraditionalVotiveListItemResponse, TraditionalVotiveResponse } from '../api/types'
 import { useApi, type UseApiResult } from './useApi'
 
 /** Dia no calendário de 1962 (celebração + Missa em português e latim). */
@@ -30,4 +30,9 @@ export function useSantoral(): UseApiResult<SantoralEntryResponse[]> {
 /** Martirológio dos santos do dia; `enabled = false` não busca nada. */
 export function useMartyrology(date: string, enabled = true): UseApiResult<MartyrologyResponse> {
   return useApi(enabled ? `martirologio-${date}` : null, (signal) => getMartyrology(date, signal))
+}
+
+/** Uma Hora do Ofício Divino. */
+export function useOfficeHour(date: string, hour: string): UseApiResult<OfficeHourResponse> {
+  return useApi(`oficio-${date}-${hour}`, (signal) => getOfficeHour(date, hour, signal))
 }

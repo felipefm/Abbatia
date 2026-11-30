@@ -32,9 +32,8 @@ public sealed partial class DivinumOfficiumMartyrology(
         }
 
         var eve = date.AddDays(-1);
-        var url = "cgi-bin/horas/officium.pl?command=prayPrima&lang1=Portugues&lang2=Portugues"
-                  + "&version=" + Uri.EscapeDataString("Rubrics 1960 - 1960")
-                  + "&date1=" + eve.ToString("MM-dd-yyyy", CultureInfo.InvariantCulture);
+        // Mesmo pedido do Ofício: português, rubricas de 1960, latim onde falta tradução.
+        var url = DivinumOfficiumOffice.Query("Prima", eve);
         try
         {
             var client = httpClientFactory.CreateClient(HttpClientName);

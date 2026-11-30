@@ -169,6 +169,7 @@ public static class ServiceCollectionExtensions
             client.Timeout = TimeSpan.FromSeconds(options.TimeoutSeconds);
         });
         services.AddSingleton<IMartyrologySource, DivinumOfficiumMartyrology>();
+        services.AddSingleton<IDivineOfficeSource, DivinumOfficiumOffice>();
 
         // CALENDÁRIO DE 1962 — serviço interno Calendario1962 (Missalemeum +
         // patch em português, no próprio homelab; ver Calendario1962/README.md)

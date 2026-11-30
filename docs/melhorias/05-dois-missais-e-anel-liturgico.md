@@ -324,8 +324,17 @@ da Missa do universal; o "ordinário" da Missa ainda não tem português.
   as regras do Martirológio (índice, festas móveis, bissexto, lua). API:
   `GET /api/tradicional/martirologio/{data}` (Prima da véspera em PT). No
   Oratorium, card "Martirológio Romano" no dia, modo 1962.
-- **6. Ofício do dia**: o mesmo serviço `divinum-officium` já gera todas as
-  Horas em português (com latim onde falta tradução) — é o próximo passo.
+- **6. Ofício do dia** (`/oficio/AAAA-MM-DD/hora`, link "Ofício" no topo e
+  atalhos no dia, modo 1962): as oito Horas (Matinas a Completas) do
+  Breviário de 1962 em português, montadas pelo `divinum-officium` com o
+  **latim como idioma reserva** (o padrão do motor era o inglês — ex.: as
+  Leituras das Matinas). API: `GET /api/tradicional/oficio/{data}/{hora}`
+  (`DivinumOfficiumOffice`): cada parte com título e linhas classificadas
+  (versículo, resposta, antífona, título, verso numerado, rubrica, texto).
+  Varredura de 32 Horas (4 dias, inclusive Natal e Imaculada): 4.757 linhas,
+  0 restos de HTML/inglês.
+
+**Fase 5 concluída** (Fase 6, iluminuras/partituras do Ordo, é opcional).
 
 ### Fase 6 — Ordo como enriquecimento em cache (opcional)
 
