@@ -1,0 +1,360 @@
+{
+ "_meta": {
+  "geradoEm": "2026-11-30T14:34:17+00:00",
+  "fonte": "https://ordo.fsspx.org/api/v1/export/json (lang=pt)",
+  "anos": [
+   2026,
+   2030
+  ]
+ },
+ "brasil": [
+  {
+   "ordoId": 3501,
+   "origem": "brasilia",
+   "nome": "São João de Brito",
+   "titulo": "Mártir",
+   "classe": "3",
+   "cor": "Vermelho",
+   "tipo": "festum",
+   "substitui": {
+    "Santo André Corsino": 4
+   },
+   "comemoracaoEm": 0,
+   "mmdd": "02-04",
+   "datasObservadas": {
+    "02-04": 4
+   },
+   "movel": false,
+   "diasDaPascoa": null,
+   "transferenciasObservadas": [],
+   "confianca": "4/4 anos"
+  },
+  {
+   "ordoId": 6405,
+   "origem": "brasilia",
+   "nome": "São Toríbio de Mogrovejo",
+   "titulo": "Bispo e Confessor",
+   "classe": "2",
+   "cor": "Branco",
+   "tipo": "festum",
+   "substitui": {
+    "S. Pedro Canísio": 4
+   },
+   "comemoracaoEm": 0,
+   "mmdd": "04-27",
+   "datasObservadas": {
+    "04-27": 4
+   },
+   "movel": false,
+   "diasDaPascoa": null,
+   "transferenciasObservadas": [],
+   "confianca": "4/4 anos"
+  },
+  {
+   "ordoId": 3502,
+   "origem": "brasilia",
+   "nome": "Invenção da Santa Cruz",
+   "titulo": null,
+   "classe": "1",
+   "cor": "Vermelho",
+   "tipo": "festum",
+   "substitui": {
+    "4.º Domingo depois da Páscoa": 1,
+    "Segunda-feira depois do 5.º Domingo depois da Páscoa": 1,
+    "Quarta-feira depois do 2.º Domingo depois da Páscoa": 1,
+    "Quinta-feira depois do 4.º Domingo depois da Páscoa": 1,
+    "Sexta-feira depois do Domingo in Albis": 1
+   },
+   "comemoracaoEm": 0,
+   "mmdd": "05-03",
+   "datasObservadas": {
+    "05-03": 5
+   },
+   "movel": false,
+   "diasDaPascoa": null,
+   "transferenciasObservadas": [],
+   "confianca": "5/5 anos"
+  },
+  {
+   "ordoId": 3503,
+   "origem": "brasilia",
+   "nome": "Santo António de Lisboa",
+   "titulo": "Confessor e Doutor da Igreja",
+   "classe": "2",
+   "cor": "Branco",
+   "tipo": "festum",
+   "substitui": {
+    "Santo António de Lisboa": 3
+   },
+   "comemoracaoEm": 0,
+   "mmdd": "06-13",
+   "datasObservadas": {
+    "06-13": 3
+   },
+   "movel": false,
+   "diasDaPascoa": null,
+   "transferenciasObservadas": [],
+   "confianca": "3/3 anos"
+  },
+  {
+   "ordoId": 3504,
+   "origem": "brasilia",
+   "nome": "Nossa Senhora Rainha da Paz",
+   "titulo": null,
+   "classe": "3",
+   "cor": "Branco",
+   "tipo": "festum",
+   "substitui": {
+    "Quinta-feira depois do 6.º Domingo depois de Pentecostes": 1,
+    "Sexta-feira depois do 7.º Domingo depois de Pentecostes": 1,
+    "Segunda-feira depois do 7.º Domingo depois de Pentecostes": 1,
+    "Terça-feira depois do 4.º Domingo depois de Pentecostes": 1
+   },
+   "comemoracaoEm": 0,
+   "mmdd": "07-09",
+   "datasObservadas": {
+    "07-09": 4
+   },
+   "movel": false,
+   "diasDaPascoa": null,
+   "transferenciasObservadas": [],
+   "confianca": "4/4 anos"
+  },
+  {
+   "ordoId": 3505,
+   "origem": "brasilia",
+   "nome": "Beato Inácio de Azevedo e Companheiros",
+   "titulo": "Mártires",
+   "classe": "3",
+   "cor": "Vermelho",
+   "tipo": "festum",
+   "substitui": {
+    "S. Henrique": 4
+   },
+   "comemoracaoEm": 0,
+   "mmdd": "07-15",
+   "datasObservadas": {
+    "07-15": 4
+   },
+   "movel": false,
+   "diasDaPascoa": null,
+   "transferenciasObservadas": [],
+   "confianca": "4/4 anos"
+  },
+  {
+   "ordoId": 3506,
+   "origem": "brasilia",
+   "nome": "Santa Rosa de Lima",
+   "titulo": "Virgem",
+   "classe": "1",
+   "cor": "Branco",
+   "tipo": "festum",
+   "substitui": {
+    "14.º Domingo depois de Pentecostes": 1,
+    "Santa Rosa de Lima": 4
+   },
+   "comemoracaoEm": 0,
+   "mmdd": "08-30",
+   "datasObservadas": {
+    "08-30": 5
+   },
+   "movel": false,
+   "diasDaPascoa": null,
+   "transferenciasObservadas": [],
+   "confianca": "5/5 anos"
+  },
+  {
+   "ordoId": 2905,
+   "origem": "brasilia",
+   "nome": "Nossa Senhora da Conceição Aparecida",
+   "titulo": "Padroeira principal do Brasil",
+   "classe": "1",
+   "cor": "Branco",
+   "tipo": "festum",
+   "substitui": {
+    "Segunda-feira depois do 20.º Domingo depois de Pentecostes": 1,
+    "Terça-feira depois do 21.º Domingo depois de Pentecostes": 1,
+    "Quinta-feira depois do 18.º Domingo depois de Pentecostes": 1,
+    "Sexta-feira depois do 20.º Domingo depois de Pentecostes": 1,
+    "de Nossa Senhora ao sábado": 1
+   },
+   "comemoracaoEm": 0,
+   "mmdd": "10-12",
+   "datasObservadas": {
+    "10-12": 5
+   },
+   "movel": false,
+   "diasDaPascoa": null,
+   "transferenciasObservadas": [],
+   "confianca": "5/5 anos"
+  },
+  {
+   "ordoId": 2926,
+   "origem": "brasilia",
+   "nome": "S. Pedro de Alcântara",
+   "titulo": "Confessor Padroeiro secundário do Brasil",
+   "classe": "2",
+   "cor": "Branco",
+   "tipo": "festum",
+   "substitui": {
+    "S. Pedro de Alcântara": 5
+   },
+   "comemoracaoEm": 0,
+   "mmdd": "10-19",
+   "datasObservadas": {
+    "10-19": 5
+   },
+   "movel": false,
+   "diasDaPascoa": null,
+   "transferenciasObservadas": [],
+   "confianca": "5/5 anos"
+  },
+  {
+   "ordoId": 6406,
+   "origem": "brasilia",
+   "nome": "Santas Relíquias",
+   "titulo": null,
+   "classe": "3",
+   "cor": "Vermelho",
+   "tipo": "festum",
+   "substitui": {
+    "Quinta-feira depois do 23.º Domingo depois de Pentecostes": 1,
+    "Sexta-feira depois do 4.º Domingo depois da Epifania (Transferido)": 1,
+    "Segunda-feira depois do 4.º Domingo depois da Epifania (Transferido)": 1,
+    "Terça-feira depois do 21.º Domingo depois de Pentecostes": 1
+   },
+   "comemoracaoEm": 0,
+   "mmdd": "11-05",
+   "datasObservadas": {
+    "11-05": 4
+   },
+   "movel": false,
+   "diasDaPascoa": null,
+   "transferenciasObservadas": [],
+   "confianca": "4/4 anos"
+  },
+  {
+   "ordoId": 3508,
+   "origem": "brasilia",
+   "nome": "Beatos Roque González, Afonso Rodrigues e João de Castilho",
+   "titulo": "Mártires",
+   "classe": "3",
+   "cor": "Vermelho",
+   "tipo": "festum",
+   "substitui": {
+    "S. Gregório Taumaturgo": 4
+   },
+   "comemoracaoEm": 0,
+   "mmdd": "11-17",
+   "datasObservadas": {
+    "11-17": 4
+   },
+   "movel": false,
+   "diasDaPascoa": null,
+   "transferenciasObservadas": [],
+   "confianca": "4/4 anos"
+  },
+  {
+   "ordoId": 3509,
+   "origem": "brasilia",
+   "nome": "Nossa Senhora de Guadalupe",
+   "titulo": "Padroeira principal do México",
+   "classe": "1",
+   "cor": "Branco",
+   "tipo": "festum",
+   "substitui": {
+    "Sábado depois do 2.º Domingo do Advento": 1,
+    "Santa Luzia": 1,
+    "Terça-feira depois do 2.º Domingo do Advento": 1,
+    "Quarta-feira depois do 2.º Domingo do Advento": 1,
+    "Quinta-feira depois do 2.º Domingo do Advento": 1
+   },
+   "comemoracaoEm": 0,
+   "mmdd": "12-12",
+   "datasObservadas": {
+    "12-12": 4,
+    "12-13": 1
+   },
+   "movel": false,
+   "diasDaPascoa": null,
+   "transferenciasObservadas": [
+    "2027-12-13"
+   ],
+   "confianca": "4/5 anos"
+  }
+ ],
+ "fsspx": [
+  {
+   "ordoId": 2124,
+   "origem": "fsspx",
+   "nome": "S. Pio X",
+   "titulo": "Papa e Confessor",
+   "classe": "1",
+   "cor": "Branco",
+   "tipo": "festum",
+   "substitui": {
+    "S. Pio X": 4,
+    "13.º Domingo depois de Pentecostes": 1
+   },
+   "comemoracaoEm": 0,
+   "mmdd": "09-03",
+   "datasObservadas": {
+    "09-03": 5
+   },
+   "movel": false,
+   "diasDaPascoa": null,
+   "transferenciasObservadas": [],
+   "confianca": "5/5 anos"
+  },
+  {
+   "ordoId": 2126,
+   "origem": "fsspx",
+   "nome": "Nossa Senhora das Sete Dores",
+   "titulo": null,
+   "classe": "1",
+   "cor": "Branco",
+   "tipo": "festum",
+   "substitui": {
+    "Nossa Senhora das Sete Dores": 4,
+    "14.º Domingo depois de Pentecostes": 1
+   },
+   "comemoracaoEm": 0,
+   "mmdd": "09-15",
+   "datasObservadas": {
+    "09-15": 5
+   },
+   "movel": false,
+   "diasDaPascoa": null,
+   "transferenciasObservadas": [],
+   "confianca": "5/5 anos"
+  },
+  {
+   "ordoId": 2127,
+   "origem": "fsspx",
+   "nome": "Nossa Senhora das Sete Dores",
+   "titulo": null,
+   "classe": "1",
+   "cor": "Branco",
+   "tipo": "festum",
+   "substitui": {
+    "Sexta-feira da Paixão": 4,
+    "Sábado da Paixão": 1
+   },
+   "comemoracaoEm": 0,
+   "mmdd": null,
+   "datasObservadas": {
+    "03-27": 1,
+    "03-20": 1,
+    "04-07": 1,
+    "03-23": 1,
+    "04-12": 1
+   },
+   "movel": true,
+   "diasDaPascoa": -9,
+   "transferenciasObservadas": [
+    "2027-03-20"
+   ],
+   "confianca": "4/5 anos"
+  }
+ ]
+}
