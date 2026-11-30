@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import type { TraditionalDayResponse } from '../api/types'
 import { LAYER_LABEL } from '../lib/calendarLayers'
-import { getLiturgicalColorTheme } from '../lib/liturgicalColor'
-import { REFERENCE_LINE } from '../lib/massText'
-import { Card } from './Card'
+import { REFERENCE_LINE, sectionReference } from '../lib/massText'
+import { MassHeader, MassSection, READING_TEXT, type MassDetail } from './mass/MassLayout'
 
-/** Missa do dia no Missal de 1962: quadro da celebração (classe, cor, camada
- * própria, comemorações, estação, festas impedidas) e o próprio da Missa em
+/** Missa do dia no Missal de 1962, no mesmo desenho da do missal atual
+ * (CurrentMass): quadro do dia (classe, cor, camada própria, comemorações,
+ * estação, festas impedidas, partes da Missa) e um card por parte, em
  * português com o latim ao lado.
  *
  * Os textos vêm do Divinum Officium via motor local; seções sem tradução
@@ -31,12 +31,15 @@ function readShowLatin(): boolean {
   }
 }
 
-/** Texto de uma seção: uma linha por parágrafo; referências em destaque. */
-function MassText({ text, lang }: { text: string; lang: 'pt' | 'la' }) {
+/** Texto de uma seção: uma linha por parágrafo; referências em destaque. A
+ * primeira referência já aparece no topo do card, então não se repete. */
+function MassText({ text, lang, skipFirstReference }: { text: string; lang: 'pt' | 'la'; skipFirstReference: boolean }) {
   const lines = text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean)
+  const firstReference = skipFirstReference ? lines.findIndex((line) => REFERENCE_LINE.test(line)) : -1
   return (
     <div lang={lang} className="space-y-2">
       {lines.map((line, index) => {
+        if (index === firstReference) return null
         const reference = line.match(REFERENCE_LINE)
         return reference ? (
           <p key={index} className="text-sm font-semibold text-amber-800 italic dark:text-amber-400">
@@ -50,13 +53,11 @@ function MassText({ text, lang }: { text: string; lang: 'pt' | 'la' }) {
   )
 }
 
-const META_LABEL = 'text-xs font-semibold tracking-wide text-neutral-500 uppercase dark:text-neutral-400'
+const MUTED = 'text-neutral-500 dark:text-neutral-400'
 
 export function TraditionalMass({ day }: { day: TraditionalDayResponse }) {
   const [showLatin, setShowLatin] = useState(readShowLatin)
   const { celebration, universal } = day
-  const color = celebration.colors[0] ?? 'Branco'
-  const colorTheme = getLiturgicalColorTheme(color)
   const fromLayer = celebration.layer !== 'universal'
   const otherLayerFeasts = day.layerFeasts.filter((feast) => !(feast.prevails && feast.name === celebration.name))
 
@@ -71,80 +72,47 @@ export function TraditionalMass({ day }: { day: TraditionalDayResponse }) {
     })
   }
 
+  const details: MassDetail[] = []
+  if (fromLayer) {
+    details.push({
+      label: 'No calendário universal',
+      value: (
+        <>
+          {universal.name} <span className={MUTED}>· {universal.rankLabel}</span>
+        </>
+      ),
+    })
+  }
+  for (const feast of otherLayerFeasts) {
+    details.push({
+      label: LAYER_LABEL[feast.layer],
+      value: (
+        <>
+          {feast.name} <span className={MUTED}>· {feast.rankLabel}</span>
+          {!feast.prevails && <span className={MUTED}> — impedida neste dia</span>}
+          {feast.transferredFrom && <span className={MUTED}> — transferida de {formatIsoDate(feast.transferredFrom)}</span>}
+        </>
+      ),
+    })
+  }
+  if (day.commemorations.length > 0) details.push({ label: 'Comemoração', value: day.commemorations.join(' · ') })
+  if (day.station) details.push({ label: 'Estação', value: day.station.replace(/^Estação\s*(em|:)?\s*/i, '') })
+  if (day.impeded.length > 0) details.push({ label: 'Impedida neste dia', value: day.impeded.join(' · ') })
+
   return (
     <section id="missa-1962" aria-labelledby="missa-1962-titulo" className="flex flex-col gap-4">
-      <Card>
-        <p className="text-xs font-semibold tracking-wide text-amber-700 uppercase dark:text-amber-400">Missal de 1962</p>
-        <h2 id="missa-1962-titulo" className="mt-1 font-serif-reading text-2xl leading-snug text-neutral-900 dark:text-neutral-50">
-          {celebration.name}
-        </h2>
-
-        <ul className="mt-3 flex flex-wrap gap-2" aria-label="Selos da celebração">
-          <li className={SEAL}>
-            <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full ring-1 ring-black/10 dark:ring-white/20" style={{ backgroundColor: colorTheme.hex }} />
-            <span className="sr-only">Cor litúrgica: </span>
-            {colorTheme.label}
-          </li>
-          <li className={SEAL}>{celebration.rankLabel}</li>
-          {fromLayer && <li className={`${SEAL} border-amber-600/40 text-amber-800 dark:text-amber-300`}>{LAYER_LABEL[celebration.layer]}</li>}
-        </ul>
-
-        <dl className="mt-4 grid gap-3 text-sm text-neutral-700 dark:text-neutral-300">
-          {fromLayer && (
-            <div>
-              <dt className={META_LABEL}>No calendário universal</dt>
-              <dd>
-                {universal.name} <span className="text-neutral-500 dark:text-neutral-400">· {universal.rankLabel}</span>
-              </dd>
-            </div>
-          )}
-          {otherLayerFeasts.map((feast) => (
-            <div key={`${feast.layer}-${feast.name}`}>
-              <dt className={META_LABEL}>{LAYER_LABEL[feast.layer]}</dt>
-              <dd>
-                {feast.name} <span className="text-neutral-500 dark:text-neutral-400">· {feast.rankLabel}</span>
-                {!feast.prevails && <span className="text-neutral-500 dark:text-neutral-400"> — impedida neste dia</span>}
-                {feast.transferredFrom && (
-                  <span className="text-neutral-500 dark:text-neutral-400"> — transferida de {formatIsoDate(feast.transferredFrom)}</span>
-                )}
-              </dd>
-            </div>
-          ))}
-          {day.commemorations.length > 0 && (
-            <div>
-              <dt className={META_LABEL}>Comemoração</dt>
-              <dd>{day.commemorations.join(' · ')}</dd>
-            </div>
-          )}
-          {day.station && (
-            <div>
-              <dt className={META_LABEL}>Estação</dt>
-              <dd>{day.station.replace(/^Estação\s*(em|:)?\s*/i, '')}</dd>
-            </div>
-          )}
-          {day.impeded.length > 0 && (
-            <div>
-              <dt className={META_LABEL}>Impedida neste dia</dt>
-              <dd>{day.impeded.join(' · ')}</dd>
-            </div>
-          )}
-        </dl>
-
-        {day.textsNote && (
-          <p role="note" className="mt-4 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:bg-amber-500/10 dark:text-amber-200">
-            {day.textsNote}
-          </p>
-        )}
-
-        {day.sections.length > 0 && (
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-black/5 pt-4 dark:border-white/10">
-            <nav aria-label="Partes da Missa" className="flex flex-wrap gap-x-3 gap-y-1 text-sm">
-              {day.sections.map((section) => (
-                <a key={section.id} href={`#missa-${section.id}`} className="text-amber-700 underline decoration-dotted underline-offset-4 dark:text-amber-400">
-                  {section.label}
-                </a>
-              ))}
-            </nav>
+      <MassHeader
+        titleId="missa-1962-titulo"
+        missalLabel="Missal de 1962"
+        title={celebration.name}
+        color={celebration.colors[0] ?? 'Branco'}
+        grade={celebration.rankLabel}
+        highlight={fromLayer ? LAYER_LABEL[celebration.layer] : undefined}
+        details={details}
+        note={day.textsNote ?? undefined}
+        parts={day.sections.map((section) => ({ id: `missa-${section.id}`, label: section.label }))}
+        action={
+          day.sections.length > 0 && (
             <button
               type="button"
               aria-pressed={showLatin}
@@ -153,45 +121,40 @@ export function TraditionalMass({ day }: { day: TraditionalDayResponse }) {
             >
               {showLatin ? 'Esconder o latim' : 'Mostrar o latim ao lado'}
             </button>
-          </div>
-        )}
-      </Card>
+          )
+        }
+      />
 
-      {day.sections.map((section) => (
-        <Card key={section.id} id={`missa-${section.id}`} className="scroll-mt-6">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-            <h3 className="font-serif-reading text-lg text-neutral-900 dark:text-neutral-50">{section.label}</h3>
-            {section.latinOnly && (
-              <span className="rounded-full bg-neutral-100 px-2.5 py-0.5 text-xs text-neutral-600 dark:bg-white/10 dark:text-neutral-300">
-                Ainda sem tradução — em latim
-              </span>
-            )}
-          </div>
-
-          {section.latinOnly ? (
-            <div className={`mt-4 ${READING}`}>
-              <MassText text={section.latin} lang="la" />
-            </div>
-          ) : (
-            <div className={`mt-4 grid gap-6 ${showLatin ? 'md:grid-cols-2' : ''}`}>
-              <div className={READING}>
-                <MassText text={section.portuguese} lang="pt" />
+      {day.sections.map((section) => {
+        const reference = sectionReference(section)
+        return (
+          <MassSection
+            key={section.id}
+            id={`missa-${section.id}`}
+            label={section.label}
+            reference={reference}
+            badge={section.latinOnly ? 'Ainda sem tradução — em latim' : undefined}
+          >
+            {section.latinOnly ? (
+              <div className={READING_TEXT}>
+                <MassText text={section.latin} lang="la" skipFirstReference={false} />
               </div>
-              {showLatin && (
-                <div className={`${READING} border-t border-black/5 pt-4 text-neutral-500 md:border-t-0 md:border-l md:pt-0 md:pl-6 dark:border-white/10 dark:text-neutral-400`}>
-                  <p className="sr-only">Em latim:</p>
-                  <MassText text={section.latin} lang="la" />
+            ) : (
+              <div className={`grid gap-6 ${showLatin ? 'md:grid-cols-2' : ''}`}>
+                <div className={READING_TEXT}>
+                  <MassText text={section.portuguese} lang="pt" skipFirstReference={reference !== undefined} />
                 </div>
-              )}
-            </div>
-          )}
-        </Card>
-      ))}
+                {showLatin && (
+                  <div className={`${READING_TEXT} border-t border-black/5 pt-4 !text-neutral-500 md:border-t-0 md:border-l md:pt-0 md:pl-6 dark:border-white/10 dark:!text-neutral-400`}>
+                    <p className="sr-only">Em latim:</p>
+                    <MassText text={section.latin} lang="la" skipFirstReference={reference !== undefined} />
+                  </div>
+                )}
+              </div>
+            )}
+          </MassSection>
+        )
+      })}
     </section>
   )
 }
-
-const SEAL =
-  'inline-flex items-center gap-1.5 rounded-full border border-black/15 px-3 py-1 text-xs font-semibold text-neutral-700 dark:border-white/20 dark:text-neutral-200'
-
-const READING = 'font-serif-reading text-[17px] leading-[1.75] text-neutral-700 dark:text-neutral-300'

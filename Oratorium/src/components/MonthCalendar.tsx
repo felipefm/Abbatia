@@ -65,7 +65,8 @@ export function MonthCalendar({ currentDate, missal = 'novo' }: MonthCalendarPro
 
   const firstOfMonth = new Date(Date.UTC(year, month - 1, 1))
   const leadingBlanks = firstOfMonth.getUTCDay()
-  const monthLabel = MONTH_FORMATTER.format(firstOfMonth)
+  const monthText = MONTH_FORMATTER.format(firstOfMonth)
+  const monthLabel = monthText.charAt(0).toUpperCase() + monthText.slice(1)
 
   return (
     <div className="hidden rounded-2xl border border-black/5 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-neutral-900 lg:block">
@@ -81,7 +82,7 @@ export function MonthCalendar({ currentDate, missal = 'novo' }: MonthCalendarPro
         <Link
           to={`/mes/${year}-${String(month).padStart(2, '0')}`}
           title="Abrir o mês inteiro, com os dois missais"
-          className="text-sm font-medium text-neutral-700 capitalize underline decoration-dotted underline-offset-4 hover:text-amber-700 dark:text-neutral-200 dark:hover:text-amber-400"
+          className="text-sm font-medium text-neutral-700 underline decoration-dotted underline-offset-4 hover:text-amber-700 dark:text-neutral-200 dark:hover:text-amber-400"
         >
           {monthLabel}
         </Link>

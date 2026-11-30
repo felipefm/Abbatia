@@ -6,9 +6,8 @@ import { TraditionalMass } from '../components/TraditionalMass'
 import { TwoMissalsCard } from '../components/sidebar/TwoMissalsCard'
 import { LiturgicalRing } from '../components/LiturgicalRing'
 import { UpcomingDays } from '../components/UpcomingDays'
-import { SaintCard } from '../components/SaintCard'
-import { ReadingsList } from '../components/ReadingsList'
-import { HomilyCard } from '../components/HomilyCard'
+import { CurrentMass } from '../components/CurrentMass'
+import { currentMassParts } from '../lib/massParts'
 import { LoadingState, ErrorState } from '../components/StatusStates'
 import { TableOfContents, type TableOfContentsItem } from '../components/TableOfContents'
 import { MonthCalendar } from '../components/MonthCalendar'
@@ -20,6 +19,7 @@ import { SeasonCountdownCard } from '../components/sidebar/SeasonCountdownCard'
 import { OtherSaintsCard } from '../components/sidebar/OtherSaintsCard'
 import { DiaryCard } from '../components/sidebar/DiaryCard'
 import { isValidIsoDate, todayISO } from '../lib/date'
+import { findSegment, getLiturgicalYear } from '../lib/liturgicalYear'
 
 /** Página do devocional de um dia — usada tanto por "/hoje" (`date` de
  * rota indefinido, pede a data atual à API) quanto por "/dia/:date".
@@ -30,9 +30,10 @@ import { isValidIsoDate, todayISO } from '../lib/date'
  * colunas com as duas sidebars fixas (`sticky`) ao rolar.
  *
  * DOIS MISSAIS: o seletor do anel (useMissal, lembrado e aceito na URL como
- * `?rito=1962`) troca o conteúdo do dia. No missal atual: santo, leituras e
- * homilia. No de 1962: a Missa do dia em português com o latim ao lado
- * (TraditionalMass). O dia de 1962 é buscado sempre — é leve e alimenta o
+ * `?rito=1962`) troca o conteúdo do dia. Os dois missais têm o mesmo
+ * desenho (components/mass/MassLayout): no atual, CurrentMass — leituras,
+ * homilia do Papa e santo do dia; no de 1962, TraditionalMass — o próprio da
+ * Missa em português com o latim ao lado. O dia de 1962 é buscado sempre — é leve e alimenta o
  * card "Os dois missais hoje" nos dois modos. */
 export function DevotionalPage() {
   const { date } = useParams<{ date?: string }>()
@@ -49,11 +50,9 @@ export function DevotionalPage() {
     ? traditionalDay
       ? [{ id: 'missa-1962', label: 'Missa de 1962' }, ...traditionalDay.sections.map((section) => ({ id: `missa-${section.id}`, label: section.label }))]
       : []
-    : [
-        ...(!devotionalReady || devotionalReady.saint ? [{ id: 'saint', label: 'Santo' }] : []),
-        { id: 'readings', label: 'Leituras' },
-        ...(devotionalReady?.homily ? [{ id: 'homily', label: 'Homilia' }] : []),
-      ]
+    : devotionalReady
+      ? [{ id: 'missa-atual', label: 'Missa do dia' }, ...currentMassParts(devotionalReady)]
+      : []
   const traditionalColor = traditionalDay?.celebration.colors[0]
 
   return (
@@ -91,11 +90,7 @@ export function DevotionalPage() {
         )}
 
         {!is1962 && data && !loading && !error && (
-          <>
-            {data.saint && <SaintCard saint={data.saint} />}
-            <ReadingsList readings={data.readings} />
-            {data.homily && <HomilyCard homily={data.homily} />}
-          </>
+          <CurrentMass devotional={data} seasonName={findSegment(getLiturgicalYear(data.date, 'novo'), data.date)?.name} />
         )}
       </main>
 

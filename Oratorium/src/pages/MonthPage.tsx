@@ -91,7 +91,9 @@ export function MonthPage() {
   const currentByDate = new Map(current.data?.days.map((day) => [day.date, day]))
   const traditionalByDate = new Map(traditional.data?.days.map((day) => [day.date, day]))
   const today = todayISO()
-  const label = MONTH_LABEL.format(new Date(Date.UTC(year, month - 1, 1)))
+  // "dezembro de 2026" -> "Dezembro de 2026" (o `capitalize` do CSS faria "Dezembro De 2026").
+  const monthText = MONTH_LABEL.format(new Date(Date.UTC(year, month - 1, 1)))
+  const label = monthText.charAt(0).toUpperCase() + monthText.slice(1)
 
   const columns = [
     { missal: 'novo' as const, heading: 'Missal atual', state: current },
@@ -106,7 +108,7 @@ export function MonthPage() {
           <Link to={`/mes/${shiftMonth(year, month, -1)}`} aria-label="Mês anterior" className={NAV}>
             ‹
           </Link>
-          <h1 className="font-serif-reading text-2xl text-neutral-900 capitalize dark:text-neutral-50">{label}</h1>
+          <h1 className="font-serif-reading text-2xl text-neutral-900 dark:text-neutral-50">{label}</h1>
           <Link to={`/mes/${shiftMonth(year, month, 1)}`} aria-label="Próximo mês" className={NAV}>
             ›
           </Link>

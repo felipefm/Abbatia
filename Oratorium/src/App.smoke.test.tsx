@@ -18,9 +18,9 @@ describe('Oratorium — smoke test contra a API real', () => {
       </MemoryRouter>,
     )
 
-    await waitFor(() => expect(screen.getByText(/Cor litúrgica/)).toBeInTheDocument(), { timeout: 10000 })
+    await waitFor(() => expect(screen.getAllByText(/Cor litúrgica/).length).toBeGreaterThan(0), { timeout: 10000 })
 
-    expect(screen.getByText('Santo do Dia')).toBeInTheDocument()
+    expect(screen.getAllByText(/Santo do dia/i)[0]).toBeInTheDocument()
     expect(screen.getAllByText('1ª Leitura').length).toBeGreaterThan(0)
     expect(screen.getAllByText('Evangelho').length).toBeGreaterThan(0)
   })
@@ -64,7 +64,7 @@ describe('Oratorium — smoke test contra a API real', () => {
         </MemoryRouter>,
       )
 
-      await waitFor(() => expect(screen.getByText(/Cor litúrgica/)).toBeInTheDocument(), { timeout: 45000 })
+      await waitFor(() => expect(screen.getAllByText(/Cor litúrgica/).length).toBeGreaterThan(0), { timeout: 45000 })
     },
     50000,
   )
