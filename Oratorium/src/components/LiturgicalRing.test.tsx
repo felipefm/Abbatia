@@ -26,6 +26,17 @@ function renderRing(date = '2026-11-29') {
   )
 }
 
+/** jsdom não faz layout: simula o SVG do anel ocupando 440×440 a partir de (0,0),
+ * o mesmo tamanho do viewBox, para os cliques caírem nas coordenadas do desenho. */
+function mockRingBox(container: HTMLElement) {
+  const svg = container.querySelector('svg')!
+  svg.getBoundingClientRect = () =>
+    ({ left: 0, top: 0, width: 440, height: 440, right: 440, bottom: 440, x: 0, y: 0, toJSON: () => ({}) }) as DOMRect
+  return svg
+}
+
+const location = () => screen.getByTestId('location')
+
 describe('LiturgicalRing', () => {
   beforeEach(() => window.localStorage.clear())
   afterEach(() => cleanup())
@@ -37,8 +48,8 @@ describe('LiturgicalRing', () => {
     expect(screen.getByText('29')).toBeInTheDocument()
     expect(screen.getByText('1º Domingo do Advento')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Missal atual' })).toHaveAttribute('aria-pressed', 'true')
-    expect(screen.getByRole('link', { name: /^Tempo Comum: 11 de jan/ })).toBeInTheDocument()
-    expect(screen.queryByRole('link', { name: /^Septuagésima/ })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /^Tempo Comum: 11 de jan/ })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /^Septuagésima/ })).not.toBeInTheDocument()
   })
 
   it('alterna para a divisão de 1962, esconde o título do missal atual e lembra a escolha', () => {
@@ -46,8 +57,8 @@ describe('LiturgicalRing', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Missal de 1962' }))
 
-    expect(screen.getByRole('link', { name: /^Septuagésima: 24 de jan/ })).toBeInTheDocument()
-    expect(screen.queryByRole('link', { name: /^Tempo Comum/ })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /^Septuagésima: 24 de jan/ })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /^Tempo Comum/ })).not.toBeInTheDocument()
     expect(screen.queryByText('1º Domingo do Advento')).not.toBeInTheDocument()
     expect(window.localStorage.getItem('oratorium:anel-missal')).toBe('1962')
 
@@ -56,31 +67,75 @@ describe('LiturgicalRing', () => {
     expect(screen.getByRole('button', { name: 'Missal de 1962' })).toHaveAttribute('aria-pressed', 'true')
   })
 
-  it('clicar num tempo navega para o primeiro dia dele', () => {
+  it('a lista de tempos leva ao primeiro dia de cada tempo', () => {
     renderRing()
 
-    fireEvent.click(screen.getByRole('link', { name: /^Quaresma/ }))
-    expect(screen.getByTestId('location')).toHaveTextContent('/dia/2027-02-10')
+    fireEvent.click(screen.getByRole('button', { name: /^Quaresma/ }))
+    expect(location()).toHaveTextContent('/dia/2027-02-10')
+  })
+
+  it('clicar num ponto do anel vai para o dia exato sob o cursor', () => {
+    const { container } = renderRing()
+    const svg = mockRingBox(container)
+
+    // Ponto mais baixo do anel = metade do ano: 182 dias depois de 29/11/2026.
+    fireEvent.click(svg, { clientX: 220, clientY: 220 + 156 })
+    expect(location()).toHaveTextContent('/dia/2027-05-30')
+  })
+
+  it('clicar fora da faixa do anel (no centro) não navega', () => {
+    const { container } = renderRing()
+    const svg = mockRingBox(container)
+
+    fireEvent.click(svg, { clientX: 220, clientY: 220 })
+    expect(location()).toHaveTextContent('/dia/2026-11-29')
+  })
+
+  it('passar o mouse no anel mostra o dia sob o cursor', () => {
+    const { container } = renderRing()
+    const svg = mockRingBox(container)
+
+    fireEvent.mouseMove(svg, { clientX: 220, clientY: 220 + 156 })
+    expect(screen.getByText(/30 de mai/)).toBeInTheDocument()
+
+    fireEvent.mouseLeave(svg)
+    expect(screen.queryByText(/30 de mai/)).not.toBeInTheDocument()
+  })
+
+  it('o anel é um slider: setas andam dia a dia, PageDown por semana, Home/End vão ao começo/fim do ano', () => {
+    renderRing()
+    const slider = screen.getByRole('slider', { name: 'Dia no ano litúrgico' })
+
+    expect(slider).toHaveAttribute('aria-valuetext', expect.stringContaining('29 de novembro de 2026'))
+
+    fireEvent.keyDown(slider, { key: 'ArrowRight' })
+    expect(location()).toHaveTextContent('/dia/2026-11-30')
+
+    fireEvent.keyDown(slider, { key: 'PageDown' })
+    expect(location()).toHaveTextContent('/dia/2026-12-06')
+
+    fireEvent.keyDown(slider, { key: 'End' })
+    expect(location()).toHaveTextContent('/dia/2027-11-27')
   })
 
   it('setas e seletor de data navegam entre dias (substituem o antigo DateNav)', () => {
     renderRing()
 
     fireEvent.click(screen.getByRole('button', { name: 'Próximo dia' }))
-    expect(screen.getByTestId('location')).toHaveTextContent('/dia/2026-11-30')
+    expect(location()).toHaveTextContent('/dia/2026-11-30')
 
     fireEvent.click(screen.getByRole('button', { name: 'Dia anterior' }))
-    expect(screen.getByTestId('location')).toHaveTextContent('/dia/2026-11-28')
+    expect(location()).toHaveTextContent('/dia/2026-11-28')
 
     fireEvent.change(screen.getByLabelText('Escolher outra data'), { target: { value: '2027-04-04' } })
-    expect(screen.getByTestId('location')).toHaveTextContent('/dia/2027-04-04')
+    expect(location()).toHaveTextContent('/dia/2027-04-04')
   })
 
   it('"Voltar para hoje" só aparece fora do dia de hoje e leva para /hoje', () => {
     renderRing('2000-01-01')
 
     fireEvent.click(screen.getByRole('button', { name: 'Voltar para hoje' }))
-    expect(screen.getByTestId('location')).toHaveTextContent('/hoje')
+    expect(location()).toHaveTextContent('/hoje')
   })
 
   it('é o cabeçalho do dia: título como h1 e um único selo "Cor litúrgica" (o smoke test depende dele)', () => {
