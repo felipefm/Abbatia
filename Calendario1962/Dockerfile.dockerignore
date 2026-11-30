@@ -1,0 +1,5 @@
+# O build do Calendario1962 usa a RAIZ do repositório como contexto (para
+# levar o nomes-pt.json do Scriptorium), mas só precisa destes arquivos:
+*
+!Calendario1962/abbatia/**
+!Scriptorium/data/calendario-1962/nomes-pt.json

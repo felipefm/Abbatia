@@ -113,6 +113,7 @@ services:
       # /data dentro do container — assim o arquivo .db sobrevive a
       # reinicializações e atualizações do container.
       ConnectionStrings__Default: "Data Source=/data/scriptorium.db"
+      Calendario1962__BaseUrl: "http://calendario-1962:8080"
 
       # Referencia a âncora `x-lm-studio-url` definida no topo do arquivo —
       # ver o comentário grande logo acima de `services:` para entender por
@@ -278,6 +279,34 @@ services:
 # sistema de arquivos do host existir de antemão. Se preferir ter acesso
 # direto ao arquivo .db pelo File Manager do CasaOS, troque por um bind
 # mount, ex: "/DATA/AppData/Abbatia/dados-sqlite:/data".
+
+  # -------------------------------------------------------------------------
+  # calendario-1962: calendário e Missa do Missal de 1962 em português, com o
+  # latim ao lado (Missalemeum + Divinum Officium, ambos MIT, em commits fixos,
+  # com o patch de português da Abbatia). Consultado SÓ pelo scriptorium-api
+  # (GET /api/tradicional/{data}) pela rede interna do Compose — sem porta
+  # publicada no host. Ver Calendario1962/README.md.
+  # -------------------------------------------------------------------------
+  calendario-1962:
+    build:
+      # Contexto = raiz do repositório (o build leva o nomes-pt.json do
+      # Scriptorium); o que entra no contexto é limitado por
+      # Calendario1962/Dockerfile.dockerignore.
+      context: .
+      dockerfile: Calendario1962/Dockerfile
+    image: abbatia/calendario-1962:latest
+    container_name: abbatia-calendario-1962
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+        reservations:
+          memory: 96M
+    mem_limit: 256m
+    mem_reservation: 96m
+
 volumes:
   scriptorium-data:
     driver: local

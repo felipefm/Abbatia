@@ -64,14 +64,26 @@ def ordo_days(layer):
     return days
 
 
+def short_id(mm_id):
+    return ":".join(mm_id.split(":")[:2])
+
+
+SECONDARY = {}  # data -> ([(id, título en) das comemorações], [(id, título en) das missas impedidas])
+
+
 def mm_main_ids():
-    """data -> id da missa principal no Missalemeum ("sancti:12-02"), via /proper/{data}."""
+    """data -> id da missa principal no Missalemeum ("sancti:12-02"), via /proper/{data}.
+    Guarda também, em SECONDARY, as comemorações e as missas impedidas do dia."""
     ids = {}
     day, end = date(YEAR_FROM, 1, 1), date(YEAR_TO, 12, 31)
     while day <= end:
         with urllib.request.urlopen(f"{MM_URL}/en/api/v5/proper/{day.isoformat()}", timeout=120) as resp:
             info = json.load(resp)[0]["info"]
-        ids[day.isoformat()] = (":".join(info["id"].split(":")[:2]), info["title"])
+        ids[day.isoformat()] = (short_id(info["id"]), info["title"])
+        SECONDARY[day.isoformat()] = (
+            [(short_id(c["id"]), c["title"]) for c in info.get("commemorations") or []],
+            [(short_id(c["id"]), c["title"]) for c in info.get("displaced") or []],
+        )
         day += timedelta(days=1)
     return ids
 
@@ -95,6 +107,24 @@ for iso, (mm_id, mm_title) in mm.items():
     (candidates if cel.get("kind") in OWN_KINDS else fallback)[mm_id][(nome, titulo, genitivo)] += 1
     english[mm_id] = mm_title
 
+# Comemorações e missas impedidas: casadas com as listas do Ordo no mesmo dia,
+# por posição, só quando as duas listas têm o mesmo tamanho (senão a ordem não
+# é confiável). Servem apenas para ids que nunca aparecem como missa principal
+# (ex.: S. Saturnino, sempre comemorado/impedido pelo 1.º Domingo do Advento).
+secondary = defaultdict(Counter)
+for iso, (mm_comms, mm_displaced) in SECONDARY.items():
+    day_ordo = universal[iso]
+    for mm_list, ordo_list in ((mm_comms, day_ordo.get("commemorations") or []),
+                               (mm_displaced, day_ordo.get("impeded") or [])):
+        if not mm_list or len(mm_list) != len(ordo_list):
+            continue
+        for (mm_id, mm_title), item in zip(mm_list, ordo_list):
+            nome, titulo = split_name(item.get("name"))
+            genitivo, _ = split_name(item.get("genitive"))
+            secondary[mm_id][(nome, titulo, genitivo)] += 1
+            english.setdefault(mm_id, mm_title)
+
+
 def normalize_mass_name(text):
     """Ajustes de consistência: "(Transferido)" é do DIA, não da missa; e o Ordo
     escreve "Terceiro Domingo…" só nesse domingo (os outros e as férias usam "3.º")."""
@@ -105,12 +135,16 @@ def normalize_mass_name(text):
 
 
 nomes, conflitos = {}, {}
-for mm_id in sorted(set(candidates) | set(fallback)):
-    counter = candidates.get(mm_id) or fallback[mm_id]
+for mm_id in sorted(set(candidates) | set(fallback) | set(secondary)):
+    counter = candidates.get(mm_id) or fallback.get(mm_id) or secondary[mm_id]
     (nome, titulo, genitivo), _ = counter.most_common(1)[0]
     nome, genitivo = normalize_mass_name(nome), normalize_mass_name(genitivo)
     nomes[mm_id] = {"nome": nome, "titulo": titulo, "genitivo": genitivo, "en": english[mm_id],
-                    "soEmFerias": mm_id not in candidates}
+                    # True = nunca é a missa própria de um domingo/festa (féria com missa
+                    # própria, ou só aparece como comemoração). A regra do nome do dia de
+                    # féria ("X depois do domingo") só vale para missas de domingo.
+                    "soEmFerias": mm_id not in candidates,
+                    "origem": "principal" if (mm_id in candidates or mm_id in fallback) else "comemoracao"}
     if len(counter) > 1:
         conflitos[mm_id] = [{"nome": n, "titulo": t, "dias": c} for (n, t, _), c in counter.most_common()]
 

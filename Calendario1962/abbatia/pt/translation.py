@@ -1,0 +1,122 @@
+"""Constantes em português para o Missalemeum (patch da Abbatia).
+
+Parte do inglês e sobrescreve o que aparece para o leitor: nomes das missas
+(importados do Ordo — ver Scriptorium/data/calendario-1962/PROVENIENCIA.md),
+rótulos das seções do próprio, comemorações, meses e dias da semana.
+"""
+import json
+import os
+
+from api.constants import common as constants
+from ..en.translation import *  # noqa: F401,F403 — base: o que não for sobrescrito fica em inglês
+from ..en.translation import TITLES as _TITLES_EN
+from ..en.translation import SECTION_LABELS as _SECTION_LABELS_EN
+from ..en.translation import SECTION_LABELS_MULTI as _SECTION_LABELS_MULTI_EN
+
+_HERE = os.path.dirname(os.path.abspath(__file__))
+with open(os.path.join(_HERE, "nomes-pt.json"), encoding="utf-8") as _f:
+    _NOMES = json.load(_f)["nomes"]
+
+
+_DIAS = ("Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado")
+
+
+def _nome_pt(proper_id, en):
+    """'sancti:12-02:3:r' -> nome do Ordo para 'sancti:12-02' (com o título, se houver).
+
+    Férias do Temporal sem nome próprio na tabela ('tempora:Adv1-2' = terça da
+    1.ª semana do Advento) seguem a regra validada contra o Ordo em 693 de 694
+    férias: '{dia da semana} depois do {nome do domingo}'."""
+    key = ":".join(proper_id.split(":")[:2])
+    entry = _NOMES.get(key)
+    if entry:
+        return f"{entry['nome']}, {entry['titulo']}" if entry.get("titulo") else entry["nome"]
+    if key.startswith("tempora:") and len(key) > 2 and key[-2] == "-" and key[-1] in "123456":
+        weekday = _DIAS[int(key[-1]) - 1]
+        for suffix in ("0", "0r", "0a"):
+            sunday = _NOMES.get(key[:-1] + suffix)
+            if sunday and not sunday.get("soEmFerias"):
+                return f"{weekday} depois do {sunday['nome']}"
+    return en
+
+
+TITLES = {proper_id: _nome_pt(proper_id, en) for proper_id, en in _TITLES_EN.items()}
+
+PDF_RANK_LABELS = {1: "1.ª classe", 2: "2.ª classe", 3: "3.ª classe", 4: "4.ª classe"}
+MONTHS_NOMINATIVE = ("", "janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto",
+                     "setembro", "outubro", "novembro", "dezembro")
+MONTHS_GENITIVE = MONTHS_NOMINATIVE
+PDF_DATE_WEEKDAYS = ("segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado",
+                     "domingo")
+PDF_DATE_FORMAT = "{weekday}, {day} de {month} de {year}"
+CALENDAR_COMMEMORATION_LABEL = "Comemoração"
+
+COMMEMORATIONS = {
+    constants.COMMEMORATION: "Comemoração",
+    constants.COMMEMORATED_ORATIO: "Coleta da comemoração",
+    constants.COMMEMORATED_SECRETA: "Secreta da comemoração",
+    constants.COMMEMORATED_POSTCOMMUNIO: "Pós-comunhão da comemoração",
+}
+
+_ROTULOS = {
+    "Communicantes": "Communicantes",
+    "CommunioP": "Comunhão",
+    "Communio": "Comunhão",
+    "Evangelium": "Evangelho",
+    "GradualeP": "Gradual",
+    "Graduale": "Gradual",
+    "Introitus": "Intróito",
+    "Lectio": "Epístola",
+    "OffertoriumP": "Ofertório",
+    "Offertorium": "Ofertório",
+    "Oratio": "Coleta",
+    "Commemoratio Oratio": "Coleta da comemoração",
+    "Postcommunio": "Pós-comunhão",
+    "Commemoratio Postcommunio": "Pós-comunhão da comemoração",
+    "Secreta": "Secreta",
+    "Commemoratio Secreta": "Secreta da comemoração",
+    "Sequentia": "Sequência",
+    "Super populum": "Oração sobre o povo",
+    "Prefatio": "Prefácio",
+    "Tractus": "Trato",
+    "De Benedictione Candelarum": "Bênção das velas",
+    "De Distributione Candelarum": "Distribuição das velas",
+    "De Processione": "Procissão",
+    "Benedictio Palmorum": "Bênção dos ramos",
+    "De distributione ramorum": "Distribuição dos ramos",
+    "De lectione Evangelica": "Leitura do Evangelho",
+    "De processione cum ramis benedictis": "Procissão com os ramos bentos",
+    "Hymnus ad Christum Regem": "Hino a Cristo Rei",
+    "Maundi": "Lava-pés",
+    "Post Missam": "Depois da Missa",
+    "Denudatione altaris": "Desnudamento do altar",
+    "Lectiones": "Primeira parte: Leituras",
+    "Passio": "Paixão",
+    "Oratio Fidelium": "Segunda parte: Orações solenes",
+    "Crucis Adoratione": "Terceira parte: Adoração da Santa Cruz",
+    "CommunioQ": "Quarta parte: Comunhão",
+    "Benedictio ignis": "Bênção do fogo",
+    "De benedictione cerei Paschalis": "Bênção do círio pascal",
+    "De solemni processione": "Procissão solene",
+    "De praeconio paschali": "Precônio pascal",
+    "De lectionibus": "Leituras",
+    "De prima parte Litaniarum": "Primeira parte das Ladainhas",
+    "De benedictione aquae baptismalis": "Bênção da água batismal",
+    "De renovatione promissionum baptismatis": "Renovação das promessas do batismo",
+    "De altera parte Litaniarum": "Segunda parte das Ladainhas",
+    "De Missa solemni Vigiliae paschalis": "Missa solene da Vigília pascal",
+    "Pro Laudibus": "Laudes",
+    "Conclusio": "Conclusão",
+    "Benedictio cinerum": "Bênção das cinzas",
+}
+# Qualquer seção que o inglês conheça e nós não, fica com o rótulo inglês.
+SECTION_LABELS = {key: _ROTULOS.get(key, value) for key, value in _SECTION_LABELS_EN.items()}
+def _rotulo_multi(key, value):
+    """'GradualeL1' -> 'Gradual', 'LectioL3' -> 'Leitura', 'OratioL2' -> 'Coleta' (Têmporas, Vigília pascal)."""
+    for base, rotulo in (("Graduale", "Gradual"), ("Lectio", "Leitura"), ("Oratio", "Coleta")):
+        if key.startswith(base):
+            return rotulo
+    return value
+
+
+SECTION_LABELS_MULTI = {key: _rotulo_multi(key, value) for key, value in _SECTION_LABELS_MULTI_EN.items()}
