@@ -19,3 +19,4 @@ codigo.md`, etc.) e apagar (ou arquivar) o arquivo daqui.
 | [02-acesso-ao-sqlite.md](02-acesso-ao-sqlite.md) | Trocar o volume Docker nomeado por bind mount, para acessar o `scriptorium.db` direto pelo File Manager do CasaOS |
 | [03-limitar-recursos-do-build.md](03-limitar-recursos-do-build.md) | Limitar CPU/memória do `docker build`/`buildx` para não sufocar a homelab durante o build do Scriptorium |
 | [04-publicacao-estatica-no-observatorio.md](04-publicacao-estatica-no-observatorio.md) | Publicar o devocional (leituras/santo) como conteúdo estático no blog Hugo "Observatório", depois da pré-raspagem completa |
+| [05-dois-missais-e-anel-liturgico.md](05-dois-missais-e-anel-liturgico.md) | Anel gráfico do ano litúrgico e missal de 1962 ao lado do atual, sem depender da API do Ordo (Missalemeum + Divinum Officium) |

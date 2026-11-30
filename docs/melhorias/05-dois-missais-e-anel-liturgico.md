@@ -1,0 +1,192 @@
+# Dois missais (novo + 1962) e anel do ano litúrgico
+
+Status: **proposta em avaliação** — não implementada. Planejada em 29/11/2026.
+
+## Motivação
+
+Inspirado no [Ordo FSSPX](https://ordo.fsspx.org/pt), dois diferenciais
+para o Oratorium:
+
+1. **Anel gráfico do ano litúrgico** — os tempos em volta de um círculo,
+   com um marcador de "hoje" e o dia/celebração no centro.
+2. **Os dois missais lado a lado** — o atual (Paulo VI, o que o Oratorium
+   já mostra) e o de 1962. Não é só "outra tradução": o calendário é outro.
+   Ex.: no 1º Domingo do Advento de 2026 o Oratorium mostra Mc 13,33-37 e o
+   missal de 1962 traz Lc 21,25-33; santos, classes e algumas festas também
+   diferem.
+
+Além disso, trazer aos poucos as demais seções do Ordo (calendário do mês,
+santos, martirológio, missas votivas/defuntos, Ofício do dia, exportar iCal).
+
+**Restrição principal: não depender da API do Ordo.** Se eles fecharem a
+API amanhã, o Oratorium não pode ficar sem informação.
+
+## O que foi descoberto (e muda o plano)
+
+- **O texto em português do Ordo é o mesmo do Divinum Officium.** O
+  Intróito, a Oração e o Evangelho do 1º Domingo do Advento batem
+  palavra por palavra com `web/www/missa/Portugues/Tempora/Adv1-0.txt` do
+  repositório [DivinumOfficium/divinum-officium](https://github.com/DivinumOfficium/divinum-officium)
+  (licença MIT, ativo — commit em 28/11/2026). Ou seja: a fonte que o Ordo
+  usa é aberta e clonável.
+- **Cobertura em PT do Divinum Officium é parcial:** `missa/Portugues/Tempora`
+  tem 207 arquivos contra 523 em latim; `missa/Portugues/Sancti`, 351 contra
+  524. Existe também `horas/Portugues` (Breviário).
+- **Formato dos arquivos do Divinum Officium:** texto com seções
+  `[Introitus]`, `[Oratio]`, `[Lectio]`, `[Graduale]`, `[Evangelium]`…;
+  referências bíblicas em linhas `!Sl 24:1-3`; macros como `&Gloria` e
+  `$Qui vivis`; herança entre arquivos (`@Tempora/...`). Os arquivos em
+  latim trazem também `[Rank]` e `[Rule]` (regras da missa).
+- **Motor de calendário de 1962 pronto: [Missalemeum](https://github.com/mmolenda/Missalemeum)**
+  (licença MIT). Backend Python/FastAPI que calcula o calendário de 1962
+  (precedência, transferências, comemorações) e serve próprios e iCal;
+  tem `docker-compose.yaml`. Vernáculos: só inglês e polonês — aqui ele
+  seria usado **só como motor de calendário**; os textos em PT vêm do
+  Divinum Officium.
+- **API pública do Ordo** (`https://ordo.fsspx.org/api/v1`, documentada em
+  `/pt/export/api`): JSON, `lang=pt`, `source=brasil`, sem chave. Por dia:
+  celebração, classe, cor, tempo, comemorações, missas impedidas,
+  observâncias (jejum, abstinência, preceito, 1ª sexta/sábado); em
+  `/texts`, o próprio completo da missa (statio, introit, oratio,
+  epistola, graduale, alleluia, evangelia, offertorium, secreta,
+  praefatio, communio, postcommunio); `scores=1` dá partituras SVG;
+  `/image` dá a iluminura do dia (webp/avif/jpg, com crédito);
+  `/export/json?year=` exporta o ano inteiro.
+
+## Princípios
+
+1. **Nada externo em tempo real.** Toda fonte passa pelo Worker e é
+   persistida no SQLite — o mesmo padrão já usado com Canção Nova/GCatholic.
+2. **Fontes abertas clonadas e pinadas.** Divinum Officium e Missalemeum
+   num commit fixo no homelab; atualizar é decisão explícita.
+3. **Ordo só como oráculo e enriquecimento.** Usado uma vez para validar o
+   motor de calendário e, opcionalmente, como fonte de iluminuras e
+   partituras em cache. Se cair, o app só para de ganhar conteúdo novo.
+4. **Mesmo padrão de código.** Novas interfaces em
+   `Scriptorium.Application/Interfaces/IScrapers.cs`, implementações em
+   `Scriptorium.Infrastructure` (como o `GCatholicCalendarScraper`).
+
+## Fases
+
+### Fase 0 — Spike de validação (1–2 dias, sem mexer no Oratorium)
+
+- Subir o backend do Missalemeum num container de teste e gerar o ano
+  litúrgico 2026/27.
+- Comparar dia a dia com `ordo.fsspx.org/api/v1/export/json?year=2026`
+  (celebração, classe, cor) e listar as divergências.
+- Medir a cobertura PT do Divinum Officium nos dias reais do ano: quantos
+  ficam 100% em PT e quantos caem para latim.
+- Ler os termos de uso do Ordo antes da Fase 6.
+- **Saída:** decisão entre usar o Missalemeum como motor ou portar a lógica
+  para C#.
+
+### Fase 1 — Anel litúrgico (só frontend, zero dependência)
+
+- Componente `Oratorium/src/components/LiturgicalRing.tsx` em SVG,
+  reaproveitando/estendendo `src/lib/liturgicalSeasons.ts` (que já calcula
+  a Páscoa por Meeus/Jones/Butcher e as fronteiras dos tempos).
+- Duas segmentações:
+  - **Missal novo:** Advento, Natal, Tempo Comum, Quaresma, Tríduo, Páscoa.
+  - **1962:** Advento, Natal, Epifania, Septuagésima, Quaresma, Tempo
+    Pascal, depois de Pentecostes.
+- Marcador de "hoje", setas para dia anterior/seguinte, clique num tempo
+  para pular até ele.
+- Entra no topo de `DevotionalPage.tsx`, junto/no lugar do
+  `LiturgicalHeader`.
+- Testes vitest das fronteiras (Páscoa em março vs. abril; 1º Domingo do
+  Advento em 27/nov vs. 3/dez).
+
+### Fase 2 — Modelo de dados dual-rito (Scriptorium)
+
+- Entidades novas em `Scriptorium.Domain/Entities`:
+  - `TraditionalDay`: data, celebração, classe, cor, tempo, comemorações,
+    jejum/abstinência/preceito.
+  - `TraditionalProperSection`: dia, seção (Intróito, Oração, Epístola…),
+    referência, texto, idioma, e flag "latim aguardando tradução" (espelho
+    do `isAwaitingTranslation` das homilias).
+- Migration EF no mesmo `scriptorium.db`.
+- Interfaces: `ITraditionalCalendarSource` (adaptador do Missalemeum local)
+  e `ITraditionalProperSource` (adaptador do repositório do Divinum
+  Officium).
+- `DailyDevotionalWorker` passa a preencher também o rito 1962 nos mesmos
+  `DaysAhead`.
+- Endpoints: `GET /api/devotional/{date}?rito=1962` e calendário do mês com
+  os dois ritos.
+
+### Fase 3 — Importador do Divinum Officium (a parte mais trabalhosa)
+
+- Parser do formato `.txt`: seções, referências `!`, macros `&`/`$`,
+  herança `@`.
+- Ordem de fallback: **PT → latim**, opcionalmente tradução via LM Studio
+  (`http://192.168.0.14:1234`, `google/gemma-4-e4b`), marcada como tal.
+- Repositório num volume Docker, commit pinado no compose.
+
+### Fase 4 — Frontend dual
+
+- Seletor "Missal novo / Missal de 1962", persistido em localStorage e em
+  query param (`?rito=1962`).
+- Modo 1962: cabeçalho, classe, próprio completo da missa,
+  jejum/abstinência.
+- Card "Os dois missais hoje" comparando Evangelho e celebração.
+- `MonthCalendar` mostrando os dois títulos.
+
+### Fase 5 — Demais seções do Ordo (ordem de valor/esforço)
+
+1. Próximos dias e calendário do mês — já sai do banco.
+2. Santos: índice, por data, Nossa Senhora (mesclando com a Canção Nova).
+3. Missas votivas e de defuntos — `Commune` do Divinum Officium.
+4. Martirológio.
+5. Exportar iCal — gerado a partir dos próprios dados.
+6. Ofício do dia (Breviário) — o maior; `horas/Portugues` existe, mas é
+   outro parser e muita UI.
+7. Orações e bênçãos — baixa prioridade.
+
+### Fase 6 — Ordo como enriquecimento em cache (opcional)
+
+- Iluminuras baixadas para volume local, com legenda e crédito.
+- Partituras, idem.
+- Tudo atrás de flag de configuração; falha nunca bloqueia o devocional.
+
+## Mapa das seções do Ordo
+
+| Seção do Ordo | Como trazer | Observação |
+|---|---|---|
+| Calendário: mês, anel, tempos | Cálculo local | Oratorium já tem parte (`liturgicalSeasons.ts`) |
+| Missa do dia, votivas, defuntos | Divinum Officium | Fases 3 e 5 |
+| Breviário (Ofício, Ofício parvo, defuntos) | Divinum Officium | É o carro-chefe do DO, mas volumoso |
+| Santos (por data, índice, Nossa Senhora) | Cálculo local + DO + Canção Nova | |
+| Martirológio | DO / Ordo em cache | |
+| Orações, bênçãos | DO | Textos fixos |
+| Exportar / assinar (iCal) | Gerado dos próprios dados | |
+| Iluminuras, partituras | Ordo em cache | Fase 6, opcional |
+
+## Riscos
+
+- **Parser do Divinum Officium:** herança entre arquivos e macros — maior
+  custo e maior chance de bug.
+- **Lacunas em PT:** ~40% do Temporal e ~67% do Santoral existem em PT;
+  alguns dias aparecerão em latim até serem traduzidos.
+- **Correção do calendário:** transferências e comemorações são delicadas;
+  a Fase 0 existe para medir isso contra o Ordo.
+- **Direitos da tradução:** a licença MIT cobre o código do Divinum
+  Officium; a procedência da tradução portuguesa não está clara. Ok para
+  uso pessoal no homelab; atenção se o app virar público.
+- **Recursos do homelab:** mais um container (backend do Missalemeum), leve.
+
+## Ordem sugerida
+
+Fase 0 → **Fase 1** (vitória visual rápida, sem risco) → Fases 2+3 juntas →
+Fase 4 → Fases 5 e 6 incrementalmente.
+
+## Relacionado
+
+- [01-pre-raspagem-ciclos-liturgicos.md](01-pre-raspagem-ciclos-liturgicos.md):
+  o mesmo raciocínio de "conteúdo cíclico não precisa ser raspado todo dia"
+  vale ainda mais para o missal de 1962, que é totalmente fixo.
+- Card "O Papa sobre este Evangelho" (discutido na mesma sessão): usar a
+  API de busca do Vatican-Scraper (`http://192.168.0.11:8112/api/search`)
+  num card lateral do devocional. A consulta funciona melhor a partir do
+  tema do dia (ex.: "vigilância no Advento") do que do texto bruto do
+  Evangelho; depende do LM Studio para o embedding da pergunta, então o
+  card deve sumir em silêncio se a busca falhar (ou o Worker pré-calcula
+  os relacionados de cada dia).
