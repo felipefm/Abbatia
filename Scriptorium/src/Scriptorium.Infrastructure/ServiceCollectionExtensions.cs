@@ -133,7 +133,18 @@ public static class ServiceCollectionExtensions
         // compartilhado entre chamadas.
         services.AddScoped<ISaintOfTheDayScraper, CancaoNovaSaintScraper>();
         services.AddScoped<ILiturgyScraper, CancaoNovaLiturgyScraper>();
-        services.AddScoped<IHomilyScraper, VaticanHomilyScraper>();
+        // Homilia do Papa: DESLIGADA por padrão desde 30/11/2026 — o
+        // Vatican-Scraper (projeto à parte no homelab) coleta isso e muito
+        // mais (Angelus, audiências...) e o Oratorium vai buscar lá. Para
+        // voltar a raspar o vatican.va daqui: Homilias__BuscarNoVaticano=true.
+        if (configuration.GetValue("Homilias:BuscarNoVaticano", false))
+        {
+            services.AddScoped<IHomilyScraper, VaticanHomilyScraper>();
+        }
+        else
+        {
+            services.AddScoped<IHomilyScraper, DisabledHomilyScraper>();
+        }
         services.AddScoped<IOtherSaintsScraper, VaticanNewsOtherSaintsScraper>();
 
         // O scraper do GCatholic é Singleton DE PROPÓSITO: ele mantém um

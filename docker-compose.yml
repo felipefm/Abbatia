@@ -7,7 +7,8 @@
 # ganhará seu próprio serviço aqui também, no mesmo arquivo.
 #
 # COMO USAR:
-#   1) Ajuste o IP do LM Studio na âncora `x-lm-studio-url` logo abaixo.
+#   1) LM Studio: a âncora `x-lm-studio-url` (abaixo) já aponta para o proxy
+#      fixo do homelab (/DATA/AppData/LMStudio-Proxy); não precisa de IP do PC.
 #   2) Ajuste ORATORIUM_API_BASE_URL (no serviço "oratorium") para o IP LAN
 #      real do seu CasaOS — é o endereço que o NAVEGADOR do usuário final
 #      vai usar para falar com a API, então precisa ser alcançável de fora
@@ -89,7 +90,10 @@
 # preferir sobrescrever via variável de ambiente do shell/arquivo .env na
 # hora de rodar `docker compose up` — só que agora só existe UMA ocorrência
 # dele no arquivo inteiro.
-x-lm-studio-url: &lm-studio-url "${LM_STUDIO_BASE_URL:-http://192.168.0.12:1234}"
+# Desde 30/11/2026 o padrão é o PROXY FIXO do homelab
+# (/DATA/AppData/LMStudio-Proxy, porta 1234), que acha sozinho o PC do LM
+# Studio mesmo quando o IP dele muda (DHCP) — não é mais preciso editar IP aqui.
+x-lm-studio-url: &lm-studio-url "${LM_STUDIO_BASE_URL:-http://192.168.0.11:1234}"
 
 services:
   scriptorium-api:
