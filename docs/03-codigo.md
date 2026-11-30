@@ -328,7 +328,8 @@ Oratorium/
     ├── hooks/
     │   ├── useDevotional.ts      ← busca dados + estados de loading/error/retry
     │   ├── useMonthCalendar.ts   ← cor litúrgica de cada dia do mês
-    │   └── useDiaryEntry.ts      ← busca/salva a entrada do diário de uma data
+    │   ├── useDiaryEntry.ts      ← busca/salva a entrada do diário de uma data
+    │   └── useUpcomingDays.ts    ← os 7 dias seguintes (1 ou 2 meses do calendário mensal, em paralelo)
     ├── lib/
     │   ├── date.ts                ← aritmética de datas yyyy-MM-dd em UTC
     │   ├── liturgicalColor.ts     ← mapeia LiturgicalColor → cor hex/tema
@@ -336,9 +337,11 @@ Oratorium/
     │   ├── excerpt.ts             ← corta texto longo pro pull-quote da sidebar
     │   ├── rosaryMysteries.ts     ← mistério do Rosário do dia (dia da semana)
     │   ├── liturgicalSeasons.ts   ← Páscoa (Computus) + contagem pro próximo tempo litúrgico
-    │   └── liturgicalYear.ts      ← ano litúrgico inteiro dividido em tempos (missal atual e 1962), base do anel
+    │   ├── liturgicalYear.ts      ← ano litúrgico inteiro dividido em tempos (missal atual e 1962), base do anel
+    │   └── liturgicalTitle.ts     ← separa nome/grau/dia da semana do título da API; detecta o placeholder "Feria do dia"
     ├── components/
     │   ├── AppHeader.tsx
+    │   ├── UpcomingDays.tsx       ← "Os próximos dias": 7 cards (título, grau, cor) a partir do calendário mensal
     │   ├── LiturgicalRing.tsx     ← cabeçalho do dia: anel SVG do ano litúrgico (seletor missal atual/1962),
     │   │                              dia + título no centro, clique/hover/teclado no anel escolhem o dia,
     │   │                              setas/seletor de data/"Voltar para hoje",

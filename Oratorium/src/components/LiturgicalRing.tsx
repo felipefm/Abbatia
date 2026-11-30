@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import type { LiturgicalColor } from '../api/types'
 import { addDays, isValidIsoDate, todayISO } from '../lib/date'
 import { getLiturgicalColorTheme } from '../lib/liturgicalColor'
+import { parseLiturgicalTitle } from '../lib/liturgicalTitle'
 import { daysBetween, findSegment, getLiturgicalYear, type LiturgicalSegment, type Missal } from '../lib/liturgicalYear'
 
 /** Cabeçalho do dia: anel do ano litúrgico + navegação de datas.
@@ -139,6 +140,9 @@ function placeSegments(segments: LiturgicalSegment[], yearStart: string, totalDa
   return placed
 }
 
+const SEAL_CLASS =
+  'inline-flex items-center gap-1.5 rounded-full border border-black/15 px-3 py-1 text-xs font-semibold text-neutral-700 dark:border-white/20 dark:text-neutral-200'
+
 const ARROW_CLASS =
   'pointer-events-auto absolute top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full text-2xl text-neutral-500 transition hover:bg-black/5 hover:text-neutral-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 dark:text-neutral-400 dark:hover:bg-white/10 dark:hover:text-neutral-50'
 
@@ -184,6 +188,9 @@ export function LiturgicalRing({ date, liturgicalTitle, liturgicalColor }: Litur
 
   const dateObj = isoToDate(date)
   const colorTheme = liturgicalColor ? getLiturgicalColorTheme(liturgicalColor) : undefined
+  const parsedTitle = liturgicalTitle ? parseLiturgicalTitle(liturgicalTitle) : undefined
+  // Grau do dia para o selo; sem grau, o domingo ainda merece o seu.
+  const sealGrade = parsedTitle?.grade ?? (dateObj.getUTCDay() === 0 ? 'Domingo' : undefined)
   const seasonHex = current ? getLiturgicalColorTheme(current.color).hex : undefined
   const startYear = Number(year.start.slice(0, 4))
 
@@ -442,9 +449,9 @@ export function LiturgicalRing({ date, liturgicalTitle, liturgicalColor }: Litur
             <p className="font-serif-reading text-6xl leading-none text-neutral-900 xl:text-7xl dark:text-neutral-50">{dateObj.getUTCDate()}</p>
             <p className="mt-1 font-serif-reading text-sm text-neutral-600 italic xl:text-base dark:text-neutral-400">{MONTH_YEAR.format(dateObj)}</p>
             <span className="my-2 h-px w-10 bg-black/10 dark:bg-white/15" />
-            {missal === 'novo' && liturgicalTitle ? (
+            {missal === 'novo' && parsedTitle ? (
               <h1 className="line-clamp-3 font-serif-reading text-lg leading-snug font-semibold text-neutral-900 sm:text-xl xl:text-2xl dark:text-neutral-50">
-                {liturgicalTitle}
+                {parsedTitle.isPlaceholder ? current?.name : parsedTitle.name}
               </h1>
             ) : null}
             {current && (
@@ -459,7 +466,20 @@ export function LiturgicalRing({ date, liturgicalTitle, liturgicalColor }: Litur
         </div>
       </div>
 
-      <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
+      {/* Selos do dia (missal atual): cor + grau, como no Ordo. No modo 1962
+       * ficam ocultos até a celebração de 1962 existir (Fase 4). */}
+      {missal === 'novo' && colorTheme && (
+        <ul className="mt-2 flex flex-wrap items-center justify-center gap-2" aria-label="Selos do dia">
+          <li className={SEAL_CLASS}>
+            <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full ring-1 ring-black/10 dark:ring-white/20" style={{ backgroundColor: colorTheme.hex }} />
+            <span className="sr-only">Cor litúrgica: </span>
+            {colorTheme.label}
+          </li>
+          {sealGrade && <li className={SEAL_CLASS}>{sealGrade}</li>}
+        </ul>
+      )}
+
+      <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
         {/* Input nativo de data: seletor de calendário completo de graça,
          * inclusive no celular (onde o PWA roda). `[color-scheme:dark]` faz o
          * popup respeitar o tema escuro. */}
@@ -482,15 +502,6 @@ export function LiturgicalRing({ date, liturgicalTitle, liturgicalColor }: Litur
           >
             Voltar para hoje
           </button>
-        )}
-        {colorTheme && (
-          <span
-            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${colorTheme.onColorText}`}
-            style={{ backgroundColor: colorTheme.hex }}
-          >
-            <span className="h-2 w-2 rounded-full bg-white/70" />
-            Cor litúrgica{missal === '1962' ? ' (missal atual)' : ''}: {colorTheme.label}
-          </span>
         )}
       </div>
     </header>
