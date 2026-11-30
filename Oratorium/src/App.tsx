@@ -2,6 +2,8 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import { AppHeader } from './components/AppHeader'
 import { DevotionalPage } from './pages/DevotionalPage'
 import { MonthPage } from './pages/MonthPage'
+import { VotivePage } from './pages/VotivePage'
+import { SaintsPage } from './pages/SaintsPage'
 
 export default function App() {
   return (
@@ -13,6 +15,9 @@ export default function App() {
         <Route path="/dia/:date" element={<DevotionalPage />} />
         <Route path="/mes" element={<MonthPage />} />
         <Route path="/mes/:yearMonth" element={<MonthPage />} />
+        <Route path="/santos" element={<SaintsPage />} />
+        <Route path="/missal/votivas" element={<VotivePage />} />
+        <Route path="/missal/votivas/:id" element={<VotivePage />} />
         <Route path="*" element={<Navigate to="/hoje" replace />} />
       </Routes>
     </div>

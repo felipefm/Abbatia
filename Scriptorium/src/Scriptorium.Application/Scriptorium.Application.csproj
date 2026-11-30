@@ -12,6 +12,7 @@
     <!-- Camadas próprias do calendário de 1962 (Brasil, FSSPX), importadas uma vez
          do Ordo e versionadas em Scriptorium/data/calendario-1962 (ver PROVENIENCIA.md). -->
     <EmbeddedResource Include="..\..\data\calendario-1962\camadas.json" LogicalName="Scriptorium.Calendario1962.camadas.json" />
+    <EmbeddedResource Include="..\..\data\calendario-1962\nomes-pt.json" LogicalName="Scriptorium.Calendario1962.nomes-pt.json" />
   </ItemGroup>
 
   <PropertyGroup>

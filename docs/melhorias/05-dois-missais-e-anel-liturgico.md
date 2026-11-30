@@ -309,7 +309,23 @@ da Missa do universal; o "ordinário" da Missa ainda não tem português.
   Montar o de 1962 do zero leva ~50 s (≈420 consultas ao motor), por isso o
   feed fica 12 h em memória e `CalendarFeedWarmup` o prepara 1 min depois de
   a API subir e a cada 6 h. Na página do mês: "Assinar" (webcal://) e "Baixar .ics".
-- Próximos: 2 (santos), 3 (votivas e defuntos), 4 (martirológio), 6 (Ofício).
+- **2. Santos** (`/santos`): o santoral de 1962 em português (≈330 festas
+  do universal, nomes do Ordo, + festas fixas do Brasil/FSSPX) em três
+  vistas — por data, índice A–Z com busca sem acentos, Nossa Senhora. Cada
+  festa abre o dia dela no missal de 1962. API: `GET /api/tradicional/santoral`
+  (`SantoralCatalog`, `nomes-pt.json` embutido).
+- **3. Missas votivas e de defuntos** (`/missal/votivas`): as 13 votivas do
+  motor (títulos e "quando se usa" traduzidos no patch) e a Missa de Requiem
+  (as três Missas de Finados). API: `GET /api/tradicional/votivas[/{id}]`.
+  De quebra, os dias com várias Missas (Finados, Natal) passaram a trazer
+  todas (`otherMasses`), com seletor na Missa do dia.
+- **4. Martirológio**: novo serviço interno **`divinum-officium`** (o motor
+  do Divinum Officium no mesmo commit fixo, `DivinumOfficium/`), que já aplica
+  as regras do Martirológio (índice, festas móveis, bissexto, lua). API:
+  `GET /api/tradicional/martirologio/{data}` (Prima da véspera em PT). No
+  Oratorium, card "Martirológio Romano" no dia, modo 1962.
+- **6. Ofício do dia**: o mesmo serviço `divinum-officium` já gera todas as
+  Horas em português (com latim onde falta tradução) — é o próximo passo.
 
 ### Fase 6 — Ordo como enriquecimento em cache (opcional)
 

@@ -3,6 +3,7 @@ import { useDevotional } from '../hooks/useDevotional'
 import { useMissal } from '../hooks/useMissal'
 import { useTraditionalDay } from '../hooks/useTraditional'
 import { TraditionalMass } from '../components/TraditionalMass'
+import { MartyrologyCard } from '../components/MartyrologyCard'
 import { TwoMissalsCard } from '../components/sidebar/TwoMissalsCard'
 import { LiturgicalRing } from '../components/LiturgicalRing'
 import { UpcomingDays } from '../components/UpcomingDays'
@@ -48,7 +49,11 @@ export function DevotionalPage() {
 
   const tocItems: TableOfContentsItem[] = is1962
     ? traditionalDay
-      ? [{ id: 'missa-1962', label: 'Missa de 1962' }, ...traditionalDay.sections.map((section) => ({ id: `missa-${section.id}`, label: section.label }))]
+      ? [
+          { id: 'missa-1962', label: 'Missa de 1962' },
+          ...traditionalDay.sections.map((section) => ({ id: `missa-${section.id}`, label: section.label })),
+          { id: 'martirologio', label: 'Martirológio' },
+        ]
       : []
     : devotionalReady
       ? [{ id: 'missa-atual', label: 'Missa do dia' }, ...currentMassParts(devotionalReady)]
@@ -80,7 +85,8 @@ export function DevotionalPage() {
           <>
             {traditional.loading && <LoadingState slow={false} />}
             {traditional.error && !traditional.loading && <ErrorState error={traditional.error} onRetry={traditional.retry} />}
-            {traditionalDay && <TraditionalMass day={traditionalDay} />}
+            {traditionalDay && <TraditionalMass key={traditionalDay.date} day={traditionalDay} />}
+            <MartyrologyCard date={displayDate} />
           </>
         ) : (
           <>

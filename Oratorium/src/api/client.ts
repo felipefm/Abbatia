@@ -1,10 +1,14 @@
 import type {
   ApiErrorBody,
+  MartyrologyResponse,
   DevotionalResponse,
   DiaryEntryResponse,
   MonthCalendarResponse,
   TraditionalDayResponse,
+  SantoralEntryResponse,
   TraditionalMonthResponse,
+  TraditionalVotiveListItemResponse,
+  TraditionalVotiveResponse,
 } from './types'
 
 // Ordem de prioridade: configuração de RUNTIME (window.__ORATORIUM_CONFIG__,
@@ -83,6 +87,26 @@ export function saveDiaryEntry(date: string, text: string, signal?: AbortSignal)
 /** Dia no calendário de 1962, com a Missa em português e latim. */
 export function getTraditionalDay(date: string, signal?: AbortSignal): Promise<TraditionalDayResponse> {
   return request<TraditionalDayResponse>(`/api/tradicional/${date}`, { signal })
+}
+
+/** Martirológio Romano (1962) dos santos do dia. */
+export function getMartyrology(date: string, signal?: AbortSignal): Promise<MartyrologyResponse> {
+  return request<MartyrologyResponse>(`/api/tradicional/martirologio/${date}`, { signal })
+}
+
+/** Santoral de 1962 (festas fixas do universal e das camadas Brasil/FSSPX). */
+export function getSantoral(signal?: AbortSignal): Promise<SantoralEntryResponse[]> {
+  return request<SantoralEntryResponse[]>('/api/tradicional/santoral', { signal })
+}
+
+/** Missas votivas do Missal de 1962 e a Missa de defuntos. */
+export function getTraditionalVotives(signal?: AbortSignal): Promise<TraditionalVotiveListItemResponse[]> {
+  return request<TraditionalVotiveListItemResponse[]>('/api/tradicional/votivas', { signal })
+}
+
+/** Textos de uma Missa votiva (ou das três Missas de defuntos). */
+export function getTraditionalVotive(id: string, signal?: AbortSignal): Promise<TraditionalVotiveResponse> {
+  return request<TraditionalVotiveResponse>(`/api/tradicional/votivas/${encodeURIComponent(id)}`, { signal })
 }
 
 /** Celebração de cada dia de um mês no calendário de 1962 (sem os textos). */

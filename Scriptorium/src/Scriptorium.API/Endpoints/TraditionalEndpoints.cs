@@ -1,6 +1,8 @@
 using System.Globalization;
 using Scriptorium.API.DTOs;
 using Scriptorium.Application.Calendar1962;
+using Scriptorium.Application.DTOs;
+using Scriptorium.Application.Interfaces;
 using Scriptorium.Application.Services;
 
 namespace Scriptorium.API.Endpoints;
@@ -20,6 +22,33 @@ public static class TraditionalEndpoints
             .WithSummary("Dia no calendário de 1962 (universal + Brasil + FSSPX) com os textos da Missa em português e latim.")
             .Produces<TraditionalDayResponse>(StatusCodes.Status200OK)
             .Produces(StatusCodes.Status400BadRequest)
+            .Produces(StatusCodes.Status503ServiceUnavailable);
+
+        group.MapGet("/martirologio/{date}", GetMartyrologyAsync)
+            .WithName("GetMartyrology")
+            .WithSummary("Martirológio Romano (1962) dos santos do dia, em português (lido na Prima da véspera).")
+            .Produces<MartyrologyResponse>(StatusCodes.Status200OK)
+            .Produces(StatusCodes.Status400BadRequest)
+            .Produces(StatusCodes.Status503ServiceUnavailable);
+
+        group.MapGet("/santoral", (SantoralCatalog catalog) => Results.Ok(catalog.Entries
+                .Select(entry => new SantoralEntryResponse(entry.MonthDay, entry.Name, entry.Title, entry.Kind, entry.Layer, entry.IsMarian))
+                .ToList()))
+            .WithName("GetSantoral")
+            .WithSummary("Santoral de 1962 em português: festas fixas do universal e das camadas Brasil/FSSPX, com as de Nossa Senhora marcadas.")
+            .Produces<IReadOnlyList<SantoralEntryResponse>>(StatusCodes.Status200OK);
+
+        group.MapGet("/votivas", GetVotiveListAsync)
+            .WithName("GetTraditionalVotives")
+            .WithSummary("Missas votivas do Missal de 1962 e a Missa de defuntos (Requiem).")
+            .Produces<IReadOnlyList<TraditionalVotiveListItemResponse>>(StatusCodes.Status200OK)
+            .Produces(StatusCodes.Status503ServiceUnavailable);
+
+        group.MapGet("/votivas/{id}", GetVotiveAsync)
+            .WithName("GetTraditionalVotive")
+            .WithSummary("Textos de uma Missa votiva (ou das três Missas de defuntos), em português e latim.")
+            .Produces<TraditionalVotiveResponse>(StatusCodes.Status200OK)
+            .Produces(StatusCodes.Status404NotFound)
             .Produces(StatusCodes.Status503ServiceUnavailable);
 
         group.MapGet("/calendario/{year:int}/{month:int}", GetMonthAsync)
@@ -68,6 +97,91 @@ public static class TraditionalEndpoints
         return Results.Ok(new TraditionalMonthResponse(year, month, days.Select(ToMonthDay).ToList()));
     }
 
+    private static async Task<IResult> GetMartyrologyAsync(string date, IMartyrologySource source, CancellationToken cancellationToken)
+    {
+        if (!DateOnly.TryParseExact(date, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var day))
+        {
+            return Results.BadRequest(new { erro = $"Formato de data inválido: '{date}'. Use AAAA-MM-DD." });
+        }
+
+        var result = await source.GetForDateAsync(day, cancellationToken);
+        if (result is null)
+        {
+            return Results.Json(new { erro = "O Martirológio está indisponível no momento." },
+                statusCode: StatusCodes.Status503ServiceUnavailable);
+        }
+
+        return Results.Ok(new MartyrologyResponse(result.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), result.Heading, result.Entries, result.Closing));
+    }
+
+    /// <summary>Id da Missa de defuntos na lista de votivas (não é do motor: vem das Missas de Finados).</summary>
+    public const string RequiemId = "defuntos";
+
+    private static readonly TraditionalVotiveListItemResponse Requiem = new(
+        RequiemId, "Missa de Defuntos (Requiem)", ["Comemoração de Todos os Fiéis Defuntos — as três Missas"]);
+
+    /// <summary>Finados: 2 de novembro, ou 3 quando o dia 2 cai num domingo.</summary>
+    public static DateOnly AllSouls(int year)
+    {
+        var day = new DateOnly(year, 11, 2);
+        return day.DayOfWeek == DayOfWeek.Sunday ? day.AddDays(1) : day;
+    }
+
+    private static async Task<IResult> GetVotiveListAsync(ITraditionalMassSource source, CancellationToken cancellationToken)
+    {
+        var list = await source.GetVotiveListAsync(cancellationToken);
+        if (list is null)
+        {
+            return Results.Json(new { erro = "O calendário de 1962 está indisponível no momento." },
+                statusCode: StatusCodes.Status503ServiceUnavailable);
+        }
+
+        return Results.Ok(list.Select(item => new TraditionalVotiveListItemResponse(item.Id, item.Title, item.Tags)).Append(Requiem).ToList());
+    }
+
+    private static async Task<IResult> GetVotiveAsync(string id, ITraditionalMassSource source, CancellationToken cancellationToken)
+    {
+        TraditionalVotiveListItemResponse? entry;
+        string engineId;
+        if (id == RequiemId)
+        {
+            entry = Requiem;
+            engineId = AllSouls(DateTime.Today.Year).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+        }
+        else
+        {
+            var list = await source.GetVotiveListAsync(cancellationToken);
+            if (list is null)
+            {
+                return Results.Json(new { erro = "O calendário de 1962 está indisponível no momento." },
+                    statusCode: StatusCodes.Status503ServiceUnavailable);
+            }
+            var found = list.FirstOrDefault(item => item.Id == id);
+            if (found is null)
+            {
+                return Results.NotFound(new { erro = $"Missa votiva desconhecida: '{id}'." });
+            }
+            entry = new TraditionalVotiveListItemResponse(found.Id, found.Title, found.Tags);
+            engineId = found.Id;
+        }
+
+        var mass = await source.GetProperAsync(engineId, cancellationToken);
+        if (mass is null)
+        {
+            return Results.Json(new { erro = "O calendário de 1962 está indisponível no momento." },
+                statusCode: StatusCodes.Status503ServiceUnavailable);
+        }
+
+        var masses = new[] { mass }.Concat(mass.OtherMasses).Select(ToMassTexts).ToList();
+        return Results.Ok(new TraditionalVotiveResponse(entry.Id, entry.Title, entry.Tags, masses));
+    }
+
+    public static TraditionalMassTextsResponse ToMassTexts(TraditionalMassResult mass) => new(
+        mass.Title,
+        mass.Colors.Select(color => color.ToString()).ToList(),
+        mass.Sections.Select(section => new TraditionalSectionResponse(
+            section.Id, section.Label, section.Portuguese, section.Latin, section.LatinOnly)).ToList());
+
     public static TraditionalMonthDayResponse ToMonthDay(TraditionalDay day)
     {
         var response = ToResponse(day);
@@ -105,6 +219,7 @@ public static class TraditionalEndpoints
             // Festas próprias não têm textos no motor: avisa que os textos abaixo são da missa do universal.
             TextsNote: prevailing is null
                 ? null
-                : $"Os textos próprios de \"{prevailing.Name}\" ainda não estão disponíveis; abaixo, a Missa do dia no calendário universal ({day.UniversalName}).");
+                : $"Os textos próprios de \"{prevailing.Name}\" ainda não estão disponíveis; abaixo, a Missa do dia no calendário universal ({day.UniversalName}).",
+            OtherMasses: mass.OtherMasses.Select(ToMassTexts).ToList());
     }
 }

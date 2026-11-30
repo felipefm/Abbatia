@@ -113,6 +113,52 @@ export interface TraditionalDayResponse {
   sections: TraditionalSectionResponse[]
   /** Aviso quando uma festa própria prevalece mas os textos são os do universal. */
   textsNote: string | null
+  /** Outras Missas do dia (Finados e Natal têm três); vazio no caso comum. */
+  otherMasses?: TraditionalMassTextsResponse[]
+}
+
+/** Uma Missa de 1962: título, cores e partes. */
+export interface TraditionalMassTextsResponse {
+  title: string
+  colors: LiturgicalColor[]
+  sections: TraditionalSectionResponse[]
+}
+
+/** Martirológio Romano (1962) de um dia: lido na Prima da véspera. */
+export interface MartyrologyResponse {
+  date: string // yyyy-MM-dd
+  /** Data no calendário romano, idade da lua e ano ("Na véspera das Calendas de Dezembro. Lua vigésima…"). */
+  heading: string
+  /** Elogios; o primeiro é o principal do dia. */
+  entries: string[]
+  /** Versículo e resposta finais. */
+  closing: string[]
+}
+
+/** Festa fixa do santoral de 1962. */
+export interface SantoralEntryResponse {
+  /** "MM-DD" */
+  monthDay: string
+  name: string
+  title: string | null
+  kind: 'festa' | 'comemoração'
+  layer: CalendarLayer
+  isMarian: boolean
+}
+
+export interface TraditionalVotiveListItemResponse {
+  id: string
+  title: string
+  /** Quando se usa (ex.: "Advento", "Votiva", "Sexta-feira"). */
+  tags: string[]
+}
+
+export interface TraditionalVotiveResponse {
+  id: string
+  title: string
+  tags: string[]
+  /** Uma Missa (votiva) ou três (defuntos). */
+  masses: TraditionalMassTextsResponse[]
 }
 
 export interface TraditionalMonthDayResponse {

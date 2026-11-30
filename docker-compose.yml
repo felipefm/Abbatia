@@ -118,6 +118,7 @@ services:
       # reinicializações e atualizações do container.
       ConnectionStrings__Default: "Data Source=/data/scriptorium.db"
       Calendario1962__BaseUrl: "http://calendario-1962:8080"
+      DivinumOfficium__BaseUrl: "http://divinum-officium:8080"
 
       # Referencia a âncora `x-lm-studio-url` definida no topo do arquivo —
       # ver o comentário grande logo acima de `services:` para entender por
@@ -310,6 +311,29 @@ services:
           memory: 96M
     mem_limit: 256m
     mem_reservation: 96m
+
+  # -------------------------------------------------------------------------
+  # divinum-officium: Martirológio (e, adiante, o Ofício do dia) de 1962 em
+  # português — o motor do Divinum Officium (MIT) no MESMO commit fixo que o
+  # calendario-1962 usa. Consultado SÓ pelo scriptorium-api pela rede interna
+  # do Compose — sem porta publicada no host. Ver DivinumOfficium/README.md.
+  # -------------------------------------------------------------------------
+  divinum-officium:
+    build:
+      context: ./DivinumOfficium
+      dockerfile: Dockerfile
+    image: abbatia/divinum-officium:latest
+    container_name: abbatia-divinum-officium
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+        reservations:
+          memory: 64M
+    mem_limit: 256m
+    mem_reservation: 64m
 
 volumes:
   scriptorium-data:

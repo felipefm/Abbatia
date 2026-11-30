@@ -19,7 +19,17 @@ public sealed record TraditionalMassResult(
     IReadOnlyList<string> Commemorations,
     IReadOnlyList<string> Impeded,
     IReadOnlyList<string> Tags,
-    IReadOnlyList<TraditionalProperSection> Sections);
+    IReadOnlyList<TraditionalProperSection> Sections)
+{
+    /// <summary>
+    /// Outras Missas do mesmo dia, quando há mais de uma (as três de Finados e
+    /// as três do Natal); vazio no caso comum.
+    /// </summary>
+    public IReadOnlyList<TraditionalMassResult> OtherMasses { get; init; } = [];
+}
+
+/// <summary>Missa votiva (ou de defuntos) na lista do motor: id para buscar, título e quando se usa.</summary>
+public sealed record TraditionalVotiveInfo(string Id, string Title, IReadOnlyList<string> Tags);
 
 /// <summary>Seção do próprio da Missa (Intróito, Coleta, Epístola…), em português e em latim.</summary>
 public sealed record TraditionalProperSection(string Id, string Label, string Portuguese, string Latin)
