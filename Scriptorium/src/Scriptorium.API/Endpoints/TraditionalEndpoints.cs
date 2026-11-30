@@ -13,12 +13,19 @@ public static class TraditionalEndpoints
 {
     public static IEndpointRouteBuilder MapTraditionalEndpoints(this IEndpointRouteBuilder app)
     {
-        app.MapGroup("/api/tradicional")
-            .WithTags("Missal de 1962")
-            .MapGet("/{date}", GetDayAsync)
+        var group = app.MapGroup("/api/tradicional").WithTags("Missal de 1962");
+
+        group.MapGet("/{date}", GetDayAsync)
             .WithName("GetTraditionalDay")
             .WithSummary("Dia no calendário de 1962 (universal + Brasil + FSSPX) com os textos da Missa em português e latim.")
             .Produces<TraditionalDayResponse>(StatusCodes.Status200OK)
+            .Produces(StatusCodes.Status400BadRequest)
+            .Produces(StatusCodes.Status503ServiceUnavailable);
+
+        group.MapGet("/calendario/{year:int}/{month:int}", GetMonthAsync)
+            .WithName("GetTraditionalMonth")
+            .WithSummary("Celebração de cada dia do mês no calendário de 1962 (sem os textos da Missa).")
+            .Produces<TraditionalMonthResponse>(StatusCodes.Status200OK)
             .Produces(StatusCodes.Status400BadRequest)
             .Produces(StatusCodes.Status503ServiceUnavailable);
 
@@ -40,6 +47,31 @@ public static class TraditionalEndpoints
         }
 
         return Results.Ok(ToResponse(result));
+    }
+
+    private static async Task<IResult> GetMonthAsync(int year, int month, TraditionalDayService service, CancellationToken cancellationToken)
+    {
+        // Faixa de anos limitada: evita pedidos absurdos ao motor (o Missal de 1962 só vale de 1962 em diante, mas o motor calcula antes também).
+        if (year is < 1900 or > 2200 || month is < 1 or > 12)
+        {
+            return Results.BadRequest(new { erro = $"Mês inválido: {year}/{month}." });
+        }
+
+        var first = new DateOnly(year, month, 1);
+        var days = await service.GetRangeAsync(first, first.AddMonths(1).AddDays(-1), cancellationToken);
+        if (days.Count == 0)
+        {
+            return Results.Json(new { erro = "O calendário de 1962 está indisponível no momento." },
+                statusCode: StatusCodes.Status503ServiceUnavailable);
+        }
+
+        return Results.Ok(new TraditionalMonthResponse(year, month, days.Select(ToMonthDay).ToList()));
+    }
+
+    public static TraditionalMonthDayResponse ToMonthDay(TraditionalDay day)
+    {
+        var response = ToResponse(day);
+        return new TraditionalMonthDayResponse(response.Date, response.Celebration, response.Universal);
     }
 
     public static TraditionalDayResponse ToResponse(TraditionalDay day)

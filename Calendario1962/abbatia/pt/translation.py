@@ -120,3 +120,36 @@ def _rotulo_multi(key, value):
 
 
 SECTION_LABELS_MULTI = {key: _rotulo_multi(key, value) for key, value in _SECTION_LABELS_MULTI_EN.items()}
+
+
+# Fórmulas fixas que o Divinum Officium escreve como macros ($Gloria, $Per
+# Dominum, $Oremus…): o inglês as troca por texto em inglês, que vazava no meio
+# da Missa em português. Mesmas condições/regex do inglês (inclusive o
+# 'eiusde,' do upstream), só o texto muda.
+import re as _re
+from api.constants.common import TRANSFORMATIONS_COMMON as _TRANSFORMATIONS_COMMON
+
+PATERNOSTER = (
+    "Pai nosso, que estais nos céus,\n"
+    "santificado seja o vosso nome;\n"
+    "venha a nós o vosso reino;\n"
+    "seja feita a vossa vontade, assim na terra como no céu.\n"
+    "O pão nosso de cada dia nos dai hoje.\n"
+    "Perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido.\n"
+    "E não nos deixeis cair em tentação.\n"
+    "Mas livrai-nos do mal. Amém."
+)
+
+TRANSFORMATIONS = _TRANSFORMATIONS_COMMON + [
+    (lambda x: 'Gloria' in x, _re.compile(r'^[&$]Gloria\.*'), 'Glória ao Pai…'),
+    (lambda x: 'Oremus' in x, _re.compile(r'^\$Oremus\.*'), 'Oremos.'),
+    (lambda x: 'eiusde,' in x, _re.compile(r'^\$Per D[oó]minum eiusdem\.*'), 'Por Nosso Senhor…'),
+    (lambda x: 'Per' in x and 'minum' in x, _re.compile(r'^\$Per D[oó]minum\.*'), 'Por Nosso Senhor…'),
+    (lambda x: 'Per' in x and 'de' in x, _re.compile(r'^\$Per eu[mn]dem\.*'), 'Pelo mesmo Cristo, Nosso Senhor…'),
+    (lambda x: 'Qui tecum' in x, _re.compile(r'^\$Qui tecum eiusdem\.*'), 'Que convosco vive e reina com Deus Pai…'),
+    (lambda x: 'Qui tecum' in x, _re.compile(r'^\$Qui tecum\.*'), 'Que convosco vive e reina com Deus Pai…'),
+    (lambda x: 'Qui vivis' in x, _re.compile(r'^\$Qui vivis\.*'), 'Vós que viveis…'),
+    (lambda x: 'Deo' in x and 'ratias' in x, _re.compile(r'^\$Deo [Gg]ratias\.*'), 'Graças a Deus.'),
+    (lambda x: 'Dominus' in x and 'obiscum' in x, _re.compile(r'^[&$]Dominus *[Vv]obiscum\.*'), '℣. O Senhor seja convosco. \n\r℟. E com o vosso espírito.'),
+    (lambda x: 'Pater noster' in x, _re.compile(r'^\$Pater noster.*'), PATERNOSTER),
+]
