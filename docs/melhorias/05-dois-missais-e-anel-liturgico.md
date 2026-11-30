@@ -111,6 +111,53 @@ um dia o Ordo sair do ar. Isso entra na Fase 0 (validar) e na Fase 2
 - **Saída:** decisão entre usar o Missalemeum como motor ou portar a lógica
   para C#.
 
+#### Resultado da Fase 0 (30/11/2026)
+
+Feita num container de teste no homelab (Missalemeum `9fc7077`, Divinum
+Officium `f57c02a3`), contra o export JSON do Ordo. Scripts e relatórios
+completos em [`fase0/`](fase0/) (`compare.py` → `resultado.md`,
+`cobertura.py` → `cobertura.md`).
+
+1. **Motor de calendário: Missalemeum serve.** No ano litúrgico 2026/27
+   (364 dias), classe e cor da celebração principal batem com o Ordo
+   (universal) em **362 dias (99,5%)**. As 2 diferenças são escolhas
+   legítimas das rubricas, não erros: Domingo de Ramos (procissão
+   vermelha, missa roxa — o Missalemeum lista as duas cores) e a
+   Segunda-feira das Rogações (03/05/2027: missa das Rogações, roxa, ou
+   féria, branca). **Decisão: usar o backend do Missalemeum como
+   container próprio** (MIT, commit pinado), consultado só pelo Worker.
+   Custo medido: imagem de 525 MB, ~160 MB de RAM com 2 workers (usar 1),
+   15 ms para um ano inteiro.
+2. **Camadas próprias são pequenas.** Em relação ao universal, a camada
+   Brasil (`source=brasilia`) muda a celebração em **11 dias** do ano
+   (ex.: Aparecida 12/10 1.ª classe, Guadalupe 12/12, Invenção da Santa
+   Cruz 03/05, Santa Rosa de Lima 1.ª classe) e a FSSPX
+   (`congregation=fsspx`) em **3 dias** (S. Pio X 1.ª classe e as duas
+   festas de N. Sra. das Sete Dores). **Decisão: importar essas listas
+   uma vez** para o banco (data, nome, classe, cor, origem) e aplicar a
+   precedência no Scriptorium; os 14 casos acima viram os testes da regra
+   de precedência na Fase 2.
+3. **Textos em português (Divinum Officium):** nos dias reais do ano,
+   **78% completos** (284), 17% parciais (62) e 5% sem arquivo PT (18 —
+   ex.: oitava do Natal, missas de N. Sra. aos sábados). Estimativa
+   conservadora: o verificador não segue as regras "vide Commune" dos
+   arquivos latinos, então parte dos "parciais" provavelmente está
+   completa via Comum. **Decisão: fallback para latim, marcado, com
+   tradução opcional pelo LM Studio** (mesmo padrão das homilias).
+4. **Nomes das celebrações em português: decisão em aberto.** O
+   Missalemeum só tem inglês e polonês, e o cabeçalho `[Officium]` dos
+   arquivos PT do Divinum Officium vem em latim. Opções: (a) importar uma
+   vez a lista de nomes PT do Ordo (dado factual curto, ~400 nomes,
+   guardado localmente); (b) traduzir do inglês/latim com o LM Studio e
+   revisar. Recomendação: (a), com (b) como reserva.
+5. **Termos de uso do Ordo:** não há página de termos. A página da API
+   diz que o calendário está "livremente acessível em JSON"; o
+   `robots.txt` declara `search=yes, ai-train=no, use=reference`.
+   Importar uma vez listas factuais (camadas próprias e nomes) para uso
+   pessoal cabe nisso; copiar em massa textos/imagens não — e não é
+   preciso (textos vêm do Divinum Officium). Imagens (Fase 6) só com
+   crédito e com moderação.
+
 ### Fase 1 — Anel litúrgico (só frontend, zero dependência)
 
 - Componente `Oratorium/src/components/LiturgicalRing.tsx` em SVG,
