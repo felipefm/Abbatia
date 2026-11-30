@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Scriptorium.Application.Interfaces;
+using Scriptorium.Infrastructure.Calendar1962;
 using Scriptorium.Infrastructure.Data;
 using Scriptorium.Infrastructure.Options;
 using Scriptorium.Infrastructure.Repositories;
@@ -143,6 +144,22 @@ public static class ServiceCollectionExtensions
         // ConcurrentDictionary internamente e não guarda nenhum estado
         // específico de uma única requisição.
         services.AddSingleton<ILiturgicalCalendarScraper, GCatholicCalendarScraper>();
+
+        // ---------------------------------------------------------------
+        // CALENDÁRIO DE 1962 — serviço interno Calendario1962 (Missalemeum +
+        // patch em português, no próprio homelab; ver Calendario1962/README.md)
+        // ---------------------------------------------------------------
+        services.Configure<Calendario1962Options>(configuration.GetSection(Calendario1962Options.SectionName));
+        services.AddMemoryCache();
+        services.AddHttpClient(MissalemeumMassSource.HttpClientName, (serviceProvider, client) =>
+        {
+            var options = serviceProvider
+                .GetRequiredService<Microsoft.Extensions.Options.IOptions<Calendario1962Options>>()
+                .Value;
+            client.BaseAddress = new Uri(options.BaseUrl.TrimEnd('/') + "/");
+            client.Timeout = TimeSpan.FromSeconds(options.TimeoutSeconds);
+        });
+        services.AddSingleton<ITraditionalMassSource, MissalemeumMassSource>();
 
         return services;
     }

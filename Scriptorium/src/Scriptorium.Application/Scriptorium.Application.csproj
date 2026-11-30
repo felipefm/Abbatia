@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
     <ProjectReference Include="..\Scriptorium.Domain\Scriptorium.Domain.csproj" />
@@ -6,6 +6,12 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Camadas próprias do calendário de 1962 (Brasil, FSSPX), importadas uma vez
+         do Ordo e versionadas em Scriptorium/data/calendario-1962 (ver PROVENIENCIA.md). -->
+    <EmbeddedResource Include="..\..\data\calendario-1962\camadas.json" LogicalName="Scriptorium.Calendario1962.camadas.json" />
   </ItemGroup>
 
   <PropertyGroup>

@@ -208,6 +208,46 @@ completos em [`fase0/`](fase0/) (`compare.py` → `resultado.md`,
   (`http://192.168.0.14:1234`, `google/gemma-4-e4b`), marcada como tal.
 - Repositório num volume Docker, commit pinado no compose.
 
+#### Resultado das Fases 2 e 3 (30/11/2026) — arquitetura mudou para melhor
+
+Ao prototipar, descobriu-se que o Missalemeum já **monta os próprios a partir
+do Divinum Officium** (herança entre arquivos, macros, regras, comemorações)
+— só não tinha português. Com um **patch pequeno** (registrar o idioma `pt`,
+ler o arquivo PT direto do Divinum Officium e corrigir o fallback para o
+latim), ele passou a devolver a Missa do dia em português com o latim ao
+lado. Isso **eliminou o parser de Divinum Officium em C#** (o maior risco
+das Fases 2/3) e a necessidade de copiar os textos para o banco: o motor é
+local, rápido (15–190 ms) e o resultado fica 12 h em memória.
+
+O que foi feito:
+
+- **`Calendario1962/`** (raiz do repo): build reprodutível do serviço
+  `calendario-1962` — Missalemeum `9fc7077` + Divinum Officium `f57c02a3`
+  fixos, patch `abbatia/aplicar_patch.py` (falha o build se o upstream
+  mudar), constantes em português (`abbatia/pt/translation.py`, que carrega
+  os nomes importados do Ordo e aplica a regra das férias). Só rede interna
+  do Compose; ~95 MB de RAM.
+- **Scriptorium**: `GET /api/tradicional/{data}` — celebração que vale,
+  universal, festas próprias por camada (Brasil/FSSPX, sempre identificadas),
+  comemorações, impedidas, estação e as seções da Missa em PT + latim
+  (`latinOnly` quando falta tradução). Camadas embutidas de
+  `data/calendario-1962/camadas.json`; precedência em
+  `Application/Calendar1962/LayerPrecedence.cs` (1960 simplificada, com
+  transferência de festas de 1.ª classe).
+- **Testes** (`Scriptorium/tests`, primeiro projeto de testes do
+  Scriptorium): 14 testes, entre eles a precedência **contra o Ordo em todos
+  os 1826 dias de 2026–2030**, nas duas camadas — 0 divergências. Ponta a
+  ponta (API real → calendario-1962): 417 dias, 834 comparações, 0
+  divergências.
+
+Cobertura em português (varredura do ano 2026/27 pela API real): **95,6%
+dos dias com a Missa toda em PT**; 16 dias com alguma seção em latim (ritos
+próprios — velas, cinzas, ramos, Tríduo — e orações de alguns santos).
+
+Limitações conhecidas: festas próprias (Brasil/FSSPX) não têm textos no
+motor — quando uma delas prevalece, a resposta traz `textsNote` e os textos
+da Missa do universal; o "ordinário" da Missa ainda não tem português.
+
 ### Fase 4 — Frontend dual
 
 - Seletor "Missal novo / Missal de 1962", persistido em localStorage e em

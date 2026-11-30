@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Testes automatizados do Scriptorium (começaram com o calendário de 1962).
+    Fica FORA do Scriptorium.sln de propósito: o Dockerfile restaura a solução
+    inteira, e o build de produção não precisa baixar pacotes de teste.
+    Como rodar (no homelab, sem .NET instalado): ver Scriptorium/tests/README.md.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Scriptorium.Application\Scriptorium.Application.csproj" />
+    <ProjectReference Include="..\..\src\Scriptorium.Infrastructure\Scriptorium.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Scriptorium.API\Scriptorium.API.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="Fixtures\**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

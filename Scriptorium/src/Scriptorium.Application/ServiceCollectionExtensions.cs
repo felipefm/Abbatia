@@ -20,6 +20,11 @@ public static class ServiceCollectionExtensions
         // scrapers) de HttpClients e do DbContext, então deve acompanhar o
         // mesmo ciclo de vida "por escopo" dessas dependências.
         services.AddScoped<DevotionalBuilderService>();
+
+        // Calendário de 1962: camadas próprias (arquivo embutido, carregado uma vez)
+        // e o serviço que junta universal + Brasil + FSSPX.
+        services.AddSingleton(_ => Calendar1962.LayerFeastCatalog.LoadEmbedded());
+        services.AddScoped<TraditionalDayService>();
         return services;
     }
 }

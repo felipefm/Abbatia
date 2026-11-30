@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "geradoEm": "2026-11-30T14:34:17+00:00",
+  "geradoEm": "2026-11-30T14:59:03+00:00",
   "fonte": "https://ordo.fsspx.org/api/v1/export/json (lang=pt)",
   "anos": [
    2026,
@@ -13,2359 +13,3784 @@
    "titulo": null,
    "genitivo": "de Nossa Senhora ao sábado",
    "en": "IV Mass of the B. V. M. – Salve, Sancta Parens",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "commune:C10b": {
    "nome": "de Nossa Senhora ao sábado",
    "titulo": null,
    "genitivo": "de Nossa Senhora ao sábado",
    "en": "II Mass of the B. V. M. – Vultum Tuum",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "commune:C10c": {
    "nome": "de Nossa Senhora ao sábado",
    "titulo": null,
    "genitivo": "de Nossa Senhora ao sábado",
    "en": "III Mass of the B. V. M. – Salve, Sancta Parens",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "commune:C10t": {
    "nome": "de Nossa Senhora ao sábado",
    "titulo": null,
    "genitivo": "de Nossa Senhora ao sábado",
    "en": "V Mass of the B. V. M. – Salve, Sancta Parens",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "sancti:01-01": {
    "nome": "Oitava do Natal",
    "titulo": null,
    "genitivo": "da Oitava do Natal",
    "en": "Feria",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:01-05": {
+   "nome": "São Telésforo",
+   "titulo": "Papa e Mártir",
+   "genitivo": "São Telésforo",
+   "en": "St. Telesphorus Pope and Martyr",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:01-06": {
    "nome": "Epifania de Nosso Senhor Jesus Cristo",
    "titulo": null,
    "genitivo": "da Epifania de Nosso Senhor Jesus Cristo",
    "en": "Feria",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:01-11cc": {
+   "nome": "Santo Higino",
+   "titulo": "Papa e Mártir",
+   "genitivo": "Santo Higino",
+   "en": "St. Hyginus Pope and Martyr",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:01-13": {
    "nome": "Comemoração do Batismo de Nosso Senhor",
    "titulo": null,
    "genitivo": "da Comemoração do Batismo de Nosso Senhor",
    "en": "Commemoration of the Baptism of the Lord",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:01-14": {
    "nome": "Santo Hilário",
    "titulo": "Bispo, Confessor e Doutor da Igreja",
    "genitivo": "de Santo Hilário",
    "en": "St. Hilary",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:01-14cc": {
+   "nome": "São Félix",
+   "titulo": "Presbítero e Mártir",
+   "genitivo": "São Félix",
+   "en": "St. Felix",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:01-15": {
    "nome": "São Paulo Eremita",
    "titulo": "Confessor",
    "genitivo": "de São Paulo Eremita",
    "en": "St. Paul, the First Hermit",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:01-15cc": {
+   "nome": "S. Amaro",
+   "titulo": null,
+   "genitivo": "S. Amaro",
+   "en": "St. Maur, Abbot",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:01-16": {
    "nome": "São Marcelo I",
    "titulo": "Papa e Mártir",
    "genitivo": "de São Marcelo I",
    "en": "St. Marcellus I",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:01-17": {
    "nome": "Santo Antão",
    "titulo": "Abade",
    "genitivo": "de Santo Antão",
    "en": "St. Anthony the Abbot",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:01-18r": {
+   "nome": "Santa Prisca",
+   "titulo": "Virgem e Mártir",
+   "genitivo": "Santa Prisca",
+   "en": "St. Prisca",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "sancti:01-19": {
+   "nome": "Santos Mário, Marta, Audifaz e Ábaco",
+   "titulo": "Mártires",
+   "genitivo": "Santos Mário, Marta, Audifaz e Ábaco",
+   "en": "Sts. Marius, Martha, Audifax & Abachum",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "sancti:01-19o": {
+   "nome": "São Canuto",
+   "titulo": "Rei e Mártir",
+   "genitivo": "São Canuto",
+   "en": "St. Canute, Martyr",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:01-20": {
    "nome": "São Fabião e São Sebastião",
    "titulo": "Papa e Mártir Mártir",
    "genitivo": "de São Fabião e São Sebastião",
    "en": "Sts. Fabian & Sebastian",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:01-21": {
    "nome": "Santa Inês",
    "titulo": "Virgem e Mártir",
    "genitivo": "de Santa Inês",
    "en": "St. Agnes",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:01-22": {
    "nome": "São Vicente e Santo Anastácio",
    "titulo": "Mártires",
    "genitivo": "de São Vicente e Santo Anastácio",
    "en": "Sts. Vincent & Anastasius",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:01-23": {
    "nome": "São Raimundo de Penaforte",
    "titulo": "Confessor",
    "genitivo": "de São Raimundo de Penaforte",
    "en": "St. Raymond of Peñafort",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:01-23o": {
+   "nome": "Santa Emerenciana",
+   "titulo": "Virgem e Mártir",
+   "genitivo": "Santa Emerenciana",
+   "en": "St. Emerentiana",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:01-24": {
    "nome": "São Timóteo",
    "titulo": "Bispo e Mártir",
    "genitivo": "de São Timóteo",
    "en": "St. Timothy",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:01-25r": {
    "nome": "Conversão de São Paulo",
    "titulo": null,
    "genitivo": "da Conversão de São Paulo",
    "en": "Conversion of St. Paul",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:01-26": {
    "nome": "São Policarpo",
    "titulo": "Bispo e Mártir",
    "genitivo": "de São Policarpo",
    "en": "St. Polycarp",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:01-27": {
    "nome": "São João Crisóstomo",
    "titulo": "Bispo, Confessor e Doutor da Igreja",
    "genitivo": "de São João Crisóstomo",
    "en": "St. John Chrysostom",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:01-28": {
    "nome": "São Pedro Nolasco",
    "titulo": "Confessor",
    "genitivo": "de São Pedro Nolasco",
    "en": "St. Peter Nolasco",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:01-28t": {
+   "nome": "Santa Inês, segunda festa",
+   "titulo": "Virgem e Mártir",
+   "genitivo": "Santa Inês, segunda festa",
+   "en": "St. Agnes",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:01-29": {
    "nome": "São Francisco de Sales",
    "titulo": "Bispo, Confessor e Doutor da Igreja",
    "genitivo": "de São Francisco de Sales",
    "en": "St. Francis de Sales",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:01-30": {
    "nome": "Santa Martinha",
    "titulo": "Viúva e Mártir",
    "genitivo": "de Santa Martinha",
    "en": "St. Martina",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:01-31": {
    "nome": "São João Bosco",
    "titulo": "Confessor",
    "genitivo": "de São João Bosco",
    "en": "St. John Bosco",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:02-01": {
    "nome": "Santo Inácio",
    "titulo": "Bispo e Mártir",
    "genitivo": "de Santo Inácio",
    "en": "St. Ignatius of Antioch",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:02-02": {
    "nome": "Purificação da Santíssima Virgem",
    "titulo": null,
    "genitivo": "da Purificação da Santíssima Virgem",
    "en": "Purification of the Blessed Virgin Mary",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:02-03": {
+   "nome": "São Brás",
+   "titulo": "Bispo e Mártir",
+   "genitivo": "São Brás",
+   "en": "St. Blaise",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:02-04": {
    "nome": "Santo André Corsino",
    "titulo": "Bispo e Confessor",
    "genitivo": "de Santo André Corsino",
    "en": "St. Andrew Corsini",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:02-05": {
    "nome": "Santa Águeda",
    "titulo": "Virgem e Mártir",
    "genitivo": "de Santa Águeda",
    "en": "St. Agatha",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:02-06": {
    "nome": "São Tito",
    "titulo": "Bispo e Confessor",
    "genitivo": "de São Tito",
    "en": "St. Titus",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:02-06o": {
+   "nome": "Dorotéia",
+   "titulo": null,
+   "genitivo": "Dorotéia",
+   "en": "St. Dorothy",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:02-07": {
    "nome": "São Romualdo",
    "titulo": "Abade",
    "genitivo": "de São Romualdo",
    "en": "St. Romuald",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:02-08": {
    "nome": "São João da Mata",
    "titulo": "Confessor",
    "genitivo": "de São João da Mata",
    "en": "St. John of Matha",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:02-09": {
    "nome": "São Cirilo de Alexandria",
    "titulo": "Bispo, Confessor e Doutor da Igreja",
    "genitivo": "de São Cirilo de Alexandria",
    "en": "St. Cyril of Alexandria",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:02-09o": {
+   "nome": "Santa Apolónia",
+   "titulo": "Virgem e Mártir",
+   "genitivo": "Santa Apolónia",
+   "en": "St. Apollonia",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:02-10": {
    "nome": "Santa Escolástica",
    "titulo": "Virgem",
    "genitivo": "de Santa Escolástica",
    "en": "St. Scholastica",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:02-11": {
    "nome": "Aparição da Santíssima Virgem em Lourdes",
    "titulo": null,
    "genitivo": "da Aparição da Santíssima Virgem em Lourdes",
    "en": "Our Lady of Lourdes",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:02-12": {
    "nome": "Sete Santos Fundadores da Ordem dos Servitas",
    "titulo": "Confessores",
    "genitivo": "dos Sete Santos Fundadores da Ordem dos Servitas",
    "en": "Seven Holy Servite Founders",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:02-14": {
+   "nome": "São Valentim",
+   "titulo": "Presbítero e Mártir",
+   "genitivo": "São Valentim",
+   "en": "St. Valentine",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "sancti:02-15": {
+   "nome": "São Faustino e São Jovita",
+   "titulo": "Mártires",
+   "genitivo": "São Faustino e São Jovita",
+   "en": "Sts. Faustinus & Jovita",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "sancti:02-18": {
+   "nome": "S. Simeão",
+   "titulo": "Bispo e Mártir",
+   "genitivo": "S. Simeão",
+   "en": "St. Simeon",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:02-22": {
    "nome": "Cátedra de São Pedro",
    "titulo": null,
    "genitivo": "da Cátedra de São Pedro",
    "en": "Chair of St. Peter",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:02-23r": {
    "nome": "São Pedro Damião",
    "titulo": "Bispo, Confessor e Doutor da Igreja",
    "genitivo": "de São Pedro Damião",
    "en": "St. Peter Damian",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:02-24": {
    "nome": "São Matias",
    "titulo": "Apóstolo",
    "genitivo": "de São Matias",
    "en": "St. Matthias",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:02-27": {
    "nome": "S. Gabriel de N. S. das Dores",
    "titulo": null,
    "genitivo": "de S. Gabriel de N. S. das Dores",
    "en": "St. Gabriel of Our Lady of Sorrows",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:03-04": {
    "nome": "São Casimiro",
    "titulo": "Confessor",
    "genitivo": "de São Casimiro",
    "en": "St. Casimir",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:03-04cc": {
+   "nome": "S. Lúcio I",
+   "titulo": "Papa e Mártir",
+   "genitivo": "S. Lúcio I",
+   "en": "St. Lucius",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "sancti:03-06": {
+   "nome": "S. S. Perpétua e Felicidade",
+   "titulo": "Mártires",
+   "genitivo": "de S. S. Perpétua e Felicidade",
+   "en": "Sts. Felicitas & Perpetua",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "sancti:03-07": {
+   "nome": "São Tomás de Aquino",
+   "titulo": "Confessor e Doutor da Igreja",
+   "genitivo": "de São Tomás de Aquino",
+   "en": "St. Thomas Aquinas",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "sancti:03-08": {
+   "nome": "São João de Deus",
+   "titulo": "Confessor",
+   "genitivo": "de São João de Deus",
+   "en": "St. John of God",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "sancti:03-09": {
+   "nome": "Santa Francisca Romana",
+   "titulo": "Viúva",
+   "genitivo": "de Santa Francisca Romana",
+   "en": "St. Frances of Rome",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "sancti:03-10": {
+   "nome": "Os Quarenta Mártires",
+   "titulo": null,
+   "genitivo": "dos Quarenta Mártires",
+   "en": "Forty Holy Martyrs of Sebaste",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "sancti:03-12": {
+   "nome": "São Gregório Magno",
+   "titulo": "Papa, Confessor e Doutor da Igreja",
+   "genitivo": "de São Gregório Magno",
+   "en": "St. Gregory the Great",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "sancti:03-17": {
+   "nome": "São Patrício",
+   "titulo": "Bispo e Confessor",
+   "genitivo": "de São Patrício",
+   "en": "St. Patrick",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "sancti:03-18": {
+   "nome": "S. Cirilo de Jerusalém",
+   "titulo": "Bispo, Confessor e Doutor da Igreja",
+   "genitivo": "de S. Cirilo de Jerusalém",
+   "en": "St. Cyril of Jerusalem",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:03-19": {
    "nome": "São José",
    "titulo": "Esposo da Santíssima Virgem Padroeiro da Igreja Universal",
    "genitivo": "de São José",
    "en": "St. Joseph, Spouse of the Bl. Virgin Mary",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:03-21": {
+   "nome": "S. Bento",
+   "titulo": "Abade",
+   "genitivo": "de S. Bento",
+   "en": "St. Benedict",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "sancti:03-24": {
+   "nome": "S. Gabriel, Arcanjo",
+   "titulo": null,
+   "genitivo": "de S. Gabriel, Arcanjo",
+   "en": "St. Gabriel the Archangel",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:03-25": {
    "nome": "Anunciação da Santíssima Virgem Maria",
    "titulo": null,
    "genitivo": "da Anunciação da Santíssima Virgem Maria",
    "en": "Annunciation of the Blessed Virgin Mary",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:03-27": {
+   "nome": "São João Damasceno",
+   "titulo": "Confessor e Doutor da Igreja",
+   "genitivo": "de São João Damasceno",
+   "en": "St. John Damascene",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "sancti:03-28": {
+   "nome": "São João de Capistrano",
+   "titulo": "Confessor",
+   "genitivo": "de São João de Capistrano",
+   "en": "St. John of Capistrano",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "sancti:04-02": {
+   "nome": "São Francisco de Paula",
+   "titulo": "Confessor",
+   "genitivo": "de São Francisco de Paula",
+   "en": "St. Francis of Paola",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "sancti:04-04": {
+   "nome": "S. Isidoro",
+   "titulo": "Bispo, Confessor e Doutor da Igreja",
+   "genitivo": "de S. Isidoro",
+   "en": "St. Isidore of Seville",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "sancti:04-05": {
+   "nome": "São Vicente Ferrer",
+   "titulo": "Confessor",
+   "genitivo": "de São Vicente Ferrer",
+   "en": "St. Vincent Ferrer",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:04-11": {
    "nome": "S. Leão I",
    "titulo": "Papa, Confessor e Doutor da Igreja",
    "genitivo": "de S. Leão I",
    "en": "St. Leo the Great",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:04-13": {
    "nome": "São Hermenegildo",
    "titulo": "Mártir",
    "genitivo": "de São Hermenegildo",
    "en": "St. Hermenegild",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:04-14": {
    "nome": "São Justino",
    "titulo": "Mártir",
    "genitivo": "de São Justino",
    "en": "St. Justin",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:04-14t": {
+   "nome": "S. S. Tibúrcio e Susana",
+   "titulo": "Mártires",
+   "genitivo": "S. S. Tibúrcio e Susana",
+   "en": "Sts. Tiburtius, Valerian and Maximus, Martyrs",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "sancti:04-17": {
+   "nome": "S. Anacleto",
+   "titulo": "Papa e Mártir",
+   "genitivo": "S. Anacleto",
+   "en": "St. Anicetus",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:04-21": {
    "nome": "S. Anselmo",
    "titulo": "Bispo, Confessor e Doutor da Igreja",
    "genitivo": "de S. Anselmo",
    "en": "St. Anselm",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:04-22": {
    "nome": "São Sotero e São Caio",
    "titulo": "Papas e Mártires",
    "genitivo": "de São Sotero e São Caio",
    "en": "Sts. Soter & Caius",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:04-23": {
+   "nome": "São Jorge",
+   "titulo": "Mártir",
+   "genitivo": "São Jorge",
+   "en": "St. George",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:04-24": {
    "nome": "S. Fiel de Sigmaringen",
    "titulo": "Mártir",
    "genitivo": "de S. Fiel de Sigmaringen",
    "en": "St. Fidelis of Sigmaringen",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:04-25": {
    "nome": "São Marcos",
    "titulo": "Evangelista",
    "genitivo": "de São Marcos",
    "en": "St. Mark",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:04-25c": {
+   "nome": "Ladainhas Maiores",
+   "titulo": null,
+   "genitivo": "Ladainhas Maiores",
+   "en": "For the Rogations",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:04-26": {
    "nome": "S. S. Cleto e Marcelino",
    "titulo": "Papas e Mártires",
    "genitivo": "de S. S. Cleto e Marcelino",
    "en": "Sts. Cletus & Marcellinus",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:04-27": {
    "nome": "S. Pedro Canísio",
    "titulo": "Confessor e Doutor da Igreja",
    "genitivo": "de S. Pedro Canísio",
    "en": "St. Peter Canisius",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:04-28": {
    "nome": "S. Paulo da Cruz",
    "titulo": "Confessor",
    "genitivo": "de S. Paulo da Cruz",
    "en": "St. Paul of the Cross",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:04-29": {
    "nome": "S. Pedro de Verona",
    "titulo": "Mártir",
    "genitivo": "de S. Pedro de Verona",
    "en": "St. Peter of Verona",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:04-30": {
    "nome": "Santa Catarina de Sena",
    "titulo": "Virgem",
    "genitivo": "de Santa Catarina de Sena",
    "en": "St. Catherine of Siena",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:05-01r": {
    "nome": "São José Operário",
    "titulo": null,
    "genitivo": "de São José Operário",
    "en": "St. Joseph the Workman",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:05-02": {
    "nome": "Santo Atanásio",
    "titulo": "Bispo, Confessor e Doutor da Igreja",
    "genitivo": "de Santo Atanásio",
    "en": "St. Athanasius",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:05-03r": {
+   "nome": "S.S. Alexandre I , Evencio e Teodulo e S. Juvenal",
+   "titulo": "Papa Mártires Bispo e Confessor",
+   "genitivo": "S.S. Alexandre I , Evencio e Teodulo e S. Juvenal",
+   "en": "Sts. Alexander & Companions",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:05-04": {
    "nome": "Santa Mónica",
    "titulo": "Viúva",
    "genitivo": "de Santa Mónica",
    "en": "St. Monica",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:05-05": {
    "nome": "São Pio V",
    "titulo": "Papa e Confessor",
    "genitivo": "de São Pio V",
    "en": "St. Pius V",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:05-07": {
    "nome": "S. Estanislau",
    "titulo": "Bispo e Mártir",
    "genitivo": "de S. Estanislau",
    "en": "St. Stanislaus",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:05-09": {
    "nome": "S. Gregório Nazareno",
    "titulo": "Bispo, Confessor e Doutor da Igreja",
    "genitivo": "de S. Gregório Nazareno",
    "en": "St. Gregory Nazianzen",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:05-10": {
    "nome": "S. Antonino",
    "titulo": "Bispo e Confessor",
    "genitivo": "de S. Antonino",
    "en": "St. Antoninus",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:05-10o": {
+   "nome": "Santos Gordiano e Epímaco",
+   "titulo": "Mártires",
+   "genitivo": "Santos Gordiano e Epímaco",
+   "en": "Sts. Gordian and Epimachus",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:05-11r": {
    "nome": "São Filipe e São Tiago",
    "titulo": "Apóstolos",
    "genitivo": "de São Filipe e São Tiago",
    "en": "Sts. Philip & James",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:05-12": {
    "nome": "Santos Néreo, Aquiles, Domitila e Pancrácio",
    "titulo": "Mártires",
    "genitivo": "dos Santos Néreo, Aquiles, Domitila e Pancrácio",
    "en": "Sts. Nereus, Achilleus, Domitilla, & Pancras",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:05-13": {
    "nome": "São Roberto Belarmino",
    "titulo": "Bispo, Confessor e Doutor da Igreja",
    "genitivo": "de São Roberto Belarmino",
    "en": "St. Robert Bellarmine",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:05-14": {
+   "nome": "S. Bonifácio",
+   "titulo": "Mártir",
+   "genitivo": "S. Bonifácio",
+   "en": "St. Boniface",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:05-15": {
    "nome": "S. João Baptista de la Salle",
    "titulo": "Confessor",
    "genitivo": "de S. João Baptista de la Salle",
    "en": "St. John Baptist de la Salle",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:05-16": {
    "nome": "S. Ubaldo",
    "titulo": "Bispo e Confessor",
    "genitivo": "de S. Ubaldo",
    "en": "St. Ubaldus",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:05-17": {
    "nome": "S. Pascoal Bailão",
    "titulo": "Confessor",
    "genitivo": "de S. Pascoal Bailão",
    "en": "St. Paschal Baylon",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:05-18": {
    "nome": "S. Venâncio",
    "titulo": "Mártir",
    "genitivo": "de S. Venâncio",
    "en": "St. Venantius",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:05-19": {
    "nome": "São Pedro Celestino",
    "titulo": "Papa e Confessor",
    "genitivo": "de São Pedro Celestino",
    "en": "St. Peter Celestine",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:05-19o": {
+   "nome": "S. Pudenciana",
+   "titulo": null,
+   "genitivo": "S. Pudenciana",
+   "en": "St. Pudentiana, Virgin",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:05-20": {
    "nome": "S. Bernardino de Sena",
    "titulo": "Confessor",
    "genitivo": "de S. Bernardino de Sena",
    "en": "St. Bernardine of Siena",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:05-25": {
    "nome": "S. Gregório VII",
    "titulo": "Papa e Confessor",
    "genitivo": "de S. Gregório VII",
    "en": "St. Gregory VII",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:05-25o": {
+   "nome": "S. Urbano",
+   "titulo": null,
+   "genitivo": "S. Urbano",
+   "en": "St. Urban, Pope and Martyr",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:05-26": {
    "nome": "S. Filipe Néri",
    "titulo": "Confessor",
    "genitivo": "de S. Filipe Néri",
    "en": "St. Philip Neri",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:05-26o": {
+   "nome": "S. Eleutério",
+   "titulo": "Papa e Mártir",
+   "genitivo": "S. Eleutério",
+   "en": "St. Eleutherius",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:05-27": {
    "nome": "São Beda, o Venerável",
    "titulo": "Confessor e Doutor da Igreja",
    "genitivo": "de São Beda, o Venerável",
    "en": "St. Bede the Venerable",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:05-27o": {
+   "nome": "São João I",
+   "titulo": "Papa e Mártir",
+   "genitivo": "São João I",
+   "en": "St. John I",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:05-28": {
    "nome": "S. Agostinho de Cantorbéry",
    "titulo": "Bispo e Confessor",
    "genitivo": "de S. Agostinho de Cantorbéry",
    "en": "St. Augustine of Canterbury",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:05-29": {
    "nome": "S. Maria Madalena de Pazzi",
    "titulo": "Virgem",
    "genitivo": "de S. Maria Madalena de Pazzi",
    "en": "St. Mary Magdalene de Pazzi",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:05-30": {
+   "nome": "S. Félix",
+   "titulo": "Papa e Mártir",
+   "genitivo": "S. Félix",
+   "en": "St. Felix I",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:05-31": {
    "nome": "Festa de Maria Rainha",
    "titulo": null,
    "genitivo": "da Festa de Maria Rainha",
    "en": "Queenship of the Blessed Virgin Mary",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:05-31c": {
+   "nome": "Santa Petronila",
+   "titulo": null,
+   "genitivo": "Santa Petronila",
+   "en": "St. Petronilla",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:06-01": {
    "nome": "S. Ângela Merícia",
    "titulo": "Virgem",
    "genitivo": "de S. Ângela Merícia",
    "en": "St. Angela Merici",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:06-02": {
+   "nome": "São Marcelino e São Pedro , Santo Erasmo",
+   "titulo": "Mártires Bispo e Mártir",
+   "genitivo": "São Marcelino e São Pedro , Santo Erasmo",
+   "en": "Sts. Marcellinus, Peter, & Erasmus",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:06-04": {
    "nome": "S. Francisco Caracíolo",
    "titulo": "Confessor",
    "genitivo": "de S. Francisco Caracíolo",
    "en": "St. Francis Caracciolo",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:06-05": {
    "nome": "São Bonifácio",
    "titulo": "Bispo e Mártir",
    "genitivo": "de São Bonifácio",
    "en": "St. Boniface",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:06-06": {
    "nome": "S. Norberto",
    "titulo": "Bispo e Confessor",
    "genitivo": "de S. Norberto",
    "en": "St. Norbert",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:06-09": {
+   "nome": "S. S. Primo e Feliciano",
+   "titulo": "Mártires",
+   "genitivo": "S. S. Primo e Feliciano",
+   "en": "Sts. Primus & Felicianus",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:06-10": {
    "nome": "S. Margarida",
    "titulo": "Rainha, Viúva",
    "genitivo": "de S. Margarida",
    "en": "St. Margaret of Scotland",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:06-11": {
    "nome": "S. Barnabé, Apóstolo",
    "titulo": null,
    "genitivo": "de S. Barnabé, Apóstolo",
    "en": "St. Barnabas",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:06-12": {
    "nome": "S. João de S. Facundo",
    "titulo": "Confessor",
    "genitivo": "de S. João de S. Facundo",
    "en": "St. John of San Facundo",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:06-12o": {
+   "nome": "Santos Basílides, Cirino, Nabor e Nazário",
+   "titulo": "Mártires",
+   "genitivo": "Santos Basílides, Cirino, Nabor e Nazário",
+   "en": "St. Basilides",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:06-13": {
    "nome": "Santo António de Lisboa",
    "titulo": "Confessor e Doutor da Igreja",
    "genitivo": "de Santo António de Lisboa",
    "en": "St. Anthony of Padua",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:06-14": {
    "nome": "S. Basílio Magno",
    "titulo": "Bispo, Confessor e Doutor da Igreja",
    "genitivo": "de S. Basílio Magno",
    "en": "St. Basil the Great",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:06-15": {
+   "nome": "S.S. Vito, Modesto e Crescência",
+   "titulo": "Mártires",
+   "genitivo": "S.S. Vito, Modesto e Crescência",
+   "en": "St. Vitus",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:06-17r": {
    "nome": "São Gregório Barbarigo",
    "titulo": "Bispo e Confessor",
    "genitivo": "de São Gregório Barbarigo",
    "en": "St. Gregory Barbarigo",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:06-18": {
    "nome": "S. Efrém",
    "titulo": "Diácono, Confessor e Doutor da Igreja",
    "genitivo": "de S. Efrém",
    "en": "St. Ephrem of Syria",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:06-18t": {
+   "nome": "S.S. Marcos e Marceliano",
+   "titulo": null,
+   "genitivo": "S.S. Marcos e Marceliano",
+   "en": "Ss. Marcus and Marcellianus",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:06-19": {
    "nome": "S. Juliana de Falconéri",
    "titulo": "Virgem",
    "genitivo": "de S. Juliana de Falconéri",
    "en": "St. Juliana Falconieri",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:06-19o": {
+   "nome": "S.S. Gervásio e Protásio",
+   "titulo": "Mártires",
+   "genitivo": "S.S. Gervásio e Protásio",
+   "en": "Sts. Gervasius and Protasius",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "sancti:06-20": {
+   "nome": "S. Silvério",
+   "titulo": "Papa e Mártir",
+   "genitivo": "S. Silvério",
+   "en": "St. Silverius",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:06-21": {
    "nome": "S. Luís Gonzaga",
    "titulo": "Confessor",
    "genitivo": "de S. Luís Gonzaga",
    "en": "St. Aloysius Gonzaga",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:06-22": {
    "nome": "S. Paulino",
    "titulo": "Bispo e Confessor",
    "genitivo": "de S. Paulino",
    "en": "St. Paulinus of Nola",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:06-23": {
    "nome": "Vigília de S. João Baptista",
    "titulo": null,
    "genitivo": "da Vigília de S. João Baptista",
    "en": "Vigil of the Nativity of St. John the Baptist",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:06-24": {
    "nome": "Nascimento de S. João Baptista",
    "titulo": null,
    "genitivo": "do Nascimento de S. João Baptista",
    "en": "Nativity of St. John the Baptist",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:06-25": {
    "nome": "S. Guilherme",
    "titulo": "Abade",
    "genitivo": "de S. Guilherme",
    "en": "St. William",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:06-26": {
    "nome": "S.S. João e Paulo",
    "titulo": "Mártires",
    "genitivo": "de S.S. João e Paulo",
    "en": "Sts. John & Paul",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:06-28r": {
    "nome": "Vigília dos Santos Apóstolos Pedro e Paulo",
    "titulo": null,
    "genitivo": "da Vigília dos Santos Apóstolos Pedro e Paulo",
    "en": "Vigil of Sts. Peter & Paul",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:06-29": {
    "nome": "Santos Apóstolos Pedro e Paulo",
    "titulo": null,
    "genitivo": "dos Santos Apóstolos Pedro e Paulo",
    "en": "Sts. Peter & Paul",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:06-30": {
    "nome": "Comemoração do Apóstolo São Paulo",
    "titulo": null,
    "genitivo": "da Comemoração do Apóstolo São Paulo",
    "en": "Commemoration of St. Paul the Apostle",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:07-01": {
    "nome": "Festa do Preciosíssimo Sangue de Nosso Senhor",
    "titulo": null,
    "genitivo": "da Festa do Preciosíssimo Sangue de Nosso Senhor",
    "en": "The Precious Blood of Our Lord Jesus Christ",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:07-02": {
    "nome": "Visitação da Santíssima Virgem",
    "titulo": null,
    "genitivo": "da Visitação da Santíssima Virgem",
    "en": "Visitation of the Blessed Virgin Mary",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:07-02cc": {
+   "nome": "Santos Processo e Martiniano",
+   "titulo": "Mártires",
+   "genitivo": "Santos Processo e Martiniano",
+   "en": "SS. Processus and Martinian",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:07-03r": {
    "nome": "Santo Ireneu",
    "titulo": "Bispo e Mártir",
    "genitivo": "de Santo Ireneu",
    "en": "St. Irenaeus",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:07-05": {
    "nome": "S. António Maria Zacarias",
    "titulo": "Confessor",
    "genitivo": "de S. António Maria Zacarias",
    "en": "St. Anthony Mary Zaccaria",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:07-07": {
    "nome": "São Cirilo e São Metódio",
    "titulo": "Bispos e Confessores",
    "genitivo": "de São Cirilo e São Metódio",
    "en": "Sts. Cyril & Methodius",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:07-08": {
    "nome": "Santa Isabel de Portugal",
    "titulo": "Rainha e Viúva",
    "genitivo": "de Santa Isabel de Portugal",
    "en": "St. Elizabeth of Portugal",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:07-10": {
    "nome": "Os 7 Irmãos e S.S. Rufina e Secunda",
    "titulo": "Mártires",
    "genitivo": "dos 7 Irmãos e S.S. Rufina e Secunda",
    "en": "Seven Holy Brothers and Sts. Rufina & Secunda",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:07-11": {
+   "nome": "S. Pio l",
+   "titulo": "Papa e Mártir",
+   "genitivo": "S. Pio l",
+   "en": "St. Pius I",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:07-12": {
    "nome": "S. João Gualberto",
    "titulo": "Abade",
    "genitivo": "de S. João Gualberto",
    "en": "St. John Gualbert",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:07-12o": {
+   "nome": "Santos Nabor e Félix",
+   "titulo": "Mártires",
+   "genitivo": "Santos Nabor e Félix",
+   "en": "Sts. Nabor and Felix",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:07-14": {
    "nome": "São Boaventura",
    "titulo": "Bispo, Confessor e Doutor da Igreja",
    "genitivo": "de São Boaventura",
    "en": "St. Bonaventure",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:07-15": {
    "nome": "S. Henrique",
    "titulo": "Imperador e Confessor",
    "genitivo": "de S. Henrique",
    "en": "St. Henry the Emperor",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:07-16": {
+   "nome": "Nossa Senhora do Monte Carmelo",
+   "titulo": null,
+   "genitivo": "Nossa Senhora do Monte Carmelo",
+   "en": "Our Lady of Mt. Carmel",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "sancti:07-17": {
+   "nome": "S. Aleixo",
+   "titulo": "Confessor",
+   "genitivo": "S. Aleixo",
+   "en": "St. Alexis",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:07-18": {
    "nome": "S. Camilo de Lélis",
    "titulo": "Confessor",
    "genitivo": "de S. Camilo de Lélis",
    "en": "Camillus de Lellis",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:07-18cc": {
+   "nome": "Santa Symphorosa e seus sete filhos",
+   "titulo": "Mártires",
+   "genitivo": "Santa Symphorosa e seus sete filhos",
+   "en": "Ss. Symphorosa and sons",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:07-19": {
    "nome": "S. Vicente de Paulo",
    "titulo": "Confessor",
    "genitivo": "de S. Vicente de Paulo",
    "en": "St. Vincent de Paul",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:07-20": {
    "nome": "S. Hieronymi Emiliani Conf",
    "titulo": null,
    "genitivo": "de S. Hieronymi Emiliani Conf",
    "en": "St. Jerome Emiliani",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:07-20o": {
+   "nome": "Santa Margarida",
+   "titulo": "Virgem e Mártir",
+   "genitivo": "Santa Margarida",
+   "en": "St. Margaret",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "sancti:07-21": {
+   "nome": "Santa Praxedes",
+   "titulo": null,
+   "genitivo": "Santa Praxedes",
+   "en": "St. Praxedes, Virgin",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:07-21r": {
    "nome": "S. Lourenço de Brindes",
    "titulo": "Confessor",
    "genitivo": "de S. Lourenço de Brindes",
    "en": "St. Laurence of Brindisi",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:07-22": {
    "nome": "Santa Maria Madalena",
    "titulo": "Penitente",
    "genitivo": "de Santa Maria Madalena",
    "en": "St. Mary Magdalene",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:07-23": {
    "nome": "S. Apolinário",
    "titulo": "Bispo e Mártir",
    "genitivo": "de S. Apolinário",
    "en": "St. Apollinaris",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:07-23cc": {
+   "nome": "S. Libório",
+   "titulo": "Bispo e Confessor",
+   "genitivo": "S. Libório",
+   "en": "St. Liborius",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "sancti:07-24r": {
+   "nome": "S. Cristina",
+   "titulo": "Virgem e Mártir",
+   "genitivo": "S. Cristina",
+   "en": "St. Christina",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:07-25": {
    "nome": "São Tiago",
    "titulo": "Apóstolo",
    "genitivo": "de São Tiago",
    "en": "St. James the Greater",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:07-25cc": {
+   "nome": "São Cristóvão",
+   "titulo": "Mártir",
+   "genitivo": "São Cristóvão",
+   "en": "St. Christopher",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:07-26": {
    "nome": "Santa Ana, Mãe de Nossa Senhora",
    "titulo": null,
    "genitivo": "de Santa Ana, Mãe de Nossa Senhora",
    "en": "St. Anne, Mother of the Blessed Virgin",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:07-27": {
+   "nome": "S. Pantaleão",
+   "titulo": "Mártir",
+   "genitivo": "S. Pantaleão",
+   "en": "St. Pantaleon",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:07-28": {
    "nome": "São Nazário e São Celso , São Vítor I , Santo Inocêncio I",
    "titulo": "Mártires Papa e Mártir Papa e Confessor",
    "genitivo": "de São Nazário e São Celso , São Vítor I , Santo Inocêncio I",
    "en": "Sts. Nazarius & Celsus, St. Victor I & St. Innocent I",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:07-29": {
    "nome": "Santa Marta",
    "titulo": "Virgem",
    "genitivo": "de Santa Marta",
    "en": "St. Martha",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:07-29cc": {
+   "nome": "Santos Félix, Simplício, Faustino e Beatriz",
+   "titulo": "Mártires",
+   "genitivo": "Santos Félix, Simplício, Faustino e Beatriz",
+   "en": "Sts. Felix, Simplicius, Faustinus and Beatrice",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "sancti:07-30": {
+   "nome": "S.S. Ábdon e Senen",
+   "titulo": "Mártires",
+   "genitivo": "S.S. Ábdon e Senen",
+   "en": "Sts. Abdon & Sennen",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:07-31": {
    "nome": "S. Inácio de Loiola",
    "titulo": "Confessor",
    "genitivo": "de S. Inácio de Loiola",
    "en": "St. Ignatius Loyola",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:08-01r": {
+   "nome": "S.S. Macabeus",
+   "titulo": "Mártires",
+   "genitivo": "S.S. Macabeus",
+   "en": "Holy Machabees",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:08-02": {
    "nome": "Santo Afonso Maria de Ligório",
    "titulo": "Bispo, Confessor e Doutor da Igreja",
    "genitivo": "de Santo Afonso Maria de Ligório",
    "en": "St. Alphonsus Liguori",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:08-02o": {
+   "nome": "S. Estêvão I",
+   "titulo": null,
+   "genitivo": "S. Estêvão I",
+   "en": "St. Stephen I, Pope and Martyr",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:08-04": {
    "nome": "S. Domingos de Gusmão",
    "titulo": "Confessor",
    "genitivo": "de S. Domingos de Gusmão",
    "en": "St. Dominic",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:08-05": {
    "nome": "Dedicação de Santa Maria das Neves",
    "titulo": null,
    "genitivo": "da Dedicação de Santa Maria das Neves",
    "en": "Dedication of the Basilica of St. Mary Major",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:08-06": {
    "nome": "Transfiguração de Nosso Senhor",
    "titulo": null,
    "genitivo": "da Transfiguração de Nosso Senhor",
    "en": "Transfiguration of Our Lord",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:08-06cc": {
+   "nome": "Sixto, Felicíssimo e Agapito",
+   "titulo": "Mártires",
+   "genitivo": "Sixto, Felicíssimo e Agapito",
+   "en": "Pope Sixtus II, Felicissimus and Agapitus, Martyrs",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:08-07": {
    "nome": "S. Caetano",
    "titulo": "Confessor",
    "genitivo": "de S. Caetano",
    "en": "St. Cajetan",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:08-07o": {
+   "nome": "S. Donato",
+   "titulo": null,
+   "genitivo": "S. Donato",
+   "en": "St. Donatus",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:08-08": {
    "nome": "São João Maria Vianney",
    "titulo": "Confessor",
    "genitivo": "de São João Maria Vianney",
    "en": "St. John Mary Vianney",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:08-08c": {
+   "nome": "S. Ciríaco e Outros",
+   "titulo": null,
+   "genitivo": "S. Ciríaco e Outros",
+   "en": "Ss. Cyriacus, Largus and Smaragdus, Martyrs",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "sancti:08-09cc": {
+   "nome": "S. Romão",
+   "titulo": null,
+   "genitivo": "S. Romão",
+   "en": "St. Romanus",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:08-09t": {
    "nome": "Vigília de S. Lourenço",
    "titulo": "Mártir",
    "genitivo": "da Vigília de S. Lourenço",
    "en": "Vigil of St. Lawrence",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:08-10": {
    "nome": "São Lourenço",
    "titulo": null,
    "genitivo": "de São Lourenço",
    "en": "St. Lawrence",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:08-11": {
+   "nome": "S.S. Tibúrcio e Susana",
+   "titulo": "Mártires",
+   "genitivo": "S.S. Tibúrcio e Susana",
+   "en": "Sts. Tiburtius & Susanna",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:08-12": {
    "nome": "S. Clara",
    "titulo": "Virgem",
    "genitivo": "de S. Clara",
    "en": "St. Clare",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:08-13": {
+   "nome": "S.S. Hipólito e Cassiano",
+   "titulo": "Mártires",
+   "genitivo": "S.S. Hipólito e Cassiano",
+   "en": "Sts. Hippolytus & Cassian",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:08-14": {
    "nome": "Vigília da Assunção",
    "titulo": null,
    "genitivo": "da Vigília da Assunção",
    "en": "Vigil of the Assumption",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:08-14cc": {
+   "nome": "S. Eusébio",
+   "titulo": "Confessor",
+   "genitivo": "S. Eusébio",
+   "en": "St. Eusebius",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:08-15": {
    "nome": "Assunção da Santíssima Virgem Maria",
    "titulo": null,
    "genitivo": "da Assunção da Santíssima Virgem Maria",
    "en": "Assumption of the Blessed Virgin Mary",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:08-16": {
    "nome": "S. Joaquim",
    "titulo": "Pai da Nossa Senhora",
    "genitivo": "de S. Joaquim",
    "en": "St. Joachim, Father of the Blessed Virgin",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:08-17": {
    "nome": "S. Jacinto",
    "titulo": "Confessor",
    "genitivo": "de S. Jacinto",
    "en": "St. Hyacinth",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:08-18r": {
+   "nome": "S. Agapito",
+   "titulo": "Mártir",
+   "genitivo": "S. Agapito",
+   "en": "St. Agapitus",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:08-19": {
    "nome": "S. João Eudes",
    "titulo": "Confessor",
    "genitivo": "de S. João Eudes",
    "en": "St. John Eudes",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:08-20": {
    "nome": "S. Bernardo",
    "titulo": "Confessor e Doutor da Igreja",
    "genitivo": "de S. Bernardo",
    "en": "St. Bernard of Clairvaux",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:08-21": {
    "nome": "Santa Joana de Chantal",
    "titulo": "Viúva",
    "genitivo": "de Santa Joana de Chantal",
    "en": "St. Jane Frances de Chantal",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:08-22": {
    "nome": "Festa do Imaculado Coração de Maria",
    "titulo": null,
    "genitivo": "da Festa do Imaculado Coração de Maria",
    "en": "Immaculate Heart of Mary",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:08-22cc": {
+   "nome": "Timóteo, Hipólito e Sinforiano",
+   "titulo": null,
+   "genitivo": "Timóteo, Hipólito e Sinforiano",
+   "en": "Sts. Timothy, Hippolytus and Symphorianus, Martyrs",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:08-23": {
    "nome": "S. Filipe Benício",
    "titulo": "Confessor",
    "genitivo": "de S. Filipe Benício",
    "en": "St. Philip Benizi",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:08-24": {
    "nome": "São Bartolomeu",
    "titulo": "Apóstolo",
    "genitivo": "de São Bartolomeu",
    "en": "St. Bartholomew",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:08-25": {
    "nome": "S. Luís",
    "titulo": "Rei de França e Confessor",
    "genitivo": "de S. Luís",
    "en": "St. Louis IX",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:08-26": {
+   "nome": "São Zeferino",
+   "titulo": "Papa e Mártir",
+   "genitivo": "São Zeferino",
+   "en": "St. Zephyrinus",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:08-27": {
    "nome": "S. José Calasans",
    "titulo": "Confessor",
    "genitivo": "de S. José Calasans",
    "en": "St. Joseph Calasance",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:08-28": {
    "nome": "Santo Agostinho",
    "titulo": "Bispo, Confessor e Doutor da Igreja",
    "genitivo": "de Santo Agostinho",
    "en": "St. Augustine",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:08-28cc": {
+   "nome": "S. Hermes",
+   "titulo": "Mártir",
+   "genitivo": "S. Hermes",
+   "en": "St. Hermes",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:08-29": {
    "nome": "Degolação de S. João Baptista",
    "titulo": null,
    "genitivo": "da Degolação de S. João Baptista",
    "en": "Beheading of St. John the Baptist",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:08-29cc": {
+   "nome": "Santa Sabina",
+   "titulo": "Mártir",
+   "genitivo": "Santa Sabina",
+   "en": "St. Sabina",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:08-30": {
    "nome": "Santa Rosa de Lima",
    "titulo": "Virgem",
    "genitivo": "de Santa Rosa de Lima",
    "en": "St. Rose of Lima",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:08-30o": {
+   "nome": "São Félix e Santo Adauto",
+   "titulo": "Mártires",
+   "genitivo": "São Félix e Santo Adauto",
+   "en": "Sts. Felix and Adauctus",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:08-31": {
    "nome": "S. Raimundo Nonato",
    "titulo": "Confessor",
    "genitivo": "de S. Raimundo Nonato",
    "en": "St. Raymond Nonnatus",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:09-01": {
+   "nome": "S. Gil ou Edídio",
+   "titulo": "Abade",
+   "genitivo": "S. Gil ou Edídio",
+   "en": "St. Giles",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "sancti:09-01cc": {
+   "nome": "Doze Irmãos",
+   "titulo": "Mártires",
+   "genitivo": "Doze Irmãos",
+   "en": "Twelve Holy Brothers, Martyrs",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:09-02": {
    "nome": "S. Estêvão",
    "titulo": "Rei e Confessor",
    "genitivo": "de S. Estêvão",
    "en": "St. Stephen of Hungary",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:09-03": {
    "nome": "S. Pio X",
    "titulo": "Papa e Confessor",
    "genitivo": "de S. Pio X",
    "en": "St. Pius X",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:09-05": {
    "nome": "S. Lourenço Justiniano",
    "titulo": "Bispo e Confessor",
    "genitivo": "de S. Lourenço Justiniano",
    "en": "St. Lawrence Justinian",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:09-08": {
    "nome": "Natividade da Bem-aventurada Virgem Maria",
    "titulo": null,
    "genitivo": "da Natividade da Bem-aventurada Virgem Maria",
    "en": "Nativity of the Blessed Virgin Mary",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:09-08cc": {
+   "nome": "Santo Adriano",
+   "titulo": null,
+   "genitivo": "Santo Adriano",
+   "en": "St. Hadrian",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "sancti:09-09": {
+   "nome": "São Gorgónio",
+   "titulo": "Mártir",
+   "genitivo": "São Gorgónio",
+   "en": "St. Gorgonius",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:09-10": {
    "nome": "S. Nicolau Tolentino",
    "titulo": "Confessor",
    "genitivo": "de S. Nicolau Tolentino",
    "en": "St. Nicholas of Tolentino",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:09-11": {
+   "nome": "S. S. Proto e Jacinto",
+   "titulo": "Mártires",
+   "genitivo": "S. S. Proto e Jacinto",
+   "en": "Sts. Protus & Hyacinth",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:09-12": {
    "nome": "Festa do Santíssimo Nome de Maria",
    "titulo": null,
    "genitivo": "da Festa do Santíssimo Nome de Maria",
    "en": "Most Holy Name of Mary",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:09-14": {
    "nome": "Exaltação da Santa Cruz",
    "titulo": null,
    "genitivo": "da Exaltação da Santa Cruz",
    "en": "Exaltation of the Holy Cross",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:09-15": {
    "nome": "Nossa Senhora das Sete Dores",
    "titulo": null,
    "genitivo": "de Nossa Senhora das Sete Dores",
    "en": "Seven Sorrows of the Blessed Virgin Mary",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:09-15cc": {
+   "nome": "São Nicomedes",
+   "titulo": "Mártir",
+   "genitivo": "São Nicomedes",
+   "en": "St. Nicomedes",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:09-16": {
    "nome": "S. Cornélio e Cipriano",
    "titulo": "Mártires",
    "genitivo": "de S. Cornélio e Cipriano",
    "en": "Sts. Cornelius & Cyprian",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:09-16cc": {
+   "nome": "Santa Eufémia e Outros",
+   "titulo": "Mártires",
+   "genitivo": "Santa Eufémia e Outros",
+   "en": "Sts. Euphemia, Lucy and Geminianus",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "sancti:09-17": {
+   "nome": "Impressionis Stigmatum S. Francisci Imp. dos Estigmas em S. Francisco",
+   "titulo": null,
+   "genitivo": "Impressionis Stigmatum S. Francisci Imp. dos Estigmas em S. Francisco",
+   "en": "Stigmata of St. Francis",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:09-18": {
    "nome": "S. José Cupertino",
    "titulo": "Confessor",
    "genitivo": "de S. José Cupertino",
    "en": "St. Joseph of Cupertino",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:09-19": {
    "nome": "S. Januário e Outros",
    "titulo": "Mártires",
    "genitivo": "de S. Januário e Outros",
    "en": "St. Januarius & Companions",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:09-20": {
+   "nome": "Santo Eustáquio e seus Companheiros",
+   "titulo": "Mártires",
+   "genitivo": "Santo Eustáquio e seus Companheiros",
+   "en": "Sts. Eustace & Companions",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:09-21": {
    "nome": "São Mateus",
    "titulo": "Apóstolo e Evangelista",
    "genitivo": "de São Mateus",
    "en": "St. Matthew",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:09-22": {
    "nome": "S. Tomás de Vilanova",
    "titulo": "Bispo e Confessor",
    "genitivo": "de S. Tomás de Vilanova",
    "en": "St. Thomas of Villanova",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:09-22o": {
+   "nome": "São Maurício e seus Companheiros",
+   "titulo": "Mártires",
+   "genitivo": "São Maurício e seus Companheiros",
+   "en": "St. Maurice and Companions, Martyrs",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:09-23": {
    "nome": "S. Lino",
    "titulo": "Papa e Mártir",
    "genitivo": "de S. Lino",
    "en": "St. Linus",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:09-23cc": {
+   "nome": "Santa Tecla",
+   "titulo": "Virgem e Mártir",
+   "genitivo": "Santa Tecla",
+   "en": "St. Thecla",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "sancti:09-24": {
+   "nome": "Nossa Senhora das Mercês",
+   "titulo": null,
+   "genitivo": "Nossa Senhora das Mercês",
+   "en": "Our Lady of Ransom",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "sancti:09-26": {
+   "nome": "S. S. Cipriano e Justina",
+   "titulo": "Mártires",
+   "genitivo": "S. S. Cipriano e Justina",
+   "en": "Sts. Cyprian & Justina",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:09-27": {
    "nome": "S. S. Cosme e Damião",
    "titulo": "Mártires",
    "genitivo": "de S. S. Cosme e Damião",
    "en": "Sts. Cosmas & Damian",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:09-28": {
    "nome": "São Venceslau",
    "titulo": "Duque e Mártir",
    "genitivo": "de São Venceslau",
    "en": "St. Wenceslaus",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:09-29": {
    "nome": "Dedicação de Arcanjo S. Miguel",
    "titulo": null,
    "genitivo": "da Dedicação de Arcanjo S. Miguel",
    "en": "Dedication of St. Michael the Archangel",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:09-30": {
    "nome": "São Jerónimo",
    "titulo": "Presbítero, Confessor e Doutor da Igreja",
    "genitivo": "de São Jerónimo",
    "en": "St. Jerome",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:10-01": {
+   "nome": "S. Remígio",
+   "titulo": "Bispo e Confessor",
+   "genitivo": "S. Remígio",
+   "en": "St. Remigius",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:10-02": {
    "nome": "Santos Anjos da Guarda",
    "titulo": null,
    "genitivo": "dos Santos Anjos da Guarda",
    "en": "Holy Guardian Angels",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:10-03": {
    "nome": "Santa Teresa do Menino Jesus",
    "titulo": null,
    "genitivo": "de Santa Teresa do Menino Jesus",
    "en": "St. Theresa of the Infant Jesus",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:10-04": {
    "nome": "S. Francisco",
    "titulo": null,
    "genitivo": "de S. Francisco",
    "en": "St. Francis of Assisi",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:10-05": {
+   "nome": "São Plácido e seus Companheiros",
+   "titulo": "Mártires",
+   "genitivo": "São Plácido e seus Companheiros",
+   "en": "St. Placid & Companions",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:10-06": {
    "nome": "São Bruno",
    "titulo": "Confessor",
    "genitivo": "de São Bruno",
    "en": "St. Bruno",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:10-07": {
    "nome": "Nossa Senhora do Santíssimo Rosário",
    "titulo": null,
    "genitivo": "de Nossa Senhora do Santíssimo Rosário",
    "en": "Our Lady of the Rosary",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:10-07t": {
+   "nome": "São Marcos I",
+   "titulo": "Papa e Confessor",
+   "genitivo": "de São Marcos I",
+   "en": "St. Mark I",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:10-08": {
    "nome": "Santa Brígida",
    "titulo": "Viúva",
    "genitivo": "de Santa Brígida",
    "en": "St. Bridget of Sweden",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:10-08c": {
+   "nome": "São Sérgio, São Baco, São Marcelo e Santo Apuleio",
+   "titulo": "Mártires",
+   "genitivo": "São Sérgio, São Baco, São Marcelo e Santo Apuleio",
+   "en": "Sts. Sergius, Bacchus, Marcellus and Apuleius, Martyrs",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:10-09": {
    "nome": "S. João Leonardo",
    "titulo": "Confessor",
    "genitivo": "de S. João Leonardo",
    "en": "St. John Leonardi",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:10-09t": {
+   "nome": "S. Dionísio e Outros",
+   "titulo": "Mártires",
+   "genitivo": "S. Dionísio e Outros",
+   "en": "St. Dionysius and companions",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:10-10": {
    "nome": "S. Francisco de Bórgia",
    "titulo": null,
    "genitivo": "de S. Francisco de Bórgia",
    "en": "St. Francis Borgia",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:10-11": {
    "nome": "Maternidade da Santíssima Virgem",
    "titulo": null,
    "genitivo": "da Maternidade da Santíssima Virgem",
    "en": "Maternity of the Blessed Virgin Mary",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:10-13": {
    "nome": "S. Eduardo",
    "titulo": "Confessor",
    "genitivo": "de S. Eduardo",
    "en": "St. Edward",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:10-14": {
    "nome": "S. Calisto I",
    "titulo": "Papa e Mártir",
    "genitivo": "de S. Calisto I",
    "en": "St. Callistus I",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:10-15": {
    "nome": "Santa Teresa",
    "titulo": "Virgem",
    "genitivo": "de Santa Teresa",
    "en": "St. Teresa of Avila",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:10-16": {
    "nome": "Santa Hedviges",
    "titulo": "Viúva",
    "genitivo": "de Santa Hedviges",
    "en": "St. Hedwig",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:10-17": {
    "nome": "Santa Margarida Maria",
    "titulo": "Virgem",
    "genitivo": "de Santa Margarida Maria",
    "en": "St. Margaret Mary Alacoque",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:10-18": {
    "nome": "São Lucas",
    "titulo": "Evangelista",
    "genitivo": "de São Lucas",
    "en": "St. Luke the Evangelist",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:10-19": {
    "nome": "S. Pedro de Alcântara",
    "titulo": "Confessor",
    "genitivo": "de S. Pedro de Alcântara",
    "en": "St. Peter of Alcantara",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:10-20": {
    "nome": "S. João Câncio",
    "titulo": "Confessor",
    "genitivo": "de S. João Câncio",
    "en": "St. John Cantius",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:10-21": {
+   "nome": "S. Hilarião",
+   "titulo": "Abade",
+   "genitivo": "S. Hilarião",
+   "en": "St. Hilarion",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "sancti:10-21cc": {
+   "nome": "S. Úrsula e Outras",
+   "titulo": "Virgens e Mártires",
+   "genitivo": "S. Úrsula e Outras",
+   "en": "St. Ursula and Companions",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:10-23r": {
    "nome": "S. António Maria Claret",
    "titulo": "Bispo e Confessor",
    "genitivo": "de S. António Maria Claret",
    "en": "St. Anthony Mary Claret",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:10-24": {
    "nome": "Arcanjo Rafael",
    "titulo": null,
    "genitivo": "do Arcanjo Rafael",
    "en": "St. Raphael the Archangel",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:10-25": {
+   "nome": "São Crisanto e Santa Daria",
+   "titulo": "Mártires",
+   "genitivo": "São Crisanto e Santa Daria",
+   "en": "Sts. Chrysanthus & Daria",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "sancti:10-26": {
+   "nome": "Santo Evaristo",
+   "titulo": "Papa e Mártir",
+   "genitivo": "Santo Evaristo",
+   "en": "St. Evaristus",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:10-28": {
    "nome": "São Simão e São Judas",
    "titulo": "Apóstolos",
    "genitivo": "de São Simão e São Judas",
    "en": "Sts. Simon & Jude",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:10-DU": {
    "nome": "Festa de Cristo Rei",
    "titulo": null,
    "genitivo": "da Festa de Cristo Rei",
    "en": "Christ the King",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:11-01": {
    "nome": "Todos os Santos",
    "titulo": null,
    "genitivo": "de Todos os Santos",
    "en": "All Saints",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:11-02m1": {
    "nome": "Comemoração de Todos os Fiéis Defuntos",
    "titulo": null,
    "genitivo": "da Comemoração de Todos os Fiéis Defuntos",
    "en": "Commemoration of All Souls",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "sancti:11-04": {
    "nome": "S. Carlos Borromeu",
    "titulo": "Bispo e Confessor",
    "genitivo": "de S. Carlos Borromeu",
    "en": "St. Charles Borromeo",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:11-04cc": {
+   "nome": "Santos Vital e Agrícola",
+   "titulo": "Mártires",
+   "genitivo": "Santos Vital e Agrícola",
+   "en": "Sts. Vitalis and Agricola, Martyrs",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "sancti:11-08r": {
+   "nome": "Os Quatro S. S. Mártires Coroados",
+   "titulo": null,
+   "genitivo": "dos Quatro S. S. Mártires Coroados",
+   "en": "Four Holy Crowned Martyrs",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:11-09": {
    "nome": "Dedicação da Basílica de Latrão",
    "titulo": null,
    "genitivo": "da Dedicação da Basílica de Latrão",
    "en": "Dedication of the Archbasilica of Our Holy Savior",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:11-09cc": {
+   "nome": "S. Teodoro",
+   "titulo": null,
+   "genitivo": "S. Teodoro",
+   "en": "St. Theodore",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:11-10": {
    "nome": "S. André Avelino",
    "titulo": "Confessor",
    "genitivo": "de S. André Avelino",
    "en": "St. Andrew Avellino",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:11-10o": {
+   "nome": "Santos Trifão, Respício e Ninfa",
+   "titulo": "Mártires",
+   "genitivo": "Santos Trifão, Respício e Ninfa",
+   "en": "Sts. Tryphon, Respicius and Nympha",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:11-11": {
    "nome": "S. Martinho",
    "titulo": "Bispo e Confessor",
    "genitivo": "de S. Martinho",
    "en": "St. Martin of Tours",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:11-11cc": {
+   "nome": "S. Mena",
+   "titulo": null,
+   "genitivo": "S. Mena",
+   "en": "St. Menas",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:11-12": {
    "nome": "São Martinho I",
    "titulo": "Papa e Mártir",
    "genitivo": "de São Martinho I",
    "en": "St. Martin I",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:11-13": {
    "nome": "S. Diogo",
    "titulo": "Confessor",
    "genitivo": "de S. Diogo",
    "en": "St. Didacus",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:11-14": {
    "nome": "S. Josafá",
    "titulo": "Bispo e Mártir",
    "genitivo": "de S. Josafá",
    "en": "St. Josaphat",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:11-15": {
    "nome": "S. Alberto Magno",
    "titulo": "Bispo, Confessor e Doutor da Igreja",
    "genitivo": "de S. Alberto Magno",
    "en": "St. Albert the Great",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:11-16": {
    "nome": "S. Gertrudes",
    "titulo": "Virgem",
    "genitivo": "de S. Gertrudes",
    "en": "St. Gertrude the Great",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:11-17": {
    "nome": "S. Gregório Taumaturgo",
    "titulo": "Bispo e Confessor",
    "genitivo": "de S. Gregório Taumaturgo",
    "en": "St. Gregory the Wonderworker",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:11-18r": {
    "nome": "Dedicação das Basílicas de São Pedro e de São Paulo",
    "titulo": null,
    "genitivo": "da Dedicação das Basílicas de São Pedro e de São Paulo",
    "en": "Dedication of the Basilicas of Sts. Peter & Paul",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:11-19": {
    "nome": "Santa Isabel da Hungria",
    "titulo": "Rainha e Viúva",
    "genitivo": "de Santa Isabel da Hungria",
    "en": "St. Elizabeth of Hungary",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:11-19o": {
+   "nome": "S. Ponciano",
+   "titulo": null,
+   "genitivo": "S. Ponciano",
+   "en": "St. Pontian",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:11-20": {
    "nome": "S. Félix de Valois",
    "titulo": "Confessor",
    "genitivo": "de S. Félix de Valois",
    "en": "St. Felix of Valois",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:11-21": {
    "nome": "Apresentação da Santíssima Virgem",
    "titulo": null,
    "genitivo": "da Apresentação da Santíssima Virgem",
    "en": "Presentation of the Blessed Virgin Mary",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:11-22": {
    "nome": "Santa Cecília",
    "titulo": "Virgem e Mártir",
    "genitivo": "de Santa Cecília",
    "en": "St. Cecilia",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:11-23": {
    "nome": "S. Clemente",
    "titulo": "Papa e Mártir",
    "genitivo": "de S. Clemente",
    "en": "St. Clement I",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:11-23cc": {
+   "nome": "Santa Felicidade",
+   "titulo": null,
+   "genitivo": "Santa Felicidade",
+   "en": "St. Felicity",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:11-24": {
    "nome": "São João da Cruz",
    "titulo": "Confessor e Doutor da Igreja",
    "genitivo": "de São João da Cruz",
    "en": "St. John of the Cross",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:11-24o": {
+   "nome": "São Crisógono",
+   "titulo": "Mártir",
+   "genitivo": "São Crisógono",
+   "en": "St. Chrysogonus",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:11-25": {
    "nome": "Santa Catarina",
    "titulo": "Virgem e Mártir",
    "genitivo": "de Santa Catarina",
    "en": "St. Catherine of Alexandria",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:11-26": {
    "nome": "S. Silvestre",
    "titulo": "Abade",
    "genitivo": "de S. Silvestre",
    "en": "St. Sylvester Gozzolini",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:11-26t": {
+   "nome": "S. Pedro Alexandrino",
+   "titulo": null,
+   "genitivo": "S. Pedro Alexandrino",
+   "en": "St. Peter of Alexandria",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "sancti:11-29r": {
+   "nome": "S. Saturnino",
+   "titulo": "Mártir",
+   "genitivo": "S. Saturnino",
+   "en": "St. Saturninus",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:11-30": {
    "nome": "Santo André",
    "titulo": "Apóstolo",
    "genitivo": "de Santo André",
    "en": "St. Andrew",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:12-02": {
    "nome": "Santa Bibiana",
    "titulo": "Virgem e Mártir",
    "genitivo": "de Santa Bibiana",
    "en": "St. Vivian",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:12-03": {
    "nome": "S. Francisco Xavier",
    "titulo": "Confessor",
    "genitivo": "de S. Francisco Xavier",
    "en": "St. Francis Xavier",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:12-04": {
    "nome": "S. Pedro Crisólogo",
    "titulo": "Bispo, Confessor e Doutor da Igreja",
    "genitivo": "de S. Pedro Crisólogo",
    "en": "St. Peter Chrysologus",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:12-05": {
+   "nome": "São Sabas",
+   "titulo": "Abade",
+   "genitivo": "São Sabas",
+   "en": "St. Sabbas",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:12-06": {
    "nome": "S. Nicolau",
    "titulo": "Bispo e Confessor",
    "genitivo": "de S. Nicolau",
    "en": "St. Nicholas",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:12-07": {
    "nome": "S. Ambrósio",
    "titulo": "Bispo, Confessor e Doutor da Igreja",
    "genitivo": "de S. Ambrósio",
    "en": "St. Ambrose",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:12-08": {
    "nome": "Imaculada Conceição",
    "titulo": null,
    "genitivo": "da Imaculada Conceição",
    "en": "Immaculate Conception of the Blessed Virgin Mary",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:12-10o": {
+   "nome": "S. Melquíades",
+   "titulo": null,
+   "genitivo": "S. Melquíades",
+   "en": "St. Melchiades",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:12-11": {
    "nome": "S. Dâmaso I",
    "titulo": "Papa e Confessor",
    "genitivo": "de S. Dâmaso I",
    "en": "St. Damasus I",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:12-13r": {
    "nome": "Santa Luzia",
    "titulo": "Virgem e Mártir",
    "genitivo": "de Santa Luzia",
    "en": "St. Lucy",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:12-16": {
    "nome": "S. Eusébio",
    "titulo": "Bispo e Mártir",
    "genitivo": "de S. Eusébio",
    "en": "St. Eusebius",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:12-21": {
    "nome": "São Tomé",
    "titulo": "Apóstolo",
    "genitivo": "de São Tomé",
    "en": "St. Thomas the Apostle",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:12-24": {
    "nome": "Vigília do Natal",
    "titulo": null,
    "genitivo": "da Vigília do Natal",
    "en": "Vigil of Christmas",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:12-25m1": {
    "nome": "Natividade de Nosso Senhor Jesus Cristo",
    "titulo": null,
    "genitivo": "da Natividade de Nosso Senhor Jesus Cristo",
    "en": "The Nativity of Our Lord",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "sancti:12-26": {
    "nome": "S. Estêvão",
    "titulo": "Primeiro Mártir",
    "genitivo": "de S. Estêvão",
    "en": "St. Stephen",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:12-26c": {
+   "nome": "26 de dezembro na Oitava do Natal",
+   "titulo": null,
+   "genitivo": "do 26 de dezembro na Oitava do Natal",
+   "en": "For Octave of the Nativity",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:12-27": {
    "nome": "São João",
    "titulo": "Apóstolo e Evangelista",
    "genitivo": "de São João",
    "en": "St. John the Evangelist",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:12-27c": {
+   "nome": "27 de dezembro na Oitava do Natal",
+   "titulo": null,
+   "genitivo": "do 27 de dezembro na Oitava do Natal",
+   "en": "For Octave of the Nativity",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "sancti:12-28": {
    "nome": "Santos Inocentes",
    "titulo": null,
    "genitivo": "dos Santos Inocentes",
    "en": "Holy Innocents",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "sancti:12-28c": {
+   "nome": "28 de dezembro na Oitava do Natal",
+   "titulo": null,
+   "genitivo": "do 28 de dezembro na Oitava do Natal",
+   "en": "For Octave of the Nativity",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "sancti:12-29": {
+   "nome": "São Tomás de Cantuária",
+   "titulo": "Bispo e Mártir",
+   "genitivo": "São Tomás de Cantuária",
+   "en": "St. Thomas Becket",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "sancti:12-31": {
+   "nome": "São Silvestre I",
+   "titulo": "Papa e Confessor",
+   "genitivo": "São Silvestre I",
+   "en": "St. Sylvester I, Pope",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "tempora:093-3": {
    "nome": "Quarta-feira das Quatro Têmporas de setembro",
    "titulo": null,
    "genitivo": "da Quarta-feira das Quatro Têmporas de setembro",
    "en": "Ember Wednesday of September",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:093-5": {
    "nome": "Sexta-feira das Quatro Têmporas de setembro",
    "titulo": null,
    "genitivo": "da Sexta-feira das Quatro Têmporas de setembro",
    "en": "Ember Friday of September",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:093-6": {
    "nome": "Sábado das Quatro Têmporas de setembro",
    "titulo": null,
    "genitivo": "do Sábado das Quatro Têmporas de setembro",
    "en": "Ember Saturday of September",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Adv1-0": {
    "nome": "1.º Domingo do Advento",
    "titulo": null,
    "genitivo": "do 1.º Domingo do Advento",
    "en": "Feria V after I Sunday of Advent",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "tempora:Adv1-1": {
+   "nome": "Segunda-feira depois do 1.º Domingo do Advento",
+   "titulo": null,
+   "genitivo": "da Segunda-feira depois do 1.º Domingo do Advento",
+   "en": "Feria II after I Sunday of Advent",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "tempora:Adv1-2": {
+   "nome": "Terça-feira depois do 1.º Domingo do Advento",
+   "titulo": null,
+   "genitivo": "da Terça-feira depois do 1.º Domingo do Advento",
+   "en": "Feria III after I Sunday of Advent",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "tempora:Adv1-3": {
+   "nome": "Quarta-feira depois do 1.º Domingo do Advento",
+   "titulo": null,
+   "genitivo": "da Quarta-feira depois do 1.º Domingo do Advento",
+   "en": "Feria IV after I Sunday of Advent",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "tempora:Adv1-4": {
+   "nome": "Quinta-feira depois do 1.º Domingo do Advento",
+   "titulo": null,
+   "genitivo": "da Quinta-feira depois do 1.º Domingo do Advento",
+   "en": "Feria V after I Sunday of Advent",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "tempora:Adv1-5": {
+   "nome": "Sexta-feira depois do 1.º Domingo do Advento",
+   "titulo": null,
+   "genitivo": "da Sexta-feira depois do 1.º Domingo do Advento",
+   "en": "Feria VI after I Sunday of Advent",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "tempora:Adv1-6": {
+   "nome": "Sábado depois do 1.º Domingo do Advento",
+   "titulo": null,
+   "genitivo": "do Sábado depois do 1.º Domingo do Advento",
+   "en": "Saturday after I Sunday of Advent",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "tempora:Adv2-0": {
    "nome": "2.º Domingo do Advento",
    "titulo": null,
    "genitivo": "do 2.º Domingo do Advento",
    "en": "Saturday after II Sunday of Advent",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "tempora:Adv2-1": {
+   "nome": "Segunda-feira depois do 2.º Domingo do Advento",
+   "titulo": null,
+   "genitivo": "da Segunda-feira depois do 2.º Domingo do Advento",
+   "en": "Feria II after II Sunday of Advent",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "tempora:Adv2-2": {
+   "nome": "Terça-feira depois do 2.º Domingo do Advento",
+   "titulo": null,
+   "genitivo": "da Terça-feira depois do 2.º Domingo do Advento",
+   "en": "Feria III after II Sunday of Advent",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "tempora:Adv2-3": {
+   "nome": "Quarta-feira depois do 2.º Domingo do Advento",
+   "titulo": null,
+   "genitivo": "da Quarta-feira depois do 2.º Domingo do Advento",
+   "en": "Feria IV after II Sunday of Advent",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "tempora:Adv2-4": {
+   "nome": "Quinta-feira depois do 2.º Domingo do Advento",
+   "titulo": null,
+   "genitivo": "da Quinta-feira depois do 2.º Domingo do Advento",
+   "en": "Feria V after II Sunday of Advent",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "tempora:Adv2-5": {
+   "nome": "Sexta-feira depois do 2.º Domingo do Advento",
+   "titulo": null,
+   "genitivo": "da Sexta-feira depois do 2.º Domingo do Advento",
+   "en": "Feria VI after II Sunday of Advent",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "tempora:Adv2-6": {
+   "nome": "Sábado depois do 2.º Domingo do Advento",
+   "titulo": null,
+   "genitivo": "do Sábado depois do 2.º Domingo do Advento",
+   "en": "Saturday after II Sunday of Advent",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "tempora:Adv3-0": {
    "nome": "3.º Domingo do Advento",
    "titulo": null,
    "genitivo": "do 3.º Domingo do Advento",
    "en": "Feria V after III Sunday of Advent",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "tempora:Adv3-1": {
+   "nome": "Segunda-feira depois do 3.º Domingo do Advento",
+   "titulo": null,
+   "genitivo": "da Segunda-feira depois do 3.º Domingo do Advento",
+   "en": "Feria II after III Sunday of Advent",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "tempora:Adv3-3": {
    "nome": "Quarta-feira das Quatro Têmporas do Advento",
    "titulo": null,
    "genitivo": "da Quarta-feira das Quatro Têmporas do Advento",
    "en": "Ember Wednesday of Advent",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
+  },
+  "tempora:Adv3-4": {
+   "nome": "Quinta-feira depois do 3.º Domingo do Advento",
+   "titulo": null,
+   "genitivo": "da Quinta-feira depois do 3.º Domingo do Advento",
+   "en": "Feria V after III Sunday of Advent",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "tempora:Adv3-5": {
    "nome": "Sexta-feira das Quatro Têmporas do Advento",
    "titulo": null,
    "genitivo": "da Sexta-feira das Quatro Têmporas do Advento",
    "en": "Ember Friday of Advent",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Adv3-6": {
    "nome": "Sábado das Quatro Têmporas do Advento",
    "titulo": null,
    "genitivo": "do Sábado das Quatro Têmporas do Advento",
    "en": "Ember Saturday of Advent",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Adv4-0": {
    "nome": "4.º Domingo do Advento",
    "titulo": null,
    "genitivo": "do 4.º Domingo do Advento",
    "en": "Feria II after IV Sunday of Advent",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
+  },
+  "tempora:Adv4-1": {
+   "nome": "Segunda-feira depois do 4.º Domingo do Advento",
+   "titulo": null,
+   "genitivo": "da Segunda-feira depois do 4.º Domingo do Advento",
+   "en": "Feria II after IV Sunday of Advent",
+   "soEmFerias": true,
+   "origem": "comemoracao"
+  },
+  "tempora:Adv4-2": {
+   "nome": "Terça-feira depois do 4.º Domingo do Advento",
+   "titulo": null,
+   "genitivo": "da Terça-feira depois do 4.º Domingo do Advento",
+   "en": "Feria III after IV Sunday of Advent",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "tempora:Epi1-0": {
    "nome": "Festa da Sagrada Família",
    "titulo": null,
    "genitivo": "da Festa da Sagrada Família",
    "en": "The Holy Family: Jesus, Mary & Joseph",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Epi1-0a": {
    "nome": "Segunda-feira depois do 1.º Domingo depois da Epifania",
    "titulo": null,
    "genitivo": "Segunda-feira depois do 1.º Domingo depois da Epifania",
    "en": "Feria",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Epi2-0": {
    "nome": "2.º Domingo depois da Epifania",
    "titulo": null,
    "genitivo": "do 2.º Domingo depois da Epifania",
    "en": "II Sunday after Epiphany",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Epi3-0": {
    "nome": "3.º Domingo depois da Epifania",
    "titulo": null,
    "genitivo": "do 3.º Domingo depois da Epifania",
    "en": "III Sunday after Epiphany",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Epi4-0": {
    "nome": "4.º Domingo depois da Epifania",
    "titulo": null,
    "genitivo": "do 4.º Domingo depois da Epifania",
    "en": "IV Sunday after Epiphany",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Epi5-0": {
    "nome": "5.º Domingo depois da Epifania",
    "titulo": null,
    "genitivo": "do 5.º Domingo depois da Epifania",
    "en": "Feria",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Epi6-0": {
    "nome": "6.º Domingo depois da Epifania",
    "titulo": null,
    "genitivo": "do 6.º Domingo depois da Epifania",
    "en": "VI Sunday after Epiphany",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Nat1-0": {
    "nome": "Domingo na Oitava do Natal",
    "titulo": null,
    "genitivo": "do Domingo na Oitava do Natal",
    "en": "Sunday in the Octave of Christmas",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Nat1-1": {
    "nome": "29 de dezembro na Oitava do Natal",
    "titulo": null,
    "genitivo": "do 29 de dezembro na Oitava do Natal",
    "en": "Feria in the Octave of Christmas",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Nat2-0": {
    "nome": "Festa do Santíssimo Nome de Jesus",
    "titulo": null,
    "genitivo": "da Festa do Santíssimo Nome de Jesus",
    "en": "Holy Name of Jesus",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Pasc0-0": {
    "nome": "Domingo da Ressurreição",
    "titulo": null,
    "genitivo": "do Domingo da Ressurreição",
    "en": "Easter Sunday",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Pasc0-1": {
    "nome": "Segunda-feira de Páscoa",
    "titulo": null,
    "genitivo": "da Segunda-feira de Páscoa",
    "en": "Monday in the Octave of Easter",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Pasc0-2": {
    "nome": "Terça-feira de Páscoa",
    "titulo": null,
    "genitivo": "da Terça-feira de Páscoa",
    "en": "Tuesday in the Octave of Easter",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Pasc0-3": {
    "nome": "Quarta-feira de Páscoa",
    "titulo": null,
    "genitivo": "da Quarta-feira de Páscoa",
    "en": "Wednesday in the Octave of Easter",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Pasc0-4": {
    "nome": "Quinta-feira de Páscoa",
    "titulo": null,
    "genitivo": "da Quinta-feira de Páscoa",
    "en": "Thursday in the Octave of Easter",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Pasc0-5": {
    "nome": "Sexta-feira de Páscoa",
    "titulo": null,
    "genitivo": "da Sexta-feira de Páscoa",
    "en": "Friday in the Octave of Easter",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Pasc0-6": {
    "nome": "Sábado in Albis",
    "titulo": null,
    "genitivo": "do Sábado in Albis",
    "en": "Saturday in the Octave of Easter",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Pasc1-0": {
    "nome": "Domingo in Albis",
    "titulo": null,
    "genitivo": "do Domingo in Albis",
    "en": "Feria",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Pasc2-0": {
    "nome": "2.º Domingo depois da Páscoa",
    "titulo": null,
    "genitivo": "do 2.º Domingo depois da Páscoa",
    "en": "Feria",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Pasc3-0r": {
    "nome": "3.º Domingo depois da Páscoa",
    "titulo": null,
    "genitivo": "do 3.º Domingo depois da Páscoa",
    "en": "Feria",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Pasc4-0": {
    "nome": "4.º Domingo depois da Páscoa",
    "titulo": null,
    "genitivo": "do 4.º Domingo depois da Páscoa",
    "en": "Feria",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Pasc5-0": {
    "nome": "5.º Domingo depois da Páscoa",
    "titulo": null,
    "genitivo": "do 5.º Domingo depois da Páscoa",
    "en": "V Sunday after Easter",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Pasc5-3": {
    "nome": "Vigília da Ascensão",
    "titulo": null,
    "genitivo": "da Vigília da Ascensão",
    "en": "Vigil of the Ascension",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Pasc5-4": {
    "nome": "Ascensão de Nosso Senhor Jesus Cristo",
    "titulo": null,
    "genitivo": "da Ascensão de Nosso Senhor Jesus Cristo",
    "en": "Ascension of the Lord",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Pasc6-0": {
    "nome": "Domingo depois da Ascensão",
    "titulo": null,
    "genitivo": "do Domingo depois da Ascensão",
    "en": "Feria",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Pasc6-6": {
    "nome": "Vigília de Pentecostes",
    "titulo": null,
    "genitivo": "da Vigília de Pentecostes",
    "en": "Saturday after the Ascension",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Pasc7-0": {
    "nome": "Domingo de Pentecostes",
    "titulo": null,
    "genitivo": "do Domingo de Pentecostes",
    "en": "Pentecost Sunday",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Pasc7-1": {
    "nome": "Segunda-feira de Pentecostes",
    "titulo": null,
    "genitivo": "da Segunda-feira de Pentecostes",
    "en": "Monday after Pentecost",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Pasc7-2": {
    "nome": "Terça-feira de Pentecostes",
    "titulo": null,
    "genitivo": "da Terça-feira de Pentecostes",
    "en": "Tuesday after Pentecost",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Pasc7-3": {
    "nome": "Quarta-feira das Quatro Têmporas de Pentecostes",
    "titulo": null,
    "genitivo": "da Quarta-feira das Quatro Têmporas de Pentecostes",
    "en": "Ember Wednesday of Pentecost",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Pasc7-4": {
    "nome": "Quinta-feira de Pentecostes",
    "titulo": null,
    "genitivo": "da Quinta-feira de Pentecostes",
    "en": "Thursday after Pentecost",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Pasc7-5": {
    "nome": "Sexta-feira das Quatro Têmporas de Pentecostes",
    "titulo": null,
    "genitivo": "da Sexta-feira das Quatro Têmporas de Pentecostes",
    "en": "Ember Friday of Pentecost",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Pasc7-6": {
    "nome": "Sábado das Quatro Têmporas de Pentecostes",
    "titulo": null,
    "genitivo": "do Sábado das Quatro Têmporas de Pentecostes",
    "en": "Ember Saturday of Pentecost",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Pent01-0a": {
    "nome": "Quarta-feira depois do 1.º Domingo depois de Pentecostes",
    "titulo": null,
    "genitivo": "Quarta-feira depois do 1.º Domingo depois de Pentecostes",
    "en": "Feria",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Pent01-0r": {
    "nome": "Festa da Santíssima Trindade",
    "titulo": null,
    "genitivo": "da Festa da Santíssima Trindade",
    "en": "Trinity Sunday",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Pent01-4": {
    "nome": "Festa do Corpo de Deus",
    "titulo": null,
    "genitivo": "da Festa do Corpo de Deus",
    "en": "Corpus Christi",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Pent02-0r": {
    "nome": "2.º Domingo depois de Pentecostes",
    "titulo": null,
    "genitivo": "do 2.º Domingo depois de Pentecostes",
    "en": "Feria",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Pent02-5": {
    "nome": "Festa do Sagrado Coração de Jesus",
    "titulo": null,
    "genitivo": "da Festa do Sagrado Coração de Jesus",
    "en": "Sacred Heart of Jesus",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Pent03-0r": {
    "nome": "3.º Domingo depois de Pentecostes",
    "titulo": null,
    "genitivo": "do 3.º Domingo depois de Pentecostes",
    "en": "Feria",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Pent04-0": {
    "nome": "4.º Domingo depois de Pentecostes",
    "titulo": null,
    "genitivo": "do 4.º Domingo depois de Pentecostes",
    "en": "Feria",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Pent05-0": {
    "nome": "5.º Domingo depois de Pentecostes",
    "titulo": null,
    "genitivo": "do 5.º Domingo depois de Pentecostes",
    "en": "Feria",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Pent06-0": {
    "nome": "6.º Domingo depois de Pentecostes",
    "titulo": null,
    "genitivo": "do 6.º Domingo depois de Pentecostes",
    "en": "Feria",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Pent07-0": {
    "nome": "7.º Domingo depois de Pentecostes",
    "titulo": null,
    "genitivo": "do 7.º Domingo depois de Pentecostes",
    "en": "Feria",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Pent08-0": {
    "nome": "8.º Domingo depois de Pentecostes",
    "titulo": null,
    "genitivo": "do 8.º Domingo depois de Pentecostes",
    "en": "VIII Sunday after Pentecost",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Pent09-0": {
    "nome": "9.º Domingo depois de Pentecostes",
    "titulo": null,
    "genitivo": "do 9.º Domingo depois de Pentecostes",
    "en": "Feria",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Pent10-0": {
    "nome": "10.º Domingo depois de Pentecostes",
    "titulo": null,
    "genitivo": "do 10.º Domingo depois de Pentecostes",
    "en": "X Sunday after Pentecost",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Pent11-0": {
    "nome": "11.º Domingo depois de Pentecostes",
    "titulo": null,
    "genitivo": "do 11.º Domingo depois de Pentecostes",
    "en": "Feria",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Pent12-0": {
    "nome": "12.º Domingo depois de Pentecostes",
    "titulo": null,
    "genitivo": "do 12.º Domingo depois de Pentecostes",
    "en": "Feria",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Pent13-0": {
    "nome": "13.º Domingo depois de Pentecostes",
    "titulo": null,
    "genitivo": "do 13.º Domingo depois de Pentecostes",
    "en": "Feria",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Pent14-0": {
    "nome": "14.º Domingo depois de Pentecostes",
    "titulo": null,
    "genitivo": "do 14.º Domingo depois de Pentecostes",
    "en": "Feria",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Pent15-0": {
    "nome": "15.º Domingo depois de Pentecostes",
    "titulo": null,
    "genitivo": "do 15.º Domingo depois de Pentecostes",
    "en": "Feria",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Pent16-0": {
    "nome": "16.º Domingo depois de Pentecostes",
    "titulo": null,
    "genitivo": "do 16.º Domingo depois de Pentecostes",
    "en": "Feria",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Pent17-0": {
    "nome": "17.º Domingo depois de Pentecostes",
    "titulo": null,
    "genitivo": "do 17.º Domingo depois de Pentecostes",
    "en": "XVII Sunday after Pentecost",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Pent18-0": {
    "nome": "18.º Domingo depois de Pentecostes",
    "titulo": null,
    "genitivo": "do 18.º Domingo depois de Pentecostes",
    "en": "XVIII Sunday after Pentecost",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Pent19-0": {
    "nome": "19.º Domingo depois de Pentecostes",
    "titulo": null,
    "genitivo": "do 19.º Domingo depois de Pentecostes",
    "en": "Feria",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Pent20-0": {
    "nome": "20.º Domingo depois de Pentecostes",
    "titulo": null,
    "genitivo": "do 20.º Domingo depois de Pentecostes",
    "en": "Feria",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Pent21-0": {
    "nome": "21.º Domingo depois de Pentecostes",
    "titulo": null,
    "genitivo": "do 21.º Domingo depois de Pentecostes",
    "en": "Feria",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Pent22-0": {
    "nome": "22.º Domingo depois de Pentecostes",
    "titulo": null,
    "genitivo": "do 22.º Domingo depois de Pentecostes",
    "en": "XXII Sunday after Pentecost",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Pent23-0": {
    "nome": "23.º Domingo depois de Pentecostes",
    "titulo": null,
    "genitivo": "do 23.º Domingo depois de Pentecostes",
    "en": "XXIII Sunday after Pentecost",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Pent24-0": {
    "nome": "24.º e último Domingo depois de Pentecostes",
    "titulo": null,
    "genitivo": "do 24.º e último Domingo depois de Pentecostes",
    "en": "Feria",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Quad1-0": {
    "nome": "1.º Domingo da Quaresma",
    "titulo": null,
    "genitivo": "do 1.º Domingo da Quaresma",
    "en": "I Sunday of Lent",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Quad1-1": {
    "nome": "Segunda-feira da 1.ª Semana da Quaresma",
    "titulo": null,
    "genitivo": "da Segunda-feira da 1.ª Semana da Quaresma",
    "en": "Feria II after the I Sunday of Lent",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Quad1-2": {
    "nome": "Terça-feira da 1.ª Semana da Quaresma",
    "titulo": null,
    "genitivo": "da Terça-feira da 1.ª Semana da Quaresma",
    "en": "Feria III after the I Sunday of Lent",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Quad1-3": {
    "nome": "Quarta-feira das Quatro Têmporas da Quaresma",
    "titulo": null,
    "genitivo": "da Quarta-feira das Quatro Têmporas da Quaresma",
    "en": "Ember Wednesday of Lent",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Quad1-4": {
    "nome": "Quinta-feira da 1.ª Semana da Quaresma",
    "titulo": null,
    "genitivo": "da Quinta-feira da 1.ª Semana da Quaresma",
    "en": "Feria V after the I Sunday of Lent",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Quad1-5": {
    "nome": "Sexta-feira das Quatro Têmporas da Quaresma",
    "titulo": null,
    "genitivo": "da Sexta-feira das Quatro Têmporas da Quaresma",
    "en": "Ember Friday of Lent",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Quad1-6": {
    "nome": "Sábado das Quatro Têmporas da Quaresma",
    "titulo": null,
    "genitivo": "do Sábado das Quatro Têmporas da Quaresma",
    "en": "Ember Saturday of Lent",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Quad2-0": {
    "nome": "2.º Domingo da Quaresma",
    "titulo": null,
    "genitivo": "do 2.º Domingo da Quaresma",
    "en": "II Sunday of Lent",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Quad2-1": {
    "nome": "Segunda-feira da 2.ª Semana da Quaresma",
    "titulo": null,
    "genitivo": "da Segunda-feira da 2.ª Semana da Quaresma",
    "en": "Feria II after the II Sunday of Lent",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Quad2-2": {
    "nome": "Terça-feira da 2.ª Semana da Quaresma",
    "titulo": null,
    "genitivo": "da Terça-feira da 2.ª Semana da Quaresma",
    "en": "Feria III after the II Sunday of Lent",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Quad2-3": {
    "nome": "Quarta-feira da 2.ª Semana da Quaresma",
    "titulo": null,
    "genitivo": "da Quarta-feira da 2.ª Semana da Quaresma",
    "en": "Feria IV after the II Sunday of Lent",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Quad2-4": {
    "nome": "Quinta-feira da 2.ª Semana da Quaresma",
    "titulo": null,
    "genitivo": "da Quinta-feira da 2.ª Semana da Quaresma",
    "en": "Feria V after the II Sunday of Lent",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Quad2-5": {
    "nome": "Sexta-feira da 2.ª Semana da Quaresma",
    "titulo": null,
    "genitivo": "da Sexta-feira da 2.ª Semana da Quaresma",
    "en": "Feria VI after the II Sunday of Lent",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Quad2-6": {
    "nome": "Sábado da 2.ª Semana da Quaresma",
    "titulo": null,
    "genitivo": "do Sábado da 2.ª Semana da Quaresma",
    "en": "Saturday after the II Sunday of Lent",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Quad3-0": {
    "nome": "3.º Domingo da Quaresma",
    "titulo": null,
    "genitivo": "do 3.º Domingo da Quaresma",
    "en": "III Sunday of Lent",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Quad3-1": {
    "nome": "Segunda-feira da 3.ª Semana da Quaresma",
    "titulo": null,
    "genitivo": "da Segunda-feira da 3.ª Semana da Quaresma",
    "en": "Feria II after the III Sunday of Lent",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Quad3-2": {
    "nome": "Terça-feira da 3.ª Semana da Quaresma",
    "titulo": null,
    "genitivo": "da Terça-feira da 3.ª Semana da Quaresma",
    "en": "Feria III after the III Sunday of Lent",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Quad3-3": {
    "nome": "Quarta-feira da 3.ª Semana da Quaresma",
    "titulo": null,
    "genitivo": "da Quarta-feira da 3.ª Semana da Quaresma",
    "en": "Feria IV after the III Sunday of Lent",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Quad3-4": {
    "nome": "Quinta-feira da 3.ª Semana da Quaresma",
    "titulo": null,
    "genitivo": "da Quinta-feira da 3.ª Semana da Quaresma",
    "en": "Feria V after the III Sunday of Lent",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Quad3-5": {
    "nome": "Sexta-feira da 3.ª Semana da Quaresma",
    "titulo": null,
    "genitivo": "da Sexta-feira da 3.ª Semana da Quaresma",
    "en": "Feria VI after the III Sunday of Lent",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Quad3-6": {
    "nome": "Sábado da 3.ª Semana da Quaresma",
    "titulo": null,
    "genitivo": "do Sábado da 3.ª Semana da Quaresma",
    "en": "Saturday after the III Sunday of Lent",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Quad4-0": {
    "nome": "4.º Domingo da Quaresma",
    "titulo": null,
    "genitivo": "do 4.º Domingo da Quaresma",
    "en": "IV Sunday of Lent",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Quad4-1": {
    "nome": "Segunda-feira da 4.ª Semana da Quaresma",
    "titulo": null,
    "genitivo": "da Segunda-feira da 4.ª Semana da Quaresma",
    "en": "Feria II after the IV Sunday of Lent",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Quad4-2": {
    "nome": "Terça-feira da 4.ª Semana da Quaresma",
    "titulo": null,
    "genitivo": "da Terça-feira da 4.ª Semana da Quaresma",
    "en": "Feria III after the IV Sunday of Lent",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Quad4-3": {
    "nome": "Quarta-feira da 4.ª Semana da Quaresma",
    "titulo": null,
    "genitivo": "da Quarta-feira da 4.ª Semana da Quaresma",
    "en": "Feria IV after the IV Sunday of Lent",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Quad4-4": {
    "nome": "Quinta-feira da 4.ª Semana da Quaresma",
    "titulo": null,
    "genitivo": "da Quinta-feira da 4.ª Semana da Quaresma",
    "en": "Feria V after the IV Sunday of Lent",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Quad4-5": {
    "nome": "Sexta-feira da 4.ª Semana da Quaresma",
    "titulo": null,
    "genitivo": "da Sexta-feira da 4.ª Semana da Quaresma",
    "en": "Feria VI after the IV Sunday of Lent",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Quad4-6": {
    "nome": "Sábado da 4.ª Semana da Quaresma",
    "titulo": null,
    "genitivo": "do Sábado da 4.ª Semana da Quaresma",
    "en": "Saturday after the IV Sunday of Lent",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Quad5-0": {
    "nome": "1.º Domingo da Paixão",
    "titulo": null,
    "genitivo": "do 1.º Domingo da Paixão",
    "en": "Passion Sunday",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Quad5-1": {
    "nome": "Segunda-feira da Paixão",
    "titulo": null,
    "genitivo": "da Segunda-feira da Paixão",
    "en": "Feria II of Passion Week",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Quad5-2": {
    "nome": "Terça-feira da Paixão",
    "titulo": null,
    "genitivo": "da Terça-feira da Paixão",
    "en": "Feria III of Passion Week",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Quad5-3": {
    "nome": "Quarta-feira da Paixão",
    "titulo": null,
    "genitivo": "da Quarta-feira da Paixão",
    "en": "Feria IV of Passion Week",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Quad5-4": {
    "nome": "Quinta-feira da Paixão",
    "titulo": null,
    "genitivo": "da Quinta-feira da Paixão",
    "en": "Feria V of Passion Week",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Quad5-5Feria": {
    "nome": "Sexta-feira da Paixão",
    "titulo": null,
    "genitivo": "da Sexta-feira da Paixão",
    "en": "Feria VI of Passion Week",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
+  },
+  "tempora:Quad5-5Feriac": {
+   "nome": "Nossa Senhora das Sete Dores",
+   "titulo": null,
+   "genitivo": "Nossa Senhora das Sete Dores",
+   "en": "For Our Lady of the Seven Sorrows",
+   "soEmFerias": true,
+   "origem": "comemoracao"
   },
   "tempora:Quad5-6": {
    "nome": "Sábado da Paixão",
    "titulo": null,
    "genitivo": "do Sábado da Paixão",
    "en": "Saturday of Passion Week",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Quad6-0r": {
    "nome": "Domingo de Ramos",
    "titulo": null,
    "genitivo": "do Domingo de Ramos",
    "en": "Palm Sunday",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Quad6-1": {
    "nome": "Segunda-feira Santa",
    "titulo": null,
    "genitivo": "da Segunda-feira Santa",
    "en": "Feria II of Holy Week",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Quad6-2": {
    "nome": "Terça-feira Santa",
    "titulo": null,
    "genitivo": "da Terça-feira Santa",
    "en": "Feria III of Holy Week",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Quad6-3": {
    "nome": "Quarta-feira Santa",
    "titulo": null,
    "genitivo": "da Quarta-feira Santa",
    "en": "Feria IV of Holy Week",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Quad6-4r": {
    "nome": "Quinta-feira Santa",
    "titulo": null,
    "genitivo": "da Quinta-feira Santa",
    "en": "Holy Thursday",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Quad6-5r": {
    "nome": "Sexta-feira Santa",
    "titulo": null,
    "genitivo": "da Sexta-feira Santa",
    "en": "Good Friday",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Quad6-6r": {
    "nome": "Sábado Santo",
    "titulo": null,
    "genitivo": "do Sábado Santo",
    "en": "Holy Saturday",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Quadp1-0": {
    "nome": "Domingo da Septuagésima",
    "titulo": null,
    "genitivo": "do Domingo da Septuagésima",
    "en": "Feria",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Quadp2-0": {
    "nome": "Domingo da Sexagésima",
    "titulo": null,
    "genitivo": "do Domingo da Sexagésima",
    "en": "Feria",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Quadp3-0": {
    "nome": "Domingo da Quinquagésima",
    "titulo": null,
    "genitivo": "do Domingo da Quinquagésima",
    "en": "Feria",
-   "soEmFerias": false
+   "soEmFerias": false,
+   "origem": "principal"
   },
   "tempora:Quadp3-3": {
    "nome": "Quarta-feira de Cinzas",
    "titulo": null,
    "genitivo": "da Quarta-feira de Cinzas",
    "en": "Ash Wednesday",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Quadp3-4": {
    "nome": "Quinta-feira depois das Cinzas",
    "titulo": null,
    "genitivo": "da Quinta-feira depois das Cinzas",
    "en": "Feria V after Ash Wednesday",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Quadp3-5": {
    "nome": "Sexta-feira depois das Cinzas",
    "titulo": null,
    "genitivo": "da Sexta-feira depois das Cinzas",
    "en": "Feria VI after Ash Wednesday",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   },
   "tempora:Quadp3-6": {
    "nome": "Sábado depois das Cinzas",
    "titulo": null,
    "genitivo": "do Sábado depois das Cinzas",
    "en": "Saturday after Ash Wednesday",
-   "soEmFerias": true
+   "soEmFerias": true,
+   "origem": "principal"
   }
  },
  "regrasDoDia": {
@@ -2397,6 +3822,30 @@
    {
     "nome": "Sábado depois da Ascensão",
     "titulo": null,
+    "dias": 1
+   }
+  ],
+  "sancti:04-25c": [
+   {
+    "nome": "Ladainhas Maiores",
+    "titulo": null,
+    "dias": 3
+   },
+   {
+    "nome": "São Marcos",
+    "titulo": "Evangelista",
+    "dias": 1
+   }
+  ],
+  "sancti:08-09cc": [
+   {
+    "nome": "S. Romão",
+    "titulo": null,
+    "dias": 4
+   },
+   {
+    "nome": "Vigília de S. Lourenço",
+    "titulo": "Mártir",
     "dias": 1
    }
   ],

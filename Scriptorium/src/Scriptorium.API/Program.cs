@@ -140,4 +140,6 @@ app.MapCalendarEndpoints();
 // Registra o CRUD /api/diary/{date} (diário espiritual pessoal).
 app.MapDiaryEndpoints();
 
+app.MapTraditionalEndpoints();
+
 app.Run();

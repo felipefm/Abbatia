@@ -50,6 +50,9 @@ RUN dotnet restore Scriptorium.sln
 # build, incluindo todas as DLLs de dependência necessárias para rodar sem
 # precisar do SDK instalado — é isso que vamos copiar para as imagens finais.
 COPY src/ src/
+# Dados versionados embutidos no build (camadas do calendário de 1962 —
+# referenciado como EmbeddedResource em Scriptorium.Application.csproj).
+COPY data/ data/
 RUN dotnet publish src/Scriptorium.API/Scriptorium.API.csproj -c Release -o /app/api --no-restore
 RUN dotnet publish src/Scriptorium.Worker/Scriptorium.Worker.csproj -c Release -o /app/worker --no-restore
 
